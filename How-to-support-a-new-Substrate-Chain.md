@@ -6,7 +6,7 @@ In this guide, you will learn how to add a new Substrate chain library (in this 
 
 ## Step 1: Installing the Substrate Template
 
-First, you need to create the desired chain library (Shiden). To do this, install the default Substrate template provided by the Ajuna team using the following commands in the command prompt:
+First, you need to create the desired chain library (Shiden). To do this, install the default Substrate template provided by the [Ajuna Substrate Chains .NET API Extensions](https://github.com/SubstrateGaming/Substrate.Chains.NET) (I would like to extend a huge thank you to Ajuna Team for their exceptional work and invaluable support throughout the implementation of this integration. Without their valuable contribution, it would not have been possible to successfully complete this project.) using the following commands in the command prompt:
 
 ```bash
 cd C:\YOUR_COMPUTER_PATH\TrackingChains\TrackingChain\src
