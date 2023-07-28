@@ -18,4 +18,4 @@
 * Work in progress
 
 # Developer  
-* [How to Integrate Substrate Chain](https://github.com/TrackingChains/TrackingChain/wiki/Triage-API)
+* [How to Integrate Substrate Chain](https://github.com/TrackingChains/TrackingChain/wiki/How-to-support-a-new-Substrate-Chain)
