@@ -1,3 +1,9 @@
+# Ink SmartContract  
+* [SmartContract](https://github.com/TrackingChains/TrackingChain/wiki/Ink-SmartContract)  
+  
+# Developer  
+* [How to Integrate Substrate Chain](https://github.com/TrackingChains/TrackingChain/wiki/How-to-support-a-new-Substrate-Chain)
+
 # Database  
 * [AccountProfileGroup](https://github.com/TrackingChains/TrackingChain/wiki/Table-AccountProfileGroup)
 * [Accounts](https://github.com/TrackingChains/TrackingChain/wiki/Table-Accounts)
@@ -16,9 +22,3 @@
   
 # Tools  
 * Work in progress
-  
-# Ink SmartContract  
-* [Transaction Watcher Worker](https://github.com/TrackingChains/TrackingChain/wiki/Ink-SmartContract)  
-  
-# Developer  
-* [How to Integrate Substrate Chain](https://github.com/TrackingChains/TrackingChain/wiki/How-to-support-a-new-Substrate-Chain)
