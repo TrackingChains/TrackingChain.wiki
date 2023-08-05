@@ -43,9 +43,9 @@ Ricapitolando abbiamo salvato diversi parametri
   
 Da questi dati dovremo ricavare alcuni parametri necessari alla configurazione del database di anagrafica del sistema.
   
-* BasicWeight: StorageDepositLimit_1 = ****6.682.666.644
-* ByteWeight: StorageDepositLimit_2 - StorageDepositLimit_1 = ****333.333
-  
-
+1. **BasicWeight**: StorageDepositLimit_1 = **6.682.666.644**  
+1. **ByteWeight**: StorageDepositLimit_2 - StorageDepositLimit_1 = **333.333**  
+1. **RefTime**: RefTime Limit = **4.793.859.072**  
+1. **ProofSize**: ProofSize Limit = **125.952**    
 
 
