@@ -1,5 +1,7 @@
 Questi passaggi sono necessari per ricavare dei valori da inserire nel database utilizzato dall'applicativa per fare le transazione massivamente.
 
+# Ottenere i valori necessari per la configurazione
+
 ![SmartContract_07_BasicParamiters](https://github.com/TrackingChains/TrackingChain/assets/58514549/a8a4f02a-745b-4058-8444-82e19faad585)
 
 Compila lo smartcontract con i dati mostrati nella foto  
@@ -29,5 +31,16 @@ Adesso modifica il campo ValueData da "0x" al valore: "0x00" e clicca nuovamente
 Anche in questo caso non sarà necessario firmare la transazione, basterà annotare nuovamente il campo:  
   
 * StorageDepositLimit: 6.682.999.977
+
+***
+
+# Calcolo dei valori di configurazione
+
+Ricapitolando abbiamo salvato diversi parametri
+
+* RefTime Limit: 4.793.859.072
+* ProofSize Limit: 125.952
+* StorageDepositLimit: 6.682.666.644   (con il valore 0x)
+* StorageDepositLimit: 6.682.999.977   (con il valore 0x00)
 
 
