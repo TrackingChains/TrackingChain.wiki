@@ -1,5 +1,5 @@
-Seed Database
-`
+Seed Database  
+`SQL
 -- Astar Test EVM
 insert into [Accounts] (Id, ChainWriterAddress, ChainWatcherAddress, PrivateKey) values
 ('4F8E591B-6A9C-486E-AB2B-2B42ABBF5B23','https://shibuya.blastapi.io/c8707e18-84fe-4b15-9665-a2897c0687df', 'https://shibuya.blastapi.io/c8707e18-84fe-4b15-9665-a2897c0687df', '.........')
