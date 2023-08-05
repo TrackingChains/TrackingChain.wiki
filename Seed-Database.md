@@ -1,5 +1,5 @@
 Seed Database  
-`SQL
+```SQL
 -- Astar Test EVM
 insert into [Accounts] (Id, ChainWriterAddress, ChainWatcherAddress, PrivateKey) values
 ('4F8E591B-6A9C-486E-AB2B-2B42ABBF5B23','https://shibuya.blastapi.io/c8707e18-84fe-4b15-9665-a2897c0687df', 'https://shibuya.blastapi.io/c8707e18-84fe-4b15-9665-a2897c0687df', '.........')
@@ -61,4 +61,4 @@ insert into [AccountProfileGroup] (AccountId, ProfileGroupId, Priority) values
 -- Contract Rococo Ink
 insert into [AccountProfileGroup] (AccountId, ProfileGroupId, Priority) values
 ('2F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '51D944E7-CC29-4CA2-9B4D-78A07A503A52', 0)
-`
+```
