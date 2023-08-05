@@ -1,8 +1,5 @@
 # Configuration  
 * [Step By Step](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step)  
-
-# Ink SmartContract  
-* [SmartContract](https://github.com/TrackingChains/TrackingChain/wiki/Ink-SmartContract)  
   
 # Developer  
 * [How to Integrate Substrate Chain](https://github.com/TrackingChains/TrackingChain/wiki/How-to-support-a-new-Substrate-Chain)
@@ -16,6 +13,9 @@
 * [TransactionPools](https://github.com/TrackingChains/TrackingChain/wiki/Table-TransactionPools)
 * [TransactionRegistries](https://github.com/TrackingChains/TrackingChain/wiki/Table-TransactionRegistries)
 * [TransactionTriages](https://github.com/TrackingChains/TrackingChain/wiki/Table-TransactionTriages)
+  
+# Ink SmartContract  
+* [SmartContract](https://github.com/TrackingChains/TrackingChain/wiki/Ink-SmartContract)  
   
 # Microservices  
 * [Triage API](https://github.com/TrackingChains/TrackingChain/wiki/Triage-API)
