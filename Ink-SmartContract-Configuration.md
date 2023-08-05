@@ -36,15 +36,15 @@ Anche in questo caso non sarà necessario firmare la transazione, basterà annot
 
 Ricapitolando abbiamo salvato diversi parametri
 
-* RefTime Limit: 4.793.859.072
-* ProofSize Limit: 125.952
+* RefTime Limit: ****4.793.859.072
+* ProofSize Limit: ****125.952
 * StorageDepositLimit_1: 6.682.666.644   (con il valore 0x)
 * StorageDepositLimit_2: 6.682.999.977   (con il valore 0x00)
   
 Da questi dati dovremo ricavare alcuni parametri necessari alla configurazione del database di anagrafica del sistema.
   
-* BasicWeight: StorageDepositLimit_1 = 6.682.666.644
-* ByteWeight: StorageDepositLimit_2 - StorageDepositLimit_1 = 333.333
+* BasicWeight: StorageDepositLimit_1 = ****6.682.666.644
+* ByteWeight: StorageDepositLimit_2 - StorageDepositLimit_1 = ****333.333
   
 
 
