@@ -1,3 +1,6 @@
+# Configuration Step By Step  
+* [How To](https://github.com/TrackingChains/TrackingChain/wiki/Ink-SmartContract)  
+
 # Ink SmartContract  
 * [SmartContract](https://github.com/TrackingChains/TrackingChain/wiki/Ink-SmartContract)  
   
