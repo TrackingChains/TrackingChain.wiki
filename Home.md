@@ -1,4 +1,4 @@
-Welcome to the TrackingChain wiki!  
+## Welcome to the TrackingChain wiki!  
 
 ![TrackingChainSchema](https://github.com/TrackingChains/TrackingChain/assets/58514549/919aebe1-c0d6-4cbf-bb02-097920863a37)
   
