@@ -12,6 +12,8 @@ First, you need to deploy the smart contract and proceed with its configuration 
 Once these steps are completed, the smart contract will be deployed and configured to be used by all desired Accounts. Also, you will get the configuration values, such as BasicWeight, ByteWeight, RefTime and ProofSize, which will be needed for the next step of Seed Database (the scripts are already configured correctly, so you won't need this data unless you are entering a new smartcontract/chain). 
   
 # Triage API e Create Database  
+**Recommended environment:**  
+To simplify the installation and configuration, I recommend installing the Microsoft Sql Server via docker (in the guide exposed with port 5533), while all the other services (Api, WebApplication and Workers) will be on the usual Ubuntu machine. This is because each installation of the service is selfcontained and therefore does not require particular installations or versions of libraries, just run the executable provided on the github repository.  
   ## Install Sql Server
 Currently, the default Microsoft SQL Server provider is used, but you can use any of the supported databases in this [list](https://learn.microsoft.com/en-us/ef/core/providers). You can install a SQL Server via Docker using the following commands:
 
@@ -369,7 +371,7 @@ curl -X 'POST' \
 * Data: is the value associated with the tracked product.
 * Category: is the category to which the Tracking will be associated, necessary to determine which smart contract profile to link the transaction (and therefore decide on which chain it should end up).
   
-## Inviare richiesta su chain Shibuya Ink
+## Send request on chain Shibuya Ink
 ```CURL
 curl -X 'POST' \
   'http://localhost:5000/TrackingEntry/Product' \
