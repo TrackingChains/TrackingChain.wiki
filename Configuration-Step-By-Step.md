@@ -343,8 +343,9 @@ For more information about ConnectionStrings you can consult https://www.connect
 ```BASH  
 ./Triage.WebApplication --urls http://0.0.0.0:12345
 ```  
-![AggregatorPool_01_Start](https://github.com/TrackingChains/TrackingChain/assets/58514549/1c35bfaa-d456-4816-a3eb-1e5780707af3)
+![WebApplication_01](https://github.com/TrackingChains/TrackingChain/assets/58514549/21e9095a-bcd1-4de3-ac83-fd69d0dd413c)
 
+![WebApplication_02](https://github.com/TrackingChains/TrackingChain/assets/58514549/e7d39cdc-5109-49de-a8ec-b10e33ce86a3)
 
 # Send TrackingChain requests 
    ## Send request on chain Rococo
@@ -378,7 +379,7 @@ curl -X 'POST' \
   "category": "Shibuya Ink"
 }'
 ```
-* Category: Da notareche è cambiato solamente il valore in quanto a questa categoria è stato associato uno smart contract che si trova su Shibuya Ink
+* Category: Note that only the value has changed as a smart contract found on Shibuya Ink has been associated with this category
   
 ## Approfondimenti  
 Transactions are designed to be executed in series in case of duplicate CODEs, ensuring the chronological order of Tracking. However, for different CODEs, parallel insertion is used for scalability. That's why multiple Dequeuer::Accounts have been configured in the generator's settings.
