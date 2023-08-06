@@ -19,7 +19,12 @@ Inoltre avrete ottenuto i valori di configurazione BasicWeight, ByteWeight, RefT
   
 Al momento di default viene utilizzato il provider Microsoft SQL Server, per questo motivo tutte le guide faranno riferimento a questo ma è possibile utilizzare uno qualsiasi dei database supportati in questa lista https://learn.microsoft.com/en-us/ef/core/providers  
   
-Questa guida da per scontato che sia già presente un server sql utilizzabile, quindi andremo a creare il database per la nostra applicazione.  
+E' possibile installare un Sql Server tramite docker:  
+```BASE
+docker pull mcr.microsoft.com/mssql/server:2022-latest
+docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=YourStrong@Passw0rd" -p 5533:1433 --name sql1 --hostname sql1 -d mcr.microsoft.com/mssql/server:2022-latest
+```
+
 Il servizio di "Triage API" è quello che si occupa di gestire tutte le migration in automatico cioè la creazione (nella fase di primo avvio) o le eventuali modifiche alla struttura (in caso di eventuali aggiornamenti dell'applicativo).  
 Questa operazione è automatica e verrà eseguita all'avvio del "Triage API", quindi vediamo adesso come si configura e lancia questo servizio.  
   
@@ -39,18 +44,7 @@ Adesso dovrete aprire e modifica il file appsettings.json
     "UseMigrationScript": true
   }
 ```  
-Nel mio caso voglio creare un database chiamato "TrackingChain" ed il mio Sql Server è raggiungibile all'indirizzo:localhost porta: 5533  
-quindi la configurazione sarà:  
-```BASH  
-"Database": {
-    "DbType": "system.data.sqlclient",
-    "ConnectionString": "Data Source=DESKTOP-D8030FU\\SQLEXPRESS; Initial Catalog=TrackingChain;Integrated Security=True;TrustServerCertificate=True",
-    "UseMigrationScript": true
-  }
-```  
-Per maggiori informazioni sulle ConnectionString potete consultare https://www.connectionstrings.com/sql-server/  
-  
-Adesso basterà lanciare il "Triage API":
+Nel mio caso voglio creare un database chiamato "TrackingChain" ed il mio Sql Server è raggiungibile all'indirizzo:localhost porta: 5533 (se avete copiato i comandi per l'installazione di sql server su docker) quindi la configurazione sarà:  
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
@@ -58,10 +52,16 @@ Adesso basterà lanciare il "Triage API":
     "UseMigrationScript": true
   }
 ```  
-   
+Per maggiori informazioni sulle ConnectionString potete consultare https://www.connectionstrings.com/sql-server/  
+  
+Adesso basterà lanciare il "Triage API":  
 ```BASH  
-docker pull mcr.microsoft.com/mssql/server:2022-latest
+./Triage.API
+```  
 
-docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=YourStrong@Passw0rd" -p 5533:1433 --name sql1 --hostname sql1 -d mcr.microsoft.com/mssql/server:2022-latest
-``` 
+![Triage_01_Executed_Migration](https://github.com/TrackingChains/TrackingChain/assets/58514549/03d4d5ae-5e40-4120-a1c9-260b8728ebdd)
+
+Nella foto è possibile vedere che il servizio è stato lanciato ed ha anche eseguito la Migration Db (che nel caso di primo avvio ha creato il database).
+  
+Adesso dobbiamo fare il Seed dei dati per avere una configurazione già pronta ed utilizzabile per inserire dati onchain.
 
