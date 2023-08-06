@@ -381,7 +381,7 @@ curl -X 'POST' \
 ```
 * Category: Note that only the value has changed as a smart contract found on Shibuya Ink has been associated with this category
   
-## Approfondimenti  
+## Insights
 Transactions are designed to be executed in series in case of duplicate CODEs, ensuring the chronological order of Tracking. However, for different CODEs, parallel insertion is used for scalability. That's why multiple Dequeuer::Accounts have been configured in the generator's settings.
 
 ## Swagger  
