@@ -54,7 +54,7 @@ Adesso basterà lanciare il "Triage API":
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
-    "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;",
+    "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
     "UseMigrationScript": true
   }
 ```  
