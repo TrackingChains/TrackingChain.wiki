@@ -1,4 +1,4 @@
-La configurazione del programma può essere suddivisa in diverse categorie:
+The program configuration can be divided into several categories:
   
 # Ink Smart Contract  
   
