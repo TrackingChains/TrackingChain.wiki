@@ -77,7 +77,7 @@ Qua sotto è riportata una configurazione che contente di utilizzare le chain
 * Shibuya EVM  
 * Moonbase EVM  
   
-Gli account forniti sono già provvisti di abbastanza gas per eseguire tutte le transazioni di prova. Tuttavia, mancano ancora le private key, che andranno sostituite con le specifiche private key riportate in [questa altra pagina](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step/) per garantire la sicurezza.
+Gli account forniti sono già provvisti di abbastanza gas per eseguire tutte le transazioni di prova. Tuttavia, mancano ancora le private key, che andranno sostituite con le specifiche private key riportate in [questa altra pagina](https://github.com/TrackingChains/TrackingChain/wiki/Link-Guid-Key) per garantire la sicurezza.
   
 ```SQL
 -- Astar Test EVM
@@ -156,7 +156,7 @@ Da notare che nelle righe relative alla tabella SmartContract, nella colonna "Ex
 ```  
 Qua sono presenti i valori estratti in fase di deploy degli smartcontract Ink ovvero ProofSize, RefTime, BasicWeight, ByteWeight in questo caso non dovrete fare niente perchè sono già stati inseriti valori corretti.  
   
-Inoltre, se avete sostituito correttamente le private key mancanti con quelle specificate nella [pagina dedicata](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step/), allora siete pronti per procedere alla fase di lancio degli altri servizi.
+Inoltre, se avete sostituito correttamente le private key mancanti con quelle specificate nella [pagina dedicata](https://github.com/TrackingChains/TrackingChain/wiki/Link-Guid-Key), allora siete pronti per procedere alla fase di lancio degli altri servizi.
   
 # Avvio servizi  
    ## Installazione Aggregator Pool Worker Service
