@@ -17,13 +17,15 @@ Attualmente, viene utilizzato il provider Microsoft SQL Server di default, ma è
 docker pull mcr.microsoft.com/mssql/server:2022-latest
 docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=YourStrong@Passw0rd" -p 5533:1433 --name sql1 --hostname sql1 -d mcr.microsoft.com/mssql/server:2022-latest
 ```
-Attualmente, viene utilizzato il provider Microsoft SQL Server di default, ma è possibile utilizzare uno qualsiasi dei database supportati in questa [lista](https://learn.microsoft.com/en-us/ef/core/providers). Potete installare un SQL Server tramite Docker utilizzando i seguenti comandi:
+  
+Il servizio "Triage API" svolge un ruolo fondamentale nella gestione delle migrazioni automatiche, inclusa la creazione del database nella fase di primo avvio e le eventuali modifiche alla struttura in caso di aggiornamenti dell'applicativo. Questo processo avviene in modo automatico ogni volta che si avvia il "Triage API". Di seguito, vediamo come configurare e lanciare questo servizio.
+  
+1. Scaricare il servizio "Triage API" dalla [pagina delle release](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) su GitHub. Assicurarsi di scaricare la versione più recente, ma controllare sempre se sono disponibili nuove versioni rilasciate.  
+2. La guida di seguito si basa su un sistema operativo Unix, ma gli stessi step possono essere seguiti su Windows e Mac.  
+3. Dopo aver scaricato il pacchetto, il file da ottenere è triage-api-v0.1.0-alpha-linuxselfcontained.tar.gz. Questo pacchetto è stato scelto come "selfcontained", quindi non sarà necessario installare il runtime .NET sulla macchina in cui verrà eseguito il servizio.  
+  
+Se state utilizzando Windows o Mac, assicuratevi di adattare i comandi in base al sistema operativo in uso. Potete utilizzare uno strumento di estrazione dei file come 7-Zip o un software di compressione integrato nel sistema per estrarre il contenuto dell'archivio triage-api-v0.1.0-alpha-linuxselfcontained.tar.gz.
 
-Il servizio "Triage API" si occupa di gestire tutte le migration in modo automatico, compresa la creazione del database durante la fase di primo avvio o eventuali modifiche alla struttura in caso di aggiornamenti dell'applicativo. Per configurare e avviare questo servizio, seguire i passaggi seguenti:
-  
-1. Scaricare il [servizio Triage API](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) - Assicurarsi di controllare sempre eventuali nuove versioni rilasciate.  
-2. Estrarre il pacchetto scaricato  
-  
 ```BASH   
 mkdir TrackingChain
 cd TrackingChain
@@ -31,7 +33,10 @@ wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.1.0-al
 tar xzvf triage-api-v0.1.0-alpha-linuxselfcontained.tar.gz  
 cd triage-api-v0.1.0-alpha-linuxselfcontained
 ```
-3. Aprire e modificare il file appsettings.json con la configurazione corretta per il database:
+  
+Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di file e cartelle, compreso l'eseguibile del servizio "Triage API" ed il file di configurazione appsettings.json.  
+  
+4. Aprire e modificare il file appsettings.json con la configurazione corretta per il database:
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
@@ -39,7 +44,7 @@ cd triage-api-v0.1.0-alpha-linuxselfcontained
     "UseMigrationScript": true
   }
 ```  
-4. Nel mio caso voglio creare un database chiamato "TrackingChain" ed il mio Sql Server è raggiungibile all'indirizzo:localhost porta: 5533 (se avete copiato i comandi per l'installazione di sql server su docker) quindi la configurazione sarà:  
+5. Per creare un database chiamato "TrackingChain" e configurare il tuo server SQL raggiungibile all'indirizzo localhost sulla porta 5533, dovrai apportare le seguenti modifiche:  
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
@@ -49,7 +54,7 @@ cd triage-api-v0.1.0-alpha-linuxselfcontained
 ```  
 Per maggiori informazioni sulle ConnectionString potete consultare https://www.connectionstrings.com/sql-server/  
   
-5. Lanciare il "Triage API":
+6. Lanciare il "Triage API":
 ```BASH  
 ./Triage.API
 ```  
