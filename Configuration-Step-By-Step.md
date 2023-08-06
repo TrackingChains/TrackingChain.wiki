@@ -298,3 +298,47 @@ Checker::Accounts è un array che contiene i GUID degli account configurati nell
 ```BASH  
 ./TransactionWatcher.Worker
 ```  
+  
+# Inviare richieste di TrackingChain  
+   ## Inviare richiesta su chain Rococo
+
+Se tutti i servizi sono stati lanciati, il Triage API sarà in ascolto su una porta http://localhost:5000 (vedi foto dell'installazione del servizio Triage API). Adesso sarà possibile inviare richieste tramite curl (o lo strumento che preferite per generare richieste http).
+
+```CURL
+curl -X 'POST' \
+  'http://localhost:5000/TrackingEntry/Product' \
+  -H 'accept: text/plain' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "code": "CAMICIA",
+  "data": "{colore: \"blu\"}",
+  "category": "Rococo Ink"
+}'
+```
+* Code: è il codice del prodotto che deve essere tracciato (lunghezz amassima 32 byte)
+* Data: è il valore associato al prodotto tracciato
+* Category: è la categoria al quale sarà associato il Tracking, necessaria per determinare a quale profilo di smart contract associare la transazione (e quindi decidere anche su quale chain dovrà finire)
+
+## Inviare richiesta su chain Shibuya Ink
+```CURL
+curl -X 'POST' \
+  'http://localhost:5000/TrackingEntry/Product' \
+  -H 'accept: text/plain' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "code": "CAMICIA",
+  "data": "{colore: \"blu\"}",
+  "category": "Shibuya Ink"
+}'
+```
+* Category: Da notareche è cambiato solamente il valore in quanto a questa categoria è stato associato uno smart contract che si trova su Shibuya Ink
+  
+## Approfondimenti  
+Le transazioni sono fatte per essere eseguite in serie in caso di CODE duplicati, in questo modo è garantita l'ordine temporale del Tracking, mentre per CODE diversi si procede con inserimento parallelo in modo da scalare, per questo motivo sono stati configurati più Dequeuer::Accounts nella configurazione del generator.
+
+## Swagger  
+Annzichè eseguire le cURL è possibile utilizzare anche l'interfaccia grafica offerta da Swagger, e presente all'inidirizzo  http://localhost:5000
+
+
+![Triage_Swagger_Insert](https://github.com/TrackingChains/TrackingChain/assets/58514549/ab76c128-200e-41a9-ad51-0ce2eebb445e)
+NB: Nella foto in esempio il servizio girava all'indirizzo http://localhost:7230
