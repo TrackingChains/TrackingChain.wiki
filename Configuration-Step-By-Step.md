@@ -76,11 +76,6 @@ Qua sotto è riportata una configurazione che contente di utilizzare le chain
 Anche gli account sono già provvisti di abbastanza gas per fare tutte le transazioni di prova, sono mancanti solo della private key a cui va sostituiti i ..... con la specifica private key che per sicurezza ho riportato in un [altra pagina](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step/) 
   
 ```SQL
-
---https://blockscout.com/shibuya/address/0xa0532A56179Eb1677D33709db82de6b5880f23c6
---https://moonbase.moonscan.io/address/0x55D64aB19C01e135b86429D9367DfCEE3EF615a3#code
---https://shibuya.subscan.io/account/aKpb5m5WBvTA164EdZhkYHU1SHBixY4QPnxbekMDUSfUYGd
-
 -- Astar Test EVM
 insert into [Accounts] (Id, ChainWriterAddress, ChainWatcherAddress, PrivateKey) values
 ('4F8E591B-6A9C-486E-AB2B-2B42ABBF5B23','https://shibuya.blastapi.io/c8707e18-84fe-4b15-9665-a2897c0687df', 'https://shibuya.blastapi.io/c8707e18-84fe-4b15-9665-a2897c0687df', '.........')
@@ -120,7 +115,6 @@ insert into [ProfileGroups] (Id, AggregationCode, Authority, Category, Name, Sma
 insert into [ProfileGroups] (Id, AggregationCode, Authority, Category, Name, SmartContractId, Priority) values
 ('51D944E7-CC29-4CA2-9B4D-78A07A503A52', NULL, NULL, 'Rococo Ink', 'Substrate Ink Contract Rococo', 4, 0)
 
-
 -- Profile Shibuya EVM
 insert into [AccountProfileGroup] (AccountId, ProfileGroupId, Priority) values
 ('4F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 0)
@@ -151,4 +145,4 @@ Qua sono presenti i valori estratti in fase di deploy degli smartcontract Ink ov
   
 Quindi se avete già riportato le private key giuste avendole sostituite ai "......" siete pronti per passare alla fase di lancio di tuti gli altri servizi  
   
-# Avvio servizzi
+# Avvio servizi
