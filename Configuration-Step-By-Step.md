@@ -305,6 +305,47 @@ Checker::Accounts is an array that contains the GUIDs of the accounts configured
 The watcher will use the [Subscan](https://www.subscan.io) service to be able to check the status of the transaction performed by the generator Worker, in the configuration file provided there is already an account used for the use of subscan. In the cases of the rococo chain which is not available on Subscan, all transactions once executed will be considered frozen, without any verification of the positive or negative outcome returned by the smart contract (any improvements in this phase are foreseen in the future improvements section and are not are included in these first milestones).
 For EVM chains instead there is no need for any scanner and the RPC node will be used to directly obtain the result of the transaction
   
+## Run Triage Web Application
+  
+1. Download the "Triage Web Application" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
+2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
+3. After downloading the package, the file to get is triage-web-application-v0.1.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run.
+  
+```BASH   
+mkdir TrackingChain
+cd TrackingChain
+wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.1.0-alpha/triage-web-application-v0.1.0-alpha-linuxselfcontained.tar.gz
+tar xzvf triage-web-application-v0.1.0-alpha-linuxselfcontained.tar.gz
+cd triage-web-application-v0.1.0-alpha-linuxselfcontained
+```
+  
+Once the package has been extracted, you should end up with a number of files and folders, including the "Triage.WebApplication" service executable and the appsettings.json configuration file.
+  
+4. Open and edit the appsettings.json file with the correct configuration for your database:
+```BASH  
+"Database": {
+    "DbType": "system.data.sqlclient",
+    "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;",
+    "UseMigrationScript": false
+  }
+```  
+5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes:  
+```BASH  
+"Database": {
+    "DbType": "system.data.sqlclient",
+    "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
+    "UseMigrationScript": false
+  }
+```  
+For more information about ConnectionStrings you can consult https://www.connectionstrings.com/sql-server/
+
+6. Launch the "Triage WebApplication":
+```BASH  
+./Triage.WebApplication --urls http://0.0.0.0:12345
+```  
+![AggregatorPool_01_Start](https://github.com/TrackingChains/TrackingChain/assets/58514549/1c35bfaa-d456-4816-a3eb-1e5780707af3)
+
+
 # Send TrackingChain requests 
    ## Send request on chain Rococo
 
