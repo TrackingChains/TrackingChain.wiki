@@ -2,12 +2,14 @@ The program configuration can be divided into several categories:
   
 # Ink Smart Contract  
   
+**NB:** Seed Database provider the already configuration that used already deployed smartcontract, so this section can be skipped as it is not needed. However, it is useful if you want to deploy a new smart contract or use chains that are not present by default. To do this, it is also necessary to generate the Substrate client for the chain, also [following this guide](https://github.com/TrackingChains/TrackingChain/wiki/How-to-support-a-new-Substrate-Chain), so you can skip to [next section](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step/_edit#triage-api-e-create-database).
+
 First, you need to deploy the smart contract and proceed with its configuration by following the steps below:
 1. [Guide Ink SmartContract](https://github.com/TrackingChains/TrackingChain/wiki/Ink-SmartContract) Follow this guide to deploy the smart contract.
 2. [Guide Seed Database](https://github.com/TrackingChains/TrackingChain/wiki/Seed-Database) Next, follow this guide for database seeding.
 3. [Guide Run Services](https://github.com/TrackingChains/TrackingChain/wiki/Run-Services) Finally, run this guide to start the services.
   
-Once these steps are completed, the smart contract will be deployed and configured to be used by all desired Accounts. Also, you will get the configuration values, such as BasicWeight, ByteWeight, RefTime and ProofSize, which will be needed for the next step of Seed Database.
+Once these steps are completed, the smart contract will be deployed and configured to be used by all desired Accounts. Also, you will get the configuration values, such as BasicWeight, ByteWeight, RefTime and ProofSize, which will be needed for the next step of Seed Database (the scripts are already configured correctly, so you won't need this data unless you are entering a new smartcontract/chain). 
   
 # Triage API e Create Database  
   ## Install Sql Server
