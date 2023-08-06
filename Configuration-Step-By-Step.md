@@ -67,7 +67,7 @@ Next, proceed with Data Seed to get a ready-to-go setup for onchain data ingesti
   
 ## Seed Database
   
-To install your favorite SQL client, you can choose from this list: [SQL Tools Overview](https://learn.microsoft.com/en-us/sql/tools/overview-sql-tools?view=sql-server- ver16). For Windows users, it is highly recommended to use [SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view =sql-server-ver16).
+To install your favorite SQL client, you can choose from this list: [SQL Tools Overview](https://learn.microsoft.com/en-us/sql/tools/overview-sql-tools?view=sql-server-ver16). For Windows users, it is highly recommended to use [SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16).
 
 In the configuration below, we use several chains:
   
