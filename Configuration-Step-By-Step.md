@@ -246,7 +246,10 @@ Dequeuer::Accounts è un array che contiene i GUID degli account configurati nel
 6. Lanciare il "Transaction Generator":
 ```BASH  
 ./TransactionGenerator.Worker
-```  
+```    
+  
+![Generator_01_Start](https://github.com/TrackingChains/TrackingChain/assets/58514549/cc8cb8b9-07a2-431a-addb-b3e87a9555c1)
+
 ## Installazione Transaction Watcher Worker Worker Service
 
 1. Scaricare il servizio "Watcher Worker" dalla [pagina delle release](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) su GitHub. Assicurarsi di scaricare la versione più recente, ma controllare sempre se sono disponibili nuove versioni rilasciate.  
