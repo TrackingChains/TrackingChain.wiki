@@ -300,6 +300,10 @@ Checker::Accounts is an array that contains the GUIDs of the accounts configured
 ```BASH  
 ./TransactionWatcher.Worker
 ```  
+
+### Requirement Subscan
+The watcher will use the [Subscan](https://www.subscan.io) service to be able to check the status of the transaction performed by the generator Worker, in the configuration file provided there is already an account used for the use of subscan. In the cases of the rococo chain which is not available on Subscan, all transactions once executed will be considered frozen, without any verification of the positive or negative outcome returned by the smart contract (any improvements in this phase are foreseen in the future improvements section and are not are included in these first milestones).
+For EVM chains instead there is no need for any scanner and the RPC node will be used to directly obtain the result of the transaction
   
 # Send TrackingChain requests 
    ## Send request on chain Rococo
