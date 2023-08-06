@@ -2,29 +2,29 @@ La configurazione del programma può essere suddivisa in diverse categorie:
   
 # Ink Smart Contract  
   
-Per prima cosa, è necessario eseguire il deploy dello smart contract e procedere alla sua configurazione seguendo i seguenti step:  
-1. [Guida Ink SmartContract](https://github.com/TrackingChains/TrackingChain/wiki/Ink-SmartContract) Seguire questa guida per il deploy dello smart contract.  
-2. [Guida Seed Database](https://github.com/TrackingChains/TrackingChain/wiki/Seed-Database) Successivamente, seguire questa guida per il seed del database.  
-3. [Guida Run Services](https://github.com/TrackingChains/TrackingChain/wiki/Run-Services) Infine, eseguire questa guida per avviare i servizi.  
+First, you need to deploy the smart contract and proceed with its configuration by following the steps below:
+1. [Guide Ink SmartContract](https://github.com/TrackingChains/TrackingChain/wiki/Ink-SmartContract) Follow this guide to deploy the smart contract.
+2. [Guide Seed Database](https://github.com/TrackingChains/TrackingChain/wiki/Seed-Database) Next, follow this guide for database seeding.
+3. [Guide Run Services](https://github.com/TrackingChains/TrackingChain/wiki/Run-Services) Finally, run this guide to start the services.
   
-Una volta completati questi passaggi, lo smart contract sarà deployato e configurato per essere utilizzato da tutti gli Account desiderati. Inoltre, otterrete i valori di configurazione, come BasicWeight, ByteWeight, RefTime e ProofSize, che saranno necessari per lo step successivo di Seed Database. 
+Once these steps are completed, the smart contract will be deployed and configured to be used by all desired Accounts. Also, you will get the configuration values, such as BasicWeight, ByteWeight, RefTime and ProofSize, which will be needed for the next step of Seed Database.
   
-# Triage API e Creazione Database  
-  ## Installazione Sql Server
-Attualmente, viene utilizzato il provider Microsoft SQL Server di default, ma è possibile utilizzare uno qualsiasi dei database supportati in questa [lista](https://learn.microsoft.com/en-us/ef/core/providers). Potete installare un SQL Server tramite Docker utilizzando i seguenti comandi:
+# Triage API e Create Database  
+  ## Install Sql Server
+Currently, the default Microsoft SQL Server provider is used, but you can use any of the supported databases in this [list](https://learn.microsoft.com/en-us/ef/core/providers). You can install a SQL Server via Docker using the following commands:
 
 ```BASE
 docker pull mcr.microsoft.com/mssql/server:2022-latest
 docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=YourStrong@Passw0rd" -p 5533:1433 --name sql1 --hostname sql1 -d mcr.microsoft.com/mssql/server:2022-latest
 ```
-  ## Installazione Triage API Service  
-Il servizio "Triage API" svolge un ruolo fondamentale nella gestione delle migrazioni automatiche, inclusa la creazione del database nella fase di primo avvio e le eventuali modifiche alla struttura in caso di aggiornamenti dell'applicativo. Questo processo avviene in modo automatico ogni volta che si avvia il "Triage API". Di seguito, vediamo come configurare e lanciare questo servizio.
+  ## Install Triage API Service  
+The "Triage API" service plays a fundamental role in the management of automatic migrations, including the creation of the database in the initial start-up phase and any changes to the structure in the event of application updates. This process happens automatically every time you start the "Triage API". Below, we see how to configure and launch this service.
   
-1. Scaricare il servizio "Triage API" dalla [pagina delle release](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) su GitHub. Assicurarsi di scaricare la versione più recente, ma controllare sempre se sono disponibili nuove versioni rilasciate.  
-2. La guida di seguito si basa su un sistema operativo Unix, ma gli stessi step possono essere seguiti su Windows e Mac.  
-3. Dopo aver scaricato il pacchetto, il file da ottenere è triage-api-v0.1.0-alpha-linuxselfcontained.tar.gz. Questo pacchetto è stato scelto come "selfcontained", quindi non sarà necessario installare il runtime .NET sulla macchina in cui verrà eseguito il servizio.  
+1. Download the "Triage API" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
+2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
+3. After downloading the package, the file to get is triage-api-v0.1.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run. 
   
-Se state utilizzando Windows o Mac, assicuratevi di adattare i comandi in base al sistema operativo in uso. Potete utilizzare uno strumento di estrazione dei file come 7-Zip o un software di compressione integrato nel sistema per estrarre il contenuto dell'archivio triage-api-v0.1.0-alpha-linuxselfcontained.tar.gz.
+If you're using Windows or Mac, make sure you adapt the commands according to your operating system. You can use a file extraction tool such as 7-Zip or your system's built-in compression software to extract the contents of the triage-api-v0.1.0-alpha-linuxselfcontained.tar.gz archive.
 
 ```BASH   
 mkdir TrackingChain
@@ -34,9 +34,9 @@ tar xzvf triage-api-v0.1.0-alpha-linuxselfcontained.tar.gz
 cd triage-api-v0.1.0-alpha-linuxselfcontained
 ```
   
-Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di file e cartelle, compreso l'eseguibile del servizio "Triage API" ed il file di configurazione appsettings.json.  
+Once the package has been extracted, you should end up with a number of files and folders, including the "Triage API" service executable and the appsettings.json configuration file.
   
-4. Aprire e modificare il file appsettings.json con la configurazione corretta per il database:
+4. Open and edit the appsettings.json file with the correct configuration for your database:
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
@@ -44,7 +44,7 @@ Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di fil
     "UseMigrationScript": true
   }
 ```  
-5. Per creare un database chiamato "TrackingChain" e configurare il tuo server SQL raggiungibile all'indirizzo localhost sulla porta 5533, dovrai apportare le seguenti modifiche:  
+5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes: 
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
@@ -52,32 +52,32 @@ Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di fil
     "UseMigrationScript": true
   }
 ```  
-Per maggiori informazioni sulle ConnectionString potete consultare https://www.connectionstrings.com/sql-server/  
+For more information about ConnectionStrings you can consult https://www.connectionstrings.com/sql-server/
   
-6. Lanciare il "Triage API":
+6. Launch the "Triage API":
 ```BASH  
 ./Triage.API
 ```  
 
 ![Triage_01_Executed_Migration](https://github.com/TrackingChains/TrackingChain/assets/58514549/03d4d5ae-5e40-4120-a1c9-260b8728ebdd)
 
-La foto mostra che il servizio è stato lanciato e ha eseguito la Migration Db, creando il database durante il primo avvio.
+The photo shows that the service has been launched and has performed the Migrate Db, creating the database during the first start.
 
-Successivamente, procedere con il Seed dei dati per ottenere una configurazione pronta all'uso per l'inserimento di dati onchain.  
+Next, proceed with Data Seed to get a ready-to-go setup for onchain data ingestion.
   
 ## Seed Database
   
-Per installare il vostro client SQL preferito, potete scegliere da questa lista: [SQL Tools Overview](https://learn.microsoft.com/en-us/sql/tools/overview-sql-tools?view=sql-server-ver16). Per gli utenti Windows, è caldamente consigliato utilizzare [SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16).
+To install your favorite SQL client, you can choose from this list: [SQL Tools Overview](https://learn.microsoft.com/en-us/sql/tools/overview-sql-tools?view=sql-server- ver16). For Windows users, it is highly recommended to use [SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view =sql-server-ver16).
 
-Nella configurazione riportata di seguito, utilizziamo diverse chain:
+In the configuration below, we use several chains:
   
-Qua sotto è riportata una configurazione che contente di utilizzare le chain  
+Below is a configuration that allows you to use chains
 * Contract Rococo  
 * Shibuya Substrate  
 * Shibuya EVM  
 * Moonbase EVM  
   
-Gli account forniti sono già provvisti di abbastanza gas per eseguire tutte le transazioni di prova. Tuttavia, mancano ancora le private key, che andranno sostituite con le specifiche private key riportate in [questa altra pagina](https://github.com/TrackingChains/TrackingChain/wiki/Link-Guid-Key) per garantire la sicurezza.
+Provided accounts are already stocked with enough gas to perform all test transactions. However, the private keys are still missing, which will need to be replaced with the specific private keys listed on [this other page](https://github.com/TrackingChains/TrackingChain/wiki/Link-Guid-Key) to ensure security.
   
 ```SQL
 -- Astar Test EVM
@@ -142,7 +142,7 @@ insert into [AccountProfileGroup] (AccountId, ProfileGroupId, Priority) values
 ('2F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '51D944E7-CC29-4CA2-9B4D-78A07A503A52', 0)
 ```  
   
-Da notare che nelle righe relative alla tabella SmartContract, nella colonna "ExtraInfo" è presente un oggetto JSON.
+Note that in the rows relating to the Smart Contract table, a JSON object is present in the "ExtraInfo" column.
 ```json 
 {
   "InsertTrackSelectorValue": "0x1ba63d86",
@@ -154,16 +154,16 @@ Da notare che nelle righe relative alla tabella SmartContract, nella colonna "Ex
   "WaitingSecondsForWatcherTx": 90
 }
 ```  
-Qua sono presenti i valori estratti in fase di deploy degli smartcontract Ink ovvero ProofSize, RefTime, BasicWeight, ByteWeight in questo caso non dovrete fare niente perchè sono già stati inseriti valori corretti.  
+Here are the values extracted during the deployment of the Ink smart contracts, i.e. ProofSize, RefTime, BasicWeight, ByteWeight in this case you won't have to do anything because correct values have already been entered.
   
-Inoltre, se avete sostituito correttamente le private key mancanti con quelle specificate nella [pagina dedicata](https://github.com/TrackingChains/TrackingChain/wiki/Link-Guid-Key), allora siete pronti per procedere alla fase di lancio degli altri servizi.
+Also, if you have correctly replaced the missing private keys with the ones specified in the [dedicated page](https://github.com/TrackingChains/TrackingChain/wiki/Link-Guid-Key), allora siete pronti per procedere alla fase di lancio degli altri servizi.
   
-# Avvio servizi  
-   ## Installazione Aggregator Pool Worker Service
+# Starting services
+   ## Run Aggregator Pool Worker Service
   
-1. Scaricare il servizio "Aggregator Pool Worker" dalla [pagina delle release](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) su GitHub. Assicurarsi di scaricare la versione più recente, ma controllare sempre se sono disponibili nuove versioni rilasciate.  
-2. La guida di seguito si basa su un sistema operativo Unix, ma gli stessi step possono essere seguiti su Windows e Mac.  
-3. Dopo aver scaricato il pacchetto, il file da ottenere è aggregator-pool-worker-v0.1.0-alpha-linuxselfcontained.tar.gz. Questo pacchetto è stato scelto come "selfcontained", quindi non sarà necessario installare il runtime .NET sulla macchina in cui verrà eseguito il servizio.  
+1. Download the "Aggregator Pool Worker" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
+2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
+3. After downloading the package, the file to get is aggregator-pool-worker-v0.1.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run.
 
 ```BASH   
 mkdir TrackingChain
@@ -173,9 +173,9 @@ tar xzvf aggregator-pool-worker-v0.1.0-alpha-linuxselfcontained.tar.gz
 cd aggregator-pool-worker-v0.1.0-alpha-linuxselfcontained
 ```
   
-Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di file e cartelle, compreso l'eseguibile del servizio "AggregatorPool.Worker" ed il file di configurazione appsettings.json.  
+Once the package has been extracted, you should end up with a number of files and folders, including the "AggregatorPool.Worker" service executable and the appsettings.json configuration file.
   
-4. Aprire e modificare il file appsettings.json con la configurazione corretta per il database:
+4. Open and edit the appsettings.json file with the correct configuration for your database:
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
@@ -183,7 +183,7 @@ Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di fil
     "UseMigrationScript": true
   }
 ```  
-5. Per creare un database chiamato "TrackingChain" e configurare il tuo server SQL raggiungibile all'indirizzo localhost sulla porta 5533, dovrai apportare le seguenti modifiche:  
+5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes:  
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
@@ -191,19 +191,19 @@ Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di fil
     "UseMigrationScript": true
   }
 ```  
-Per maggiori informazioni sulle ConnectionString potete consultare https://www.connectionstrings.com/sql-server/  
+For more information about ConnectionStrings you can consult https://www.connectionstrings.com/sql-server/
 
-6. Lanciare il "Aggregator Pool":
+6. Launch the "Aggregator Pool":
 ```BASH  
 ./AggregatorPool.Worker
 ```  
 ![AggregatorPool_01_Start](https://github.com/TrackingChains/TrackingChain/assets/58514549/1c35bfaa-d456-4816-a3eb-1e5780707af3)
 
-## Installazione Transaction Generator Worker Service
+## Run Transaction Generator Worker Service
 
-1. Scaricare il servizio "Transaction Generator Worker" dalla [pagina delle release](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) su GitHub. Assicurarsi di scaricare la versione più recente, ma controllare sempre se sono disponibili nuove versioni rilasciate.  
-2. La guida di seguito si basa su un sistema operativo Unix, ma gli stessi step possono essere seguiti su Windows e Mac.  
-3. Dopo aver scaricato il pacchetto, il file da ottenere è transaction-generator-worker-v0.1.0-alpha-linuxselfcontained.tar.gz. Questo pacchetto è stato scelto come "selfcontained", quindi non sarà necessario installare il runtime .NET sulla macchina in cui verrà eseguito il servizio.  
+1. Download the "Transaction Generator Worker" service from the [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
+2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
+3. After downloading the package, the file to get is transaction-generator-worker-v0.1.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run. 
 
 ```BASH   
 mkdir TrackingChain
@@ -213,9 +213,9 @@ tar xzvf transaction-generator-worker-v0.1.0-alpha-linuxselfcontained.tar.gz
 cd transaction-generator-worker-v0.1.0-alpha-linuxselfcontained
 ```
   
-Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di file e cartelle, compreso l'eseguibile del servizio "TransactionGenerator.Worker" ed il file di configurazione appsettings.json.  
+Once the package has been extracted, you should get a number of files and folders, including the "TransactionGenerator.Worker" service executable and the appsettings.json configuration file.
   
-4. Aprire e modificare il file appsettings.json con la configurazione corretta per il database:
+4. Open and edit the appsettings.json file with the correct configuration for your database:
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
@@ -223,7 +223,7 @@ Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di fil
     "UseMigrationScript": true
   }
 ```  
-5. Per creare un database chiamato "TrackingChain" e configurare il tuo server SQL raggiungibile all'indirizzo localhost sulla porta 5533, dovrai apportare le seguenti modifiche, inoltre è stata aggiunta anche la sezione Dequeuer::Accounts:  
+5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes, and the Dequeuer::Accounts section has also been added:
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
@@ -242,7 +242,7 @@ Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di fil
     ]
   }
 ```  
-Dequeuer::Accounts è un array che contiene i GUID degli account configurati nella tabella sql Account. In questo modo il servizio saprà che dovrà avviare un istanza per ogni account trovato. Questa configurazione è necessaria per garantire che più worker possano essere avviati, ognuno con una configurazione di account diversa, in modo da evitare un sovraccarico eccessivo su una singola macchina. Il requisito fondamentale è che ogni account abbia una sola ed esclusiva istanza del processo per evitare potenziali problemi di concorrenza tra gli account con lo stesso GUID.
+Dequeuer::Accounts is an array containing the GUIDs of the accounts configured in the Accounts sql table. This way the service will know that it has to start an instance for each account found. This configuration is necessary to ensure that multiple workers can be started, each with a different account configuration, to avoid excessive overhead on a single machine. The key requirement is that each account has only one unique instance of the process to avoid potential concurrency issues between accounts with the same GUID.
 
 6. Lanciare il "Transaction Generator":
 ```BASH  
@@ -251,11 +251,11 @@ Dequeuer::Accounts è un array che contiene i GUID degli account configurati nel
   
 ![Generator_01_Start](https://github.com/TrackingChains/TrackingChain/assets/58514549/cc8cb8b9-07a2-431a-addb-b3e87a9555c1)
 
-## Installazione Transaction Watcher Worker Worker Service
+## Run Transaction Watcher Worker Service
 
-1. Scaricare il servizio "Watcher Worker" dalla [pagina delle release](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) su GitHub. Assicurarsi di scaricare la versione più recente, ma controllare sempre se sono disponibili nuove versioni rilasciate.  
-2. La guida di seguito si basa su un sistema operativo Unix, ma gli stessi step possono essere seguiti su Windows e Mac.  
-3. Dopo aver scaricato il pacchetto, il file da ottenere è transaction-watcher-worker-v0.1.0-alpha-linuxselfcontained.tar.gz. Questo pacchetto è stato scelto come "selfcontained", quindi non sarà necessario installare il runtime .NET sulla macchina in cui verrà eseguito il servizio.  
+1. Download the "Watcher Worker" service from the [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.  
+2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
+3. After downloading the package, the file to get is transaction-watcher-worker-v0.1.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run. 
 
 ```BASH   
 mkdir TrackingChain
@@ -265,9 +265,9 @@ tar xzvf transaction-watcher-worker-v0.1.0-alpha-linuxselfcontained.tar.gz
 cd transaction-watcher-worker-v0.1.0-alpha-linuxselfcontained
 ```
   
-Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di file e cartelle, compreso l'eseguibile del servizio "TransactionWatcher.Worker" ed il file di configurazione appsettings.json.  
+Once the package has been extracted, you should get a number of files and folders, including the "TransactionWatcher.Worker" service executable and the appsettings.json configuration file. 
   
-4. Aprire e modificare il file appsettings.json con la configurazione corretta per il database:
+4. Open and edit the appsettings.json file with the correct configuration for your database:
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
@@ -275,7 +275,7 @@ Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di fil
     "UseMigrationScript": true
   }
 ```  
-5. Per creare un database chiamato "TrackingChain" e configurare il tuo server SQL raggiungibile all'indirizzo localhost sulla porta 5533, dovrai apportare le seguenti modifiche, inoltre è stata aggiunta anche la sezione Dequeuer::Accounts:  
+5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes, and the Dequeuer::Accounts section has also been added:
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
@@ -294,17 +294,17 @@ Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di fil
     ]
   }
 ```  
-Checker::Accounts è un array che contiene i GUID degli account configurati nella tabella sql Account. In questo modo il servizio saprà che dovrà avviare un istanza per ogni account trovato. Questa configurazione è necessaria per garantire che più worker possano essere avviati, ognuno con una configurazione di account diversa, in modo da evitare un sovraccarico eccessivo su una singola macchina. Il requisito fondamentale è che ogni account abbia una sola ed esclusiva istanza del processo per evitare potenziali problemi di concorrenza tra gli account con lo stesso GUID.
+Checker::Accounts is an array that contains the GUIDs of the accounts configured in the SQL table Account. This way, the service will know that it needs to start an instance for each account found. This configuration is necessary to ensure that multiple workers can be launched, each with a different account configuration, to avoid excessive overload on a single machine. The fundamental requirement is that each account has a unique and exclusive instance of the process to prevent potential concurrency issues among accounts with the same GUID.
 
 6. Lanciare il "Transaction Watcher":
 ```BASH  
 ./TransactionWatcher.Worker
 ```  
   
-# Inviare richieste di TrackingChain  
-   ## Inviare richiesta su chain Rococo
+# Send TrackingChain requests 
+   ## Send request on chain Rococo
 
-Se tutti i servizi sono stati lanciati, il Triage API sarà in ascolto su una porta http://localhost:5000 (vedi foto dell'installazione del servizio Triage API). Adesso sarà possibile inviare richieste tramite curl (o lo strumento che preferite per generare richieste http).
+If all services have been launched successfully, the Triage API will be listening on the HTTP port http://localhost:5000/ (as shown in the installation photo of the Triage API service). Now, you can send requests using cURL (or the HTTP request generation tool of your preference).
 
 ```CURL
 curl -X 'POST' \
@@ -317,10 +317,10 @@ curl -X 'POST' \
   "category": "Rococo Ink"
 }'
 ```
-* Code: è il codice del prodotto che deve essere tracciato (lunghezz amassima 32 byte)
-* Data: è il valore associato al prodotto tracciato
-* Category: è la categoria al quale sarà associato il Tracking, necessaria per determinare a quale profilo di smart contract associare la transazione (e quindi decidere anche su quale chain dovrà finire)
-
+* Code: is the product code that needs to be tracked (maximum length 32 bytes).
+* Data: is the value associated with the tracked product.
+* Category: is the category to which the Tracking will be associated, necessary to determine which smart contract profile to link the transaction (and therefore decide on which chain it should end up).
+  
 ## Inviare richiesta su chain Shibuya Ink
 ```CURL
 curl -X 'POST' \
@@ -336,11 +336,10 @@ curl -X 'POST' \
 * Category: Da notareche è cambiato solamente il valore in quanto a questa categoria è stato associato uno smart contract che si trova su Shibuya Ink
   
 ## Approfondimenti  
-Le transazioni sono fatte per essere eseguite in serie in caso di CODE duplicati, in questo modo è garantita l'ordine temporale del Tracking, mentre per CODE diversi si procede con inserimento parallelo in modo da scalare, per questo motivo sono stati configurati più Dequeuer::Accounts nella configurazione del generator.
+Transactions are designed to be executed in series in case of duplicate CODEs, ensuring the chronological order of Tracking. However, for different CODEs, parallel insertion is used for scalability. That's why multiple Dequeuer::Accounts have been configured in the generator's settings.
 
 ## Swagger  
-Annzichè eseguire le cURL è possibile utilizzare anche l'interfaccia grafica offerta da Swagger, e presente all'inidirizzo  http://localhost:5000
-
-
+Instead of executing cURL commands, it is possible to use the graphical interface provided by Swagger, which is accessible at http://localhost:5000/.
+  
 ![Triage_Swagger_Insert](https://github.com/TrackingChains/TrackingChain/assets/58514549/ab76c128-200e-41a9-ad51-0ce2eebb445e)
-NB: Nella foto in esempio il servizio girava all'indirizzo http://localhost:7230
+NB: In the example photo the service ran at the address http://localhost:7230
