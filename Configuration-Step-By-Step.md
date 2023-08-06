@@ -4,20 +4,20 @@ La configurazione del programma può essere suddivisa in diverse categorie:
   
 Per prima cosa, è necessario eseguire il deploy dello smart contract e procedere alla sua configurazione seguendo i seguenti step:  
 1. [Guida Ink SmartContract](https://github.com/TrackingChains/TrackingChain/wiki/Ink-SmartContract) Seguire questa guida per il deploy dello smart contract.  
-1. [Guida Seed Database](https://github.com/TrackingChains/TrackingChain/wiki/Seed-Database) Successivamente, seguire questa guida per il seed del database.  
-1. [Guida Run Services](https://github.com/TrackingChains/TrackingChain/wiki/Run-Services) Infine, eseguire questa guida per avviare i servizi.  
+2. [Guida Seed Database](https://github.com/TrackingChains/TrackingChain/wiki/Seed-Database) Successivamente, seguire questa guida per il seed del database.  
+3. [Guida Run Services](https://github.com/TrackingChains/TrackingChain/wiki/Run-Services) Infine, eseguire questa guida per avviare i servizi.  
   
 Una volta completati questi passaggi, lo smart contract sarà deployato e configurato per essere utilizzato da tutti gli Account desiderati. Inoltre, otterrete i valori di configurazione, come BasicWeight, ByteWeight, RefTime e ProofSize, che saranno necessari per lo step successivo di Seed Database. 
   
 # Triage API e Creazione Database  
-  
+  ## Installazione Sql Server
 Attualmente, viene utilizzato il provider Microsoft SQL Server di default, ma è possibile utilizzare uno qualsiasi dei database supportati in questa [lista](https://learn.microsoft.com/en-us/ef/core/providers). Potete installare un SQL Server tramite Docker utilizzando i seguenti comandi:
 
 ```BASE
 docker pull mcr.microsoft.com/mssql/server:2022-latest
 docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=YourStrong@Passw0rd" -p 5533:1433 --name sql1 --hostname sql1 -d mcr.microsoft.com/mssql/server:2022-latest
 ```
-  
+  ## Installazione Triage API Service  
 Il servizio "Triage API" svolge un ruolo fondamentale nella gestione delle migrazioni automatiche, inclusa la creazione del database nella fase di primo avvio e le eventuali modifiche alla struttura in caso di aggiornamenti dell'applicativo. Questo processo avviene in modo automatico ogni volta che si avvia il "Triage API". Di seguito, vediamo come configurare e lanciare questo servizio.
   
 1. Scaricare il servizio "Triage API" dalla [pagina delle release](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) su GitHub. Assicurarsi di scaricare la versione più recente, ma controllare sempre se sono disponibili nuove versioni rilasciate.  
@@ -63,8 +63,10 @@ Per maggiori informazioni sulle ConnectionString potete consultare https://www.c
 
 La foto mostra che il servizio è stato lanciato e ha eseguito la Migration Db, creando il database durante il primo avvio.
 
-Successivamente, procedere con il Seed dei dati per ottenere una configurazione pronta all'uso per l'inserimento di dati onchain.
-
+Successivamente, procedere con il Seed dei dati per ottenere una configurazione pronta all'uso per l'inserimento di dati onchain.  
+  
+## Seed Database
+  
 Per installare il vostro client SQL preferito, potete scegliere da questa lista: [SQL Tools Overview](https://learn.microsoft.com/en-us/sql/tools/overview-sql-tools?view=sql-server-ver16). Per gli utenti Windows, è caldamente consigliato utilizzare [SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16).
 
 Nella configurazione riportata di seguito, utilizziamo diverse chain:
@@ -156,4 +158,140 @@ Qua sono presenti i valori estratti in fase di deploy degli smartcontract Ink ov
   
 Inoltre, se avete sostituito correttamente le private key mancanti con quelle specificate nella [pagina dedicata](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step/), allora siete pronti per procedere alla fase di lancio degli altri servizi.
   
-# Avvio servizi
+# Avvio servizi  
+   ## Installazione Aggregator Pool Worker Service
+  
+1. Scaricare il servizio "Aggregator Pool Worker" dalla [pagina delle release](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) su GitHub. Assicurarsi di scaricare la versione più recente, ma controllare sempre se sono disponibili nuove versioni rilasciate.  
+2. La guida di seguito si basa su un sistema operativo Unix, ma gli stessi step possono essere seguiti su Windows e Mac.  
+3. Dopo aver scaricato il pacchetto, il file da ottenere è aggregator-pool-worker-v0.1.0-alpha-linuxselfcontained.tar.gz. Questo pacchetto è stato scelto come "selfcontained", quindi non sarà necessario installare il runtime .NET sulla macchina in cui verrà eseguito il servizio.  
+
+```BASH   
+mkdir TrackingChain
+cd TrackingChain
+wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.1.0-alpha/aggregator-pool-worker-v0.1.0-alpha-linuxselfcontained.tar.gz
+tar xzvf aggregator-pool-worker-v0.1.0-alpha-linuxselfcontained.tar.gz
+cd aggregator-pool-worker-v0.1.0-alpha-linuxselfcontained
+```
+  
+Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di file e cartelle, compreso l'eseguibile del servizio "AggregatorPool.Worker" ed il file di configurazione appsettings.json.  
+  
+4. Aprire e modificare il file appsettings.json con la configurazione corretta per il database:
+```BASH  
+"Database": {
+    "DbType": "system.data.sqlclient",
+    "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;",
+    "UseMigrationScript": true
+  }
+```  
+5. Per creare un database chiamato "TrackingChain" e configurare il tuo server SQL raggiungibile all'indirizzo localhost sulla porta 5533, dovrai apportare le seguenti modifiche:  
+```BASH  
+"Database": {
+    "DbType": "system.data.sqlclient",
+    "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
+    "UseMigrationScript": true
+  }
+```  
+Per maggiori informazioni sulle ConnectionString potete consultare https://www.connectionstrings.com/sql-server/  
+
+6. Lanciare il "Aggregator Pool":
+```BASH  
+./AggregatorPool.Worker
+```  
+![AggregatorPool_01_Start](https://github.com/TrackingChains/TrackingChain/assets/58514549/1c35bfaa-d456-4816-a3eb-1e5780707af3)
+
+## Installazione Transaction Generator Worker Service
+
+1. Scaricare il servizio "Transaction Generator Worker" dalla [pagina delle release](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) su GitHub. Assicurarsi di scaricare la versione più recente, ma controllare sempre se sono disponibili nuove versioni rilasciate.  
+2. La guida di seguito si basa su un sistema operativo Unix, ma gli stessi step possono essere seguiti su Windows e Mac.  
+3. Dopo aver scaricato il pacchetto, il file da ottenere è transaction-generator-worker-v0.1.0-alpha-linuxselfcontained.tar.gz. Questo pacchetto è stato scelto come "selfcontained", quindi non sarà necessario installare il runtime .NET sulla macchina in cui verrà eseguito il servizio.  
+
+```BASH   
+mkdir TrackingChain
+cd TrackingChain
+wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.1.0-alpha/transaction-generator-worker-v0.1.0-alpha-linuxselfcontained.tar.gz
+tar xzvf transaction-generator-worker-v0.1.0-alpha-linuxselfcontained.tar.gz
+cd transaction-generator-worker-v0.1.0-alpha-linuxselfcontained
+```
+  
+Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di file e cartelle, compreso l'eseguibile del servizio "TransactionGenerator.Worker" ed il file di configurazione appsettings.json.  
+  
+4. Aprire e modificare il file appsettings.json con la configurazione corretta per il database:
+```BASH  
+"Database": {
+    "DbType": "system.data.sqlclient",
+    "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;",
+    "UseMigrationScript": true
+  }
+```  
+5. Per creare un database chiamato "TrackingChain" e configurare il tuo server SQL raggiungibile all'indirizzo localhost sulla porta 5533, dovrai apportare le seguenti modifiche, inoltre è stata aggiunta anche la sezione Dequeuer::Accounts:  
+```BASH  
+"Database": {
+    "DbType": "system.data.sqlclient",
+    "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
+    "UseMigrationScript": true
+  },
+  "Dequeuer": {
+    "Accounts": [
+      "1F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "2F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "4F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "5F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "9F8E591B-6A9C-486E-AB2B-2B42ABBF5B23"
+    ]
+  }
+```  
+Dequeuer::Accounts è un array che contiene i GUID degli account configurati nella tabella sql Account. In questo modo il servizio saprà che dovrà avviare un istanza per ogni account trovato. Questa configurazione è necessaria per garantire che più worker possano essere avviati, ognuno con una configurazione di account diversa, in modo da evitare un sovraccarico eccessivo su una singola macchina. Il requisito fondamentale è che ogni account abbia una sola ed esclusiva istanza del processo per evitare potenziali problemi di concorrenza tra gli account con lo stesso GUID.
+
+6. Lanciare il "Transaction Generator":
+```BASH  
+./TransactionGenerator.Worker
+```  
+## Installazione Transaction Watcher Worker Worker Service
+
+1. Scaricare il servizio "Watcher Worker" dalla [pagina delle release](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.1.0-alpha) su GitHub. Assicurarsi di scaricare la versione più recente, ma controllare sempre se sono disponibili nuove versioni rilasciate.  
+2. La guida di seguito si basa su un sistema operativo Unix, ma gli stessi step possono essere seguiti su Windows e Mac.  
+3. Dopo aver scaricato il pacchetto, il file da ottenere è transaction-watcher-worker-v0.1.0-alpha-linuxselfcontained.tar.gz. Questo pacchetto è stato scelto come "selfcontained", quindi non sarà necessario installare il runtime .NET sulla macchina in cui verrà eseguito il servizio.  
+
+```BASH   
+mkdir TrackingChain
+cd TrackingChain
+wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.1.0-alpha/transaction-watcher-worker-v0.1.0-alpha-linuxselfcontained.tar.gz
+tar xzvf transaction-watcher-worker-v0.1.0-alpha-linuxselfcontained.tar.gz
+cd transaction-watcher-worker-v0.1.0-alpha-linuxselfcontained
+```
+  
+Una volta che il pacchetto è stato estratto, dovreste ottenere una serie di file e cartelle, compreso l'eseguibile del servizio "TransactionWatcher.Worker" ed il file di configurazione appsettings.json.  
+  
+4. Aprire e modificare il file appsettings.json con la configurazione corretta per il database:
+```BASH  
+"Database": {
+    "DbType": "system.data.sqlclient",
+    "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;",
+    "UseMigrationScript": true
+  }
+```  
+5. Per creare un database chiamato "TrackingChain" e configurare il tuo server SQL raggiungibile all'indirizzo localhost sulla porta 5533, dovrai apportare le seguenti modifiche, inoltre è stata aggiunta anche la sezione Dequeuer::Accounts:  
+```BASH  
+"Database": {
+    "DbType": "system.data.sqlclient",
+    "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
+    "UseMigrationScript": true
+  },
+  "Checker": {
+    "Accounts": [
+      "1F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "2F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "4F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "5F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "9F8E591B-6A9C-486E-AB2B-2B42ABBF5B23"
+    ]
+  }
+```  
+Checker::Accounts è un array che contiene i GUID degli account configurati nella tabella sql Account. In questo modo il servizio saprà che dovrà avviare un istanza per ogni account trovato. Questa configurazione è necessaria per garantire che più worker possano essere avviati, ognuno con una configurazione di account diversa, in modo da evitare un sovraccarico eccessivo su una singola macchina. Il requisito fondamentale è che ogni account abbia una sola ed esclusiva istanza del processo per evitare potenziali problemi di concorrenza tra gli account con lo stesso GUID.
+
+6. Lanciare il "Transaction Watcher":
+```BASH  
+./TransactionWatcher.Worker
+```  
