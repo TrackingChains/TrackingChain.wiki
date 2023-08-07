@@ -36,4 +36,12 @@
 
 Code:T-SHIRT-524313 converted to Byte32 0x542d53484952542d353234333133000000000000000000000000000000000000
 
+## Registry API
+
+![RegistryAPI](https://github.com/TrackingChains/TrackingChain/assets/58514549/34af5ca9-4967-4350-b3df-bdd102418fbb)
+  
+![RegistryAPI2](https://github.com/TrackingChains/TrackingChain/assets/58514549/16e34af3-ee46-43a4-99cb-7fd8bc6fa28b)
+  
+![RegistryAPI3](https://github.com/TrackingChains/TrackingChain/assets/58514549/f58e6ceb-2e03-4d1d-b255-3172984cb2e9)
+  
 
