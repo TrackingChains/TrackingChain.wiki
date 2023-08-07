@@ -46,8 +46,12 @@ Code:T-SHIRT-524313 converted to Byte32 0x542d53484952542d3532343331330000000000
   
 ## Subscan View  
   
-[View OnChain History](https://shibuya.subscan.io/account/XqLt7FSZrn8nffSGkRYWZKn4JCWZBvHNH3sTRnQL4qDr2Dp)  
+[View Shibuya Ink OnChain History](https://shibuya.subscan.io/account/XqLt7FSZrn8nffSGkRYWZKn4JCWZBvHNH3sTRnQL4qDr2Dp)  
 
 ![SubScanView](https://github.com/TrackingChains/TrackingChain/assets/58514549/cc87e449-52d7-4294-9325-b1a001ad0de5)
 
-
+## (Optional) EVM Viewer  
+  
+This link can be used for see al onchain data for EVM smart contract used in the seed database  
+[View Shibuya EVM OnChain History](https://blockscout.com/shibuya/address/0xa0532A56179Eb1677D33709db82de6b5880f23c6)  
+[View Moonbase EVM OnChain History](https://moonbase.moonscan.io/address/0x55D64aB19C01e135b86429D9367DfCEE3EF615a3#code)  
