@@ -10,7 +10,7 @@
 * [AccountProfileGroup](https://github.com/TrackingChains/TrackingChain/wiki/Table-AccountProfileGroup)
 * [Accounts](https://github.com/TrackingChains/TrackingChain/wiki/Table-Accounts)
 * [ProfileGroups](https://github.com/TrackingChains/TrackingChain/wiki/Table-ProfileGroups)
-* [TransactionPendings](https://github.com/TrackingChains/TrackingChain/wiki/Table-SmartContract)
+* [SmartContract](https://github.com/TrackingChains/TrackingChain/wiki/Table-SmartContract)
 * [Test Data Seed](https://github.com/TrackingChains/TrackingChain/wiki/Seed-Database)
   
 # Ink SmartContract  
