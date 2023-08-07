@@ -1,8 +1,8 @@
-## Tracking Data Insert
+## Tracking Data Insert (via WebApplication)
 
 ![WebApi_Insert](https://github.com/TrackingChains/TrackingChain/assets/58514549/ba8d156a-4189-4c1f-a7f5-ebc00d87fe9a)
 
-## Tracking Data Recevied
+## Tracking Data Recevied (via WebApplication)
 
 ![WebApi_02_Insert](https://github.com/TrackingChains/TrackingChain/assets/58514549/f2d98f30-2097-4a4d-a175-8fc6dc56a9e8)
 
