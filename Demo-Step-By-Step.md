@@ -44,4 +44,10 @@ Code:T-SHIRT-524313 converted to Byte32 0x542d53484952542d3532343331330000000000
   
 ![RegistryAPI3](https://github.com/TrackingChains/TrackingChain/assets/58514549/f58e6ceb-2e03-4d1d-b255-3172984cb2e9)
   
+## Subscan View  
+  
+[View OnChain History](https://shibuya.subscan.io/account/XqLt7FSZrn8nffSGkRYWZKn4JCWZBvHNH3sTRnQL4qDr2Dp)  
+
+![SubScanView](https://github.com/TrackingChains/TrackingChain/assets/58514549/cc87e449-52d7-4294-9325-b1a001ad0de5)
+
 
