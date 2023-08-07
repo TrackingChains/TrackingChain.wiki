@@ -1,5 +1,7 @@
 # Guide  
-To execute the unitests please follow the three steps: (required dotnet, alternatively you can see the tests launched directly on the [github action](https://github.com/TrackingChains/TrackingChain/actions/workflows/dotnet.yml)
+To execute the unitests please follow the three steps:  
+  
+**NB:** Required Dotnet (alternatively you can see the tests launched directly on the [github action](https://github.com/TrackingChains/TrackingChain/actions/workflows/dotnet.yml))
   
 ```BASH
 git clone https://github.com/TrackingChains/TrackingChain.git  
