@@ -1,5 +1,6 @@
 # Configuration  
-* [Step By Step](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step)  
+* [Step By Step](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step) 
+* [Demo Step By Step](https://github.com/TrackingChains/TrackingChain/wiki/Demo-Step-By-Step)  
   
 # Developer  
 * [How to Integrate Substrate Chain](https://github.com/TrackingChains/TrackingChain/wiki/How-to-support-a-new-Substrate-Chain)
