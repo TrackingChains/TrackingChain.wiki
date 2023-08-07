@@ -10,10 +10,6 @@
 
 ![WebApi_03_InsertLog](https://github.com/TrackingChains/TrackingChain/assets/58514549/fdd84596-b205-4dda-970a-8b7396124a63)
 
-## Web Application Recevied Tracking Data
-
-![WebApi_03_InsertLog](https://github.com/TrackingChains/TrackingChain/assets/58514549/fdd84596-b205-4dda-970a-8b7396124a63)
-
 ## Pool Take Triage Data
 
 ![WebApi_03_Pool](https://github.com/TrackingChains/TrackingChain/assets/58514549/0d5a0c87-c7bc-405a-a493-d05b5762923f)
@@ -52,6 +48,6 @@ Code:T-SHIRT-524313 converted to Byte32 0x542d53484952542d3532343331330000000000
 
 ## (Optional) EVM Viewer  
   
-This link can be used for see al onchain data for EVM smart contract used in the seed database  
+This link can be used for see all onchain data for EVM smart contract used in the seed database  
 [View Shibuya EVM OnChain History](https://blockscout.com/shibuya/address/0xa0532A56179Eb1677D33709db82de6b5880f23c6)  
 [View Moonbase EVM OnChain History](https://moonbase.moonscan.io/address/0x55D64aB19C01e135b86429D9367DfCEE3EF615a3#code)  
