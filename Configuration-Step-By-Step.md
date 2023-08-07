@@ -223,16 +223,14 @@ Once the package has been extracted, you should get a number of files and folder
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
-    "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;",
-    "UseMigrationScript": true
+    "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;"
   }
 ```  
 5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes, and the Dequeuer::Accounts section has also been added:
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
-    "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
-    "UseMigrationScript": true
+    "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;"
   },
   "Dequeuer": {
     "Accounts": [
@@ -275,16 +273,14 @@ Once the package has been extracted, you should get a number of files and folder
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
-    "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;",
-    "UseMigrationScript": true
+    "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;"
   }
 ```  
 5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes, and the Dequeuer::Accounts section has also been added:
 ```BASH  
 "Database": {
     "DbType": "system.data.sqlclient",
-    "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
-    "UseMigrationScript": true
+    "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;"
   },
   "Checker": {
     "Accounts": [
@@ -304,6 +300,8 @@ Checker::Accounts is an array that contains the GUIDs of the accounts configured
 ```BASH  
 ./TransactionWatcher.Worker
 ```  
+
+![WatcherStart](https://github.com/TrackingChains/TrackingChain/assets/58514549/302a8051-d3b5-46c6-84f8-18e2f8489c0a)
 
 ### Requirement Subscan
 The watcher will use the [Subscan](https://www.subscan.io) service to be able to check the status of the transaction performed by the generator Worker, in the configuration file provided there is already an account used for the use of subscan. In the cases of the rococo chain which is not available on Subscan, all transactions once executed will be considered frozen, without any verification of the positive or negative outcome returned by the smart contract (any improvements in this phase are foreseen in the future improvements section and are not are included in these first milestones).
