@@ -15,6 +15,7 @@
 * [TransactionPools](https://github.com/TrackingChains/TrackingChain/wiki/Table-TransactionPools)
 * [TransactionRegistries](https://github.com/TrackingChains/TrackingChain/wiki/Table-TransactionRegistries)
 * [TransactionTriages](https://github.com/TrackingChains/TrackingChain/wiki/Table-TransactionTriages)
+* [Data Seed](https://github.com/TrackingChains/TrackingChain/wiki/Seed-Database)
   
 # Ink SmartContract  
 * [SmartContract](https://github.com/TrackingChains/TrackingChain/wiki/Ink-SmartContract)  
