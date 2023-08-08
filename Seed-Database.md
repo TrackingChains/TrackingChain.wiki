@@ -1,4 +1,5 @@
-Seed Database  
+This is an example of a seed with preset data to be able to use some smart contracts and accounts already present on Shibuya Ink, Rococo Ink, Shibuya Evm and Moonbase Evm.  
+Provided accounts are already stocked with enough gas to perform all test transactions. However, the private keys are still missing, which will need to be replaced with the specific private keys listed on [this other page](https://github.com/TrackingChains/TrackingChain/wiki/Link-Guid-Key) to ensure security.
 ```SQL
 -- Astar Test EVM
 insert into [Accounts] (Id, ChainWriterAddress, ChainWatcherAddress, PrivateKey) values
