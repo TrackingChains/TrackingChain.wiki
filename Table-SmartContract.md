@@ -2,7 +2,7 @@ This table contains the records of all smart contracts.
   
 **Id:** (auto-increment field)  
 **Address:** Address of the smart contract to be used.  
-**ChainNumberId:** ID of the blockchain on which the smart contract is deployed. (For EVM, you can refer to [ChainList](https://chainlist.org/), For substrate youcan see [Subscan](https://www.subscan.io/)).  
+**ChainNumberId:** ID of the blockchain on which the smart contract is deployed. (For EVM, you can refer to [ChainList](https://chainlist.org/), For substrate youcan see [Subscan](https://www.subscan.io/)), this field is only an information used to show on froent-end.  
 **ChainType:** 0 indicates EVM, 1 indicates Substrate.  
 **Currency:** The name of the currency used to pay gas fees (this field will only be displayed in the frontend).  
 **ExtraInfo:** Contains the extra info mandatory for specific smart contract.  
