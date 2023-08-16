@@ -3,7 +3,7 @@
 The aim of this milestone is to demonstrate, within the application, the presentation of statistics and all the data within the Transactions table. Additionally, it encompasses the capability to configure Accounts, SmartContracts, and ProfileGroups directly through the user interface.
   
 In order to run Milestone 2 it is necessary to configure and launch all services. As already done for Milestone 1 [GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step).  
-Note that the Web Application Triage has changed the name of the Web Application.
+Note that the Web Application Triage has changed the name of the Web Application and the source links have been changed to point to alpha-0.0.2
   
 ## Insert monitor data  
   
