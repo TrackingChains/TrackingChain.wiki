@@ -67,4 +67,23 @@ SET IDENTITY_INSERT [dbo].[TransactionTriages] OFF;
   
 ## View Data  
   
+By accessing the Web Application through your browser, you'll now be able to view all the pages. Here are a few example screenshots: 
+ 
+### Monitor  
+  
+![Monitor](https://github.com/TrackingChains/TrackingChain/assets/58514549/f4fcea97-0f6c-4b5c-963f-f3e579d9f7dd)
+
+### Admin Page  
+  
+![AdminPage](https://github.com/TrackingChains/TrackingChain/assets/58514549/859aa936-ef10-4811-a75e-213bff7983fd)
+
+### Account List 
+  
+![Accounts](https://github.com/TrackingChains/TrackingChain/assets/58514549/7a876db2-29b8-425c-bee7-01cd9191d003)
+  
+### Edit Account 
+  
+![AccountEdit](https://github.com/TrackingChains/TrackingChain/assets/58514549/73462210-6da8-48d0-a63c-a18141d417fa)
+  
+
 
