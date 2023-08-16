@@ -2,11 +2,12 @@
   
 The aim of this milestone is to demonstrate, within the application, the presentation of statistics and all the data within the Transactions table. Additionally, it encompasses the capability to configure Accounts, SmartContracts, and ProfileGroups directly through the user interface.
   
-If you no longer have the database used for milestone 1, you can refer to this [GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step)
-  
-In order to expedite the process of data input, I have exported a subset of transactions that were utilized during the testing phase. Specifically, this set comprises 9 transactions that were successfully completed, 2 transactions in a Pending status, and 1 transaction in a triage status. Please note that both the Pending and Triage transactions are intentionally held in a blocked state and are unable to proceed. This approach enables the display of a graphical representation for transactions in progress. Addressing and managing these error scenarios will be the focal point of Milestone 3.
+In order to run Milestone 2 it is necessary to configure and launch all services. As already done for Milestone 1 [GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step).  
+Note that the Web Application Triage has changed the name of the Web Application.
   
 ## Insert monitor data  
+  
+In order to expedite the process of data input, I have exported a subset of transactions that were utilized during the testing phase. Specifically, this set comprises 9 transactions that were successfully completed, 2 transactions in a Pending status, and 1 transaction in a triage status. Please note that both the Pending and Triage transactions are intentionally held in a blocked state and are unable to proceed. This approach enables the display of a graphical representation for transactions in progress. Addressing and managing these error scenarios will be the focal point of Milestone 3.  
   
 ```SQL
 INSERT [dbo].[TransactionPendings] ([TrackingId], [Completed], [IsInProgress], [Locked], [LockedBy], [LockedDated], [TriageDate], [TxHash], [Priority], [PoolDate], [WatchingFrom], [Code], [DataValue], [ReceivedDate], [ChainNumberId], [ChainType], [SmartContractExtraInfo], [SmartContractId], [SmartContractAddress], [ProfileGroupId], [Status], [ErrorTimes]) VALUES (N'e452c2e7-8f57-4ad0-8524-091c250c0120', 1, 0, 1, N'5f8e591b-6a9c-486e-ab2b-2b42abbf5b23', CAST(N'2023-08-16T12:32:38.1264072' AS DateTime2), CAST(N'2023-08-16T12:27:49.0435093' AS DateTime2), N'0x29e6585d6aa97ca7c7dc7f7341ab70b970260a44f7e35fff4c05dcce9d7d23b0', 0, CAST(N'2023-08-16T12:31:02.3878149' AS DateTime2), CAST(N'2023-08-16T12:32:38.0947945' AS DateTime2), N'SHORT-33412', N'{"code":"Pack"}', CAST(N'2023-08-16T12:31:08.0945985' AS DateTime2), 81, 0, N'{"WaitingSecondsForWatcherTx":90}', 1, N'0xa0532A56179Eb1677D33709db82de6b5880f23c6', N'8f8e591b-6a9c-486e-ab2b-2b42abbf5b23', 2, 0);
@@ -62,4 +63,8 @@ INSERT [dbo].[TransactionTriages] ([Id], [Completed], [IsInPool], [TrackingIdent
 INSERT [dbo].[TransactionTriages] ([Id], [Completed], [IsInPool], [TrackingIdentify], [Code], [DataValue], [ReceivedDate], [ChainNumberId], [ChainType], [SmartContractExtraInfo], [SmartContractId], [SmartContractAddress], [ProfileGroupId]) VALUES (12, 0, 1, N'4b331661-80e8-421d-8ea2-9b0f1ca0d703', N'SHORT-33412', N'{"code":"Pack"}', CAST(N'2023-08-16T12:27:53.6349895' AS DateTime2), 101, 1, N'{"InsertTrackSelectorValue":"0x1ba63d86","ProofSize":125952,"RefTime":4793859072,"BasicWeight":49000000000,"ByteWeight":1000000000,"SupportedClient":0,"WaitingSecondsForWatcherTx":90}', 3, N'XqLt7FSZrn8nffSGkRYWZKn4JCWZBvHNH3sTRnQL4qDr2Dp', N'71d944e7-cc29-4ca2-9b4d-78a07a503a52');
 
 SET IDENTITY_INSERT [dbo].[TransactionTriages] OFF;
-```
+```  
+  
+## View Data  
+  
+
