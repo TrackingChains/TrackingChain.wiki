@@ -5,6 +5,201 @@ The aim of this milestone is to demonstrate, within the application, the present
 In order to run Milestone 2 it is necessary to configure and launch all services. As already done for Milestone 1 [GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step).  
 Note that the Web Application Triage has changed the name of the Web Application and the source links have been changed to point to alpha-0.0.2
   
+# Triage API e Create Database  
+**Recommended environment:**  
+To simplify the installation and configuration, I recommend installing the Microsoft Sql Server via docker (in the guide exposed with port 5533), while all the other services (Api, WebApplication and Workers) will be on the usual Ubuntu machine. This is because each installation of the service is selfcontained and therefore does not require particular installations or versions of libraries, just run the executable provided on the github repository.  
+  ## Install Sql Server
+Currently, the default Microsoft SQL Server provider is used, but you can use any of the supported databases in this [list](https://learn.microsoft.com/en-us/ef/core/providers). You can install a SQL Server via Docker using the following commands:
+
+```BASE
+docker pull mcr.microsoft.com/mssql/server:2022-latest
+docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=YourStrong@Passw0rd" -p 5533:1433 --name sql1 --hostname sql1 -d mcr.microsoft.com/mssql/server:2022-latest
+```
+  ## Install Triage API Service  
+The "Triage API" service plays a fundamental role in the management of automatic migrations, including the creation of the database in the initial start-up phase and any changes to the structure in the event of application updates. This process happens automatically every time you start the "Triage API". Below, we see how to configure and launch this service.
+  
+1. Download the "Triage API" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.2.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
+2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
+3. After downloading the package, the file to get is triage-api-v0.2.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run. 
+  
+If you're using Windows or Mac, make sure you adapt the commands according to your operating system. You can use a file extraction tool such as 7-Zip or your system's built-in compression software to extract the contents of the triage-api-v0.2.0-alpha-linuxselfcontained.tar.gz archive.
+
+```BASH   
+mkdir TrackingChain
+cd TrackingChain
+wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.2.0-alpha/triage-api-v0.2.0-alpha-linuxselfcontained.tar.gz  
+tar xzvf triage-api-v0.2.0-alpha-linuxselfcontained.tar.gz  
+cd triage-api-v0.2.0-alpha-linuxselfcontained
+```
+  
+Once the package has been extracted, you should end up with a number of files and folders, including the "Triage API" service executable and the appsettings.json configuration file.
+  
+4. Open and edit the appsettings.json file with the correct configuration for your database:
+```BASH  
+"Database": {
+    "DbType": "system.data.sqlclient",
+    "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;",
+    "UseMigrationScript": true
+  }
+```  
+5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes: 
+```BASH  
+"Database": {
+    "DbType": "system.data.sqlclient",
+    "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
+    "UseMigrationScript": true
+  }
+```  
+For more information about ConnectionStrings you can consult https://www.connectionstrings.com/sql-server/
+  
+6. Launch the "Triage API":
+```BASH  
+./Triage.API
+```  
+
+![Triage_01_Executed_Migration](https://github.com/TrackingChains/TrackingChain/assets/58514549/03d4d5ae-5e40-4120-a1c9-260b8728ebdd)
+
+The photo shows that the service has been launched and has performed the Migrate Db, creating the database during the first start.
+
+Next, proceed with Data Seed to get a ready-to-go setup for onchain data ingestion.
+  
+## Seed Database
+  
+To install your favorite SQL client, you can choose from this list: [SQL Tools Overview](https://learn.microsoft.com/en-us/sql/tools/overview-sql-tools?view=sql-server-ver16). For Windows users, it is highly recommended to use [SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/sql/ssms/download-sql-server-management-studio-ssms?view=sql-server-ver16).
+
+In the configuration below, we use several chains:
+  
+Below is a configuration that allows you to use chains
+* Contract Rococo  
+* Shibuya Substrate  
+* Shibuya EVM  
+* Moonbase EVM  
+  
+Provided accounts are already stocked with enough gas to perform all test transactions. However, the private keys are still missing, which will need to be replaced with the specific private keys listed on [this other page](https://github.com/TrackingChains/TrackingChain/wiki/Link-Guid-Key) to ensure security.
+  
+```SQL
+-- Astar Test EVM
+insert into [Accounts] (Id, ChainWriterAddress, ChainWatcherAddress, Name, PrivateKey) values
+('4F8E591B-6A9C-486E-AB2B-2B42ABBF5B23','https://shibuya.blastapi.io/c8707e18-84fe-4b15-9665-a2897c0687df', 'https://shibuya.blastapi.io/c8707e18-84fe-4b15-9665-a2897c0687df', 'Astar Test EVM One', '4907f53615b76294a1238fbc9a9cd3d140beb9730b42085dc4c63e550a75357e')
+insert into [Accounts] (Id, ChainWriterAddress, ChainWatcherAddress, Name, PrivateKey) values
+('5F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 'https://shibuya.blastapi.io/7a2921d5-7c0c-411d-b687-4ba57cfbff25', 'https://shibuya.blastapi.io/7a2921d5-7c0c-411d-b687-4ba57cfbff25', 'Astar Test EVM Two', '7f73040cc57fbcaa07ce6234cc6c153b982c9c73b5c9983aff0b108f99e6988d')
+insert into [Accounts] (Id, ChainWriterAddress, ChainWatcherAddress, Name, PrivateKey) values
+('6F8E591B-6A9C-486E-AB2B-2B42ABBF5B23','https://shibuya.blastapi.io/c8707e18-84fe-4b15-9665-a2897c0687df', 'https://shibuya.blastapi.io/c8707e18-84fe-4b15-9665-a2897c0687df', 'Astar Test EVM Three', '21ff508926baa340d88a9157eeb03e969a676630951fa79e0d26a7a4a8288f68')
+-- Moonbeam Test EVM
+insert into [Accounts] (Id, ChainWriterAddress, ChainWatcherAddress, Name, PrivateKey) values
+('8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23','https://moonbase-alpha.blastapi.io/11cd5d86-565d-4b84-9cac-84cd08511215', 'https://moonbase-alpha.blastapi.io/11cd5d86-565d-4b84-9cac-84cd08511215', 'Moonbeam Test EVM One', 'f60b7f53ae9593503174f55f5e236170d26c75e5a9beaf60c479b49563256a18')
+insert into [Accounts] (Id, ChainWriterAddress, ChainWatcherAddress, Name, PrivateKey) values
+('9F8E591B-6A9C-486E-AB2B-2B42ABBF5B23','https://moonbase-alpha.blastapi.io/4e06bea6-56f2-40e0-a400-2e95f07a87e9', 'https://moonbase-alpha.blastapi.io/4e06bea6-56f2-40e0-a400-2e95f07a87e9', 'Moonbeam Test EVM Two', '7f4e1faf35cdbb5331fc52ed605ca3e9a341f65651c5be85651915be780b5c8f')
+-- Astar Test Ink
+insert into [Accounts] (Id, ChainWriterAddress, ChainWatcherAddress, Name, PrivateKey) values
+('1F8E591B-6A9C-486E-AB2B-2B42ABBF5B23','wss://shibuya.blastapi.io/c8707e18-84fe-4b15-9665-a2897c0687df', 'https://shibuya.api.subscan.io|c5b981ec4efa4ad69a39578e81f1d583', 'Astar Test Ink', '0x4874841a4694f021ea71a08f5bedd26e6e5f3ecc3240d41d72dad937d20a9d14')
+-- Contract Rococo Test Ink
+insert into [Accounts] (Id, ChainWriterAddress, ChainWatcherAddress, Name, PrivateKey) values
+('2F8E591B-6A9C-486E-AB2B-2B42ABBF5B23','wss://rococo-contracts-rpc.polkadot.io', '', 'Rococo Test Ink','0xe6191a72d53e2825ff5d379187c9b67f38241e9d70308603c759eaef6336b075')
+
+-- SmartContract
+insert into [SmartContract] (Address, ChainNumberId, ChainType, Currency, ExtraInfo, Name) values
+('0xa0532A56179Eb1677D33709db82de6b5880f23c6', 81, 0, 'SBY', '{"WaitingSecondsForWatcherTx":90}', 'Shibuya Test Net EVM')
+insert into [SmartContract] (Address, ChainNumberId, ChainType, Currency, ExtraInfo, Name) values
+('0x55D64aB19C01e135b86429D9367DfCEE3EF615a3', 1287, 0, 'DEV', '{"WaitingSecondsForWatcherTx":90}', 'Moonbase Test Net')
+insert into [SmartContract] (Address, ChainNumberId, ChainType, Currency, ExtraInfo, Name) values
+('XqLt7FSZrn8nffSGkRYWZKn4JCWZBvHNH3sTRnQL4qDr2Dp', 101, 1, 'SBY', '{"InsertTrackSelectorValue":"0x1ba63d86","ProofSize":125952,"RefTime":4793859072,"BasicWeight":49000000000,"ByteWeight":1000000000,"SupportedClient":0,"WaitingSecondsForWatcherTx":90}', 'Shibuya Test Net INK')
+insert into [SmartContract] (Address, ChainNumberId, ChainType, Currency, ExtraInfo, Name) values
+('5C557tarfZcHfxAeCLd67wNjuQCiuvaJr23Qd56kPjUxn382', 9420, 1, 'ROC', '{"InsertTrackSelectorValue":"0x1ba63d86","ProofSize":125952,"RefTime":4793859072,"BasicWeight":6682666644,"ByteWeight":333333,"SupportedClient":1,"WaitingSecondsForWatcherTx":90}', 'Contract Rococo Test Net INK')
+
+-- Profile
+insert into [ProfileGroups] (Id, AggregationCode, Authority, Category, Name, SmartContractId, Priority) values
+('8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', NULL, NULL, 'Shibuya EVM', 'EVM Solidity Shibuya', 1, 0)
+insert into [ProfileGroups] (Id, AggregationCode, Authority, Category, Name, SmartContractId, Priority) values
+('DB909755-29D0-4AA4-8815-C77232743991', NULL, NULL, 'Moonbase EVM', 'EVM Solidity Moonbase', 2, 0)
+insert into [ProfileGroups] (Id, AggregationCode, Authority, Category, Name, SmartContractId, Priority) values
+('71D944E7-CC29-4CA2-9B4D-78A07A503A52', NULL, NULL, 'Shibuya Ink', 'Substrate Ink Shibuya', 3, 0)
+insert into [ProfileGroups] (Id, AggregationCode, Authority, Category, Name, SmartContractId, Priority) values
+('51D944E7-CC29-4CA2-9B4D-78A07A503A52', NULL, NULL, 'Rococo Ink', 'Substrate Ink Contract Rococo', 4, 0)
+
+
+-- Profile Shibuya EVM
+insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
+('First Shibuya EVM', '4F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 0)
+insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
+('Second Shibuya EVM', '5F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 0)
+insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
+('Last Shibuya EVM', '6F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 0)
+
+-- Profile Moonbase EVM
+insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
+('First Moonbase EVM', '8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 'DB909755-29D0-4AA4-8815-C77232743991', 0)
+insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
+('Second Moonbase EVM', '9F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 'DB909755-29D0-4AA4-8815-C77232743991', 0)
+
+-- Profile Shibuya Ink
+insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
+('Shibuya Ink', '1F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '71D944E7-CC29-4CA2-9B4D-78A07A503A52', 0)
+
+-- Contract Rococo Ink
+insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
+('Rococo Ink', '2F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '51D944E7-CC29-4CA2-9B4D-78A07A503A52', 0)
+```  
+  
+Note that in the rows relating to the Smart Contract table, a JSON object is present in the "ExtraInfo" column.
+```json 
+{
+  "InsertTrackSelectorValue": "0x1ba63d86",
+  "ProofSize": 125952,
+  "RefTime": 4793859072,
+  "BasicWeight": 14000000000,
+  "ByteWeight": 1000000000,
+  "SupportedClient": 0,
+  "WaitingSecondsForWatcherTx": 90
+}
+```  
+Here are the values extracted during the deployment of the Ink smart contracts, i.e. ProofSize, RefTime, BasicWeight, ByteWeight in this case you won't have to do anything because correct values have already been entered.
+  
+Also, if you have correctly replaced the missing private keys with the ones specified in the [dedicated page](https://github.com/TrackingChains/TrackingChain/wiki/Link-Guid-Key), allora siete pronti per procedere alla fase di lancio degli altri servizi.
+    
+## Run Web Application
+  
+1. Download the "Web Application" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.2.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
+2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
+3. After downloading the package, the file to get is web-application-v0.2.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run.
+  
+```BASH   
+mkdir TrackingChain
+cd TrackingChain
+wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.2.0-alpha/web-application-v0.2.0-alpha-linuxselfcontained.tar.gz
+tar xzvf web-application-v0.2.0-alpha-linuxselfcontained.tar.gz
+cd web-application-v0.2.0-alpha-linuxselfcontained
+```
+  
+Once the package has been extracted, you should end up with a number of files and folders, including the "WebApplication" service executable and the appsettings.json configuration file.
+  
+4. Open and edit the appsettings.json file with the correct configuration for your database:
+```BASH  
+"Database": {
+    "DbType": "system.data.sqlclient",
+    "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;",
+    "UseMigrationScript": false
+  }
+```  
+5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes:  
+```BASH  
+"Database": {
+    "DbType": "system.data.sqlclient",
+    "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
+    "UseMigrationScript": false
+  }
+```  
+For more information about ConnectionStrings you can consult https://www.connectionstrings.com/sql-server/
+
+6. Launch the "Triage WebApplication":
+```BASH  
+./WebApplication --urls http://0.0.0.0:12345
+```  
+![WebApplication_01](https://github.com/TrackingChains/TrackingChain/assets/58514549/21e9095a-bcd1-4de3-ac83-fd69d0dd413c)
+
+![WebApplication_02](https://github.com/TrackingChains/TrackingChain/assets/58514549/e7d39cdc-5109-49de-a8ec-b10e33ce86a3)
+  
+
 ## Insert monitor data  
   
 In order to expedite the process of data input, I have exported a subset of transactions that were utilized during the testing phase. Specifically, this set comprises 9 transactions that were successfully completed, 2 transactions in a Pending status, and 1 transaction in a triage status. Please note that both the Pending and Triage transactions are intentionally held in a blocked state and are unable to proceed. This approach enables the display of a graphical representation for transactions in progress. Addressing and managing these error scenarios will be the focal point of Milestone 3.  
