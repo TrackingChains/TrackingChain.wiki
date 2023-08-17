@@ -393,6 +393,10 @@ Instead of executing cURL commands, it is possible to use the graphical interfac
 ![Triage_Swagger_Insert](https://github.com/TrackingChains/TrackingChain/assets/58514549/ab76c128-200e-41a9-ad51-0ce2eebb445e)
 NB: In the example photo the service ran at the address http://localhost:7230
   
-## Demo Step by Step  
+## Demo Insert (Milestone 1) Step by Step  
   
 You can see how to insert data onchain and verify all steps [HERE](https://github.com/TrackingChains/TrackingChain/wiki/Demo-Step-By-Step)
+
+## Demo FrontEnd (Milestone 2) Step by Step  
+  
+FrontEnd Guide [HERE](https://github.com/TrackingChains/TrackingChain/wiki/FrontEnd-Step-By-Step)
