@@ -399,4 +399,4 @@ You can see how to insert data onchain and verify all steps [HERE](https://githu
 
 ## Demo FrontEnd (Milestone 2) Step by Step  
   
-FrontEnd Guide [HERE](https://github.com/TrackingChains/TrackingChain/wiki/FrontEnd-Step-By-Step)
+FrontEnd Guide [HERE](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo)
