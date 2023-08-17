@@ -125,26 +125,26 @@ insert into [ProfileGroups] (Id, AggregationCode, Authority, Category, Name, Sma
 
 
 -- Profile Shibuya EVM
-insert into [AccountProfileGroup] (AccountId, ProfileGroupId, Priority) values
-('4F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 0)
-insert into [AccountProfileGroup] (AccountId, ProfileGroupId, Priority) values
-('5F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 0)
-insert into [AccountProfileGroup] (AccountId, ProfileGroupId, Priority) values
-('6F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 0)
+insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
+('First Shibuya EVM', '4F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 0)
+insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
+('Second Shibuya EVM', '5F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 0)
+insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
+('Last Shibuya EVM', '6F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 0)
 
 -- Profile Moonbase EVM
-insert into [AccountProfileGroup] (AccountId, ProfileGroupId, Priority) values
-('8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 'DB909755-29D0-4AA4-8815-C77232743991', 0)
-insert into [AccountProfileGroup] (AccountId, ProfileGroupId, Priority) values
-('9F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 'DB909755-29D0-4AA4-8815-C77232743991', 0)
+insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
+('First Moonbase EVM', '8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 'DB909755-29D0-4AA4-8815-C77232743991', 0)
+insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
+('Second Moonbase EVM', '9F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', 'DB909755-29D0-4AA4-8815-C77232743991', 0)
 
 -- Profile Shibuya Ink
-insert into [AccountProfileGroup] (AccountId, ProfileGroupId, Priority) values
-('1F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '71D944E7-CC29-4CA2-9B4D-78A07A503A52', 0)
+insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
+('Shibuya Ink', '1F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '71D944E7-CC29-4CA2-9B4D-78A07A503A52', 0)
 
 -- Contract Rococo Ink
-insert into [AccountProfileGroup] (AccountId, ProfileGroupId, Priority) values
-('2F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '51D944E7-CC29-4CA2-9B4D-78A07A503A52', 0)
+insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
+('Rococo Ink', '2F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '51D944E7-CC29-4CA2-9B4D-78A07A503A52', 0)
 ```  
   
 Note that in the rows relating to the Smart Contract table, a JSON object is present in the "ExtraInfo" column.
