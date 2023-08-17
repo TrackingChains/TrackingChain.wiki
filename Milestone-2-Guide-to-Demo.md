@@ -2,7 +2,9 @@
   
 The aim of this milestone is to demonstrate, within the application, the presentation of statistics and all the data within the Transactions table. Additionally, it encompasses the capability to configure Accounts, SmartContracts, and ProfileGroups directly through the user interface.
   
-In order to run Milestone 2 it is necessary only Api Triage and Web Application. So this guide will provide the steps to install and configure only those. If you want to perform all the steps (including those of Milestone 1) you can follow the [COMPLETE GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step)
+In order to run Milestone 2 it is necessary only **Api Triage** and **Web Application**. So this guide will provide the steps to install and configure only those.  
+  
+NB: If you want to perform all the steps (including those of Milestone 1) you can follow the [COMPLETE GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step)
   
 # Triage API e Create Database  
 **Recommended environment:**  
@@ -195,9 +197,6 @@ For more information about ConnectionStrings you can consult https://www.connect
 ./WebApplication --urls http://0.0.0.0:12345
 ```  
 ![WebApplication_01](https://github.com/TrackingChains/TrackingChain/assets/58514549/21e9095a-bcd1-4de3-ac83-fd69d0dd413c)
-
-![WebApplication_02](https://github.com/TrackingChains/TrackingChain/assets/58514549/e7d39cdc-5109-49de-a8ec-b10e33ce86a3)
-  
 
 ## Insert monitor data  
   
