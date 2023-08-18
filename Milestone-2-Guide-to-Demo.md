@@ -258,10 +258,42 @@ INSERT [dbo].[TransactionTriages] ([Id], [Completed], [IsInPool], [TrackingIdent
 SET IDENTITY_INSERT [dbo].[TransactionTriages] OFF;
 ```  
   
-## View Data  
+## FrontEnd Demo 
   
 By accessing the Web Application through your browser, you'll now be able to view all the pages. Here are a few example screenshots: 
  
+### View Data
+
+In this interface, you can observe how to retrieve data using either the TrackingId or the combination of Code + SmartContract. The data available varies based on the chosen SmartContract, influencing the outcome.
+
+![SearchTrack_One](https://github.com/TrackingChains/TrackingChain/assets/58514549/62575555-ba64-4b92-bd6e-e98524f5efbb)  
+  
+Search by TrackingId, the one sought is highlighted and its entire history is shown  
+
+***
+
+![SearchTrack_Two](https://github.com/TrackingChains/TrackingChain/assets/58514549/466b61b1-64e9-4c93-8d00-9072a0c7bbab)
+  
+Now let's show that searching for the other TrackingId the result will be the same (only the selection changes)  
+  
+***
+
+![SearchTrack_Three](https://github.com/TrackingChains/TrackingChain/assets/58514549/c6f032e2-d684-4ac7-a805-cfb6af46a8db)  
+  
+Search by code (it is not possible to highlight any specific tracking)  
+  
+***
+
+![SearchTrack_Four](https://github.com/TrackingChains/TrackingChain/assets/58514549/4772950e-2ebf-43bd-8860-2e661339884b)
+  
+Search by Code and different SmartContract
+
+***
+
+![SearchTrack_Five](https://github.com/TrackingChains/TrackingChain/assets/58514549/05955349-80e6-459f-8296-0899f59b1380)
+
+Search by Code and different SmartContract
+
 ### Monitor  
   
 ![Monitor](https://github.com/TrackingChains/TrackingChain/assets/58514549/f4fcea97-0f6c-4b5c-963f-f3e579d9f7dd)
