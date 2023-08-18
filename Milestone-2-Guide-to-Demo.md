@@ -158,46 +158,6 @@ Here are the values extracted during the deployment of the Ink smart contracts, 
   
 Also, if you have correctly replaced the missing private keys with the ones specified in the [dedicated page](https://github.com/TrackingChains/TrackingChain/wiki/Link-Guid-Key), allora siete pronti per procedere alla fase di lancio degli altri servizi.
     
-## Run Web Application
-  
-1. Download the "Web Application" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.2.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
-2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
-3. After downloading the package, the file to get is web-application-v0.2.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run.
-  
-```BASH   
-mkdir TrackingChain
-cd TrackingChain
-wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.2.0-alpha/web-application-v0.2.0-alpha-linuxselfcontained.tar.gz
-tar xzvf web-application-v0.2.0-alpha-linuxselfcontained.tar.gz
-cd web-application-v0.2.0-alpha-linuxselfcontained
-```
-  
-Once the package has been extracted, you should end up with a number of files and folders, including the "WebApplication" service executable and the appsettings.json configuration file.
-  
-4. Open and edit the appsettings.json file with the correct configuration for your database:
-```BASH  
-"Database": {
-    "DbType": "system.data.sqlclient",
-    "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;",
-    "UseMigrationScript": false
-  }
-```  
-5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes:  
-```BASH  
-"Database": {
-    "DbType": "system.data.sqlclient",
-    "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
-    "UseMigrationScript": false
-  }
-```  
-For more information about ConnectionStrings you can consult https://www.connectionstrings.com/sql-server/
-
-6. Launch the "Triage WebApplication":
-```BASH  
-./WebApplication --urls http://0.0.0.0:12345
-```  
-![WebApplication_01](https://github.com/TrackingChains/TrackingChain/assets/58514549/21e9095a-bcd1-4de3-ac83-fd69d0dd413c)
-
 ## Insert monitor data  
   
 In order to expedite the process of data input, I have exported a subset of transactions that were utilized during the testing phase. Specifically, this set comprises 9 transactions that were successfully completed, 2 transactions in a Pending status, and 1 transaction in a triage status. Please note that both the Pending and Triage transactions are intentionally held in a blocked state and are unable to proceed. This approach enables the display of a graphical representation for transactions in progress. Addressing and managing these error scenarios will be the focal point of Milestone 3.  
@@ -258,6 +218,47 @@ INSERT [dbo].[TransactionTriages] ([Id], [Completed], [IsInPool], [TrackingIdent
 SET IDENTITY_INSERT [dbo].[TransactionTriages] OFF;
 ```  
   
+## Run Web Application
+  
+1. Download the "Web Application" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.2.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
+2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
+3. After downloading the package, the file to get is web-application-v0.2.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run.
+  
+```BASH   
+mkdir TrackingChain
+cd TrackingChain
+wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.2.0-alpha/web-application-v0.2.0-alpha-linuxselfcontained.tar.gz
+tar xzvf web-application-v0.2.0-alpha-linuxselfcontained.tar.gz
+cd web-application-v0.2.0-alpha-linuxselfcontained
+```
+  
+Once the package has been extracted, you should end up with a number of files and folders, including the "WebApplication" service executable and the appsettings.json configuration file.
+  
+4. Open and edit the appsettings.json file with the correct configuration for your database:
+```BASH  
+"Database": {
+    "DbType": "system.data.sqlclient",
+    "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;",
+    "UseMigrationScript": false
+  }
+```  
+5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes:  
+```BASH  
+"Database": {
+    "DbType": "system.data.sqlclient",
+    "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
+    "UseMigrationScript": false
+  }
+```  
+For more information about ConnectionStrings you can consult https://www.connectionstrings.com/sql-server/
+
+6. Launch the "Triage WebApplication":
+```BASH  
+./WebApplication --urls http://0.0.0.0:12345
+```  
+![WebApplication_01](https://github.com/TrackingChains/TrackingChain/assets/58514549/21e9095a-bcd1-4de3-ac83-fd69d0dd413c)
+
+
 ## FrontEnd Demo 
   
 By accessing the Web Application through your browser, you'll now be able to view all the pages. Here are a few example screenshots: 
