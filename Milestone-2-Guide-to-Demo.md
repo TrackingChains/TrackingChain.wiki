@@ -141,23 +141,7 @@ insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) va
 insert into [AccountProfileGroup] (Name, AccountId, ProfileGroupId, Priority) values
 ('Rococo Ink', '2F8E591B-6A9C-486E-AB2B-2B42ABBF5B23', '51D944E7-CC29-4CA2-9B4D-78A07A503A52', 0)
 ```  
-  
-Note that in the rows relating to the Smart Contract table, a JSON object is present in the "ExtraInfo" column.
-```json 
-{
-  "InsertTrackSelectorValue": "0x1ba63d86",
-  "ProofSize": 125952,
-  "RefTime": 4793859072,
-  "BasicWeight": 14000000000,
-  "ByteWeight": 1000000000,
-  "SupportedClient": 0,
-  "WaitingSecondsForWatcherTx": 90
-}
-```  
-Here are the values extracted during the deployment of the Ink smart contracts, i.e. ProofSize, RefTime, BasicWeight, ByteWeight in this case you won't have to do anything because correct values have already been entered.
-  
-Also, if you have correctly replaced the missing private keys with the ones specified in the [dedicated page](https://github.com/TrackingChains/TrackingChain/wiki/Link-Guid-Key), allora siete pronti per procedere alla fase di lancio degli altri servizi.
-    
+
 ## Insert monitor data  
   
 In order to expedite the process of data input, I have exported a subset of transactions that were utilized during the testing phase. Specifically, this set comprises 9 transactions that were successfully completed, 2 transactions in a Pending status, and 1 transaction in a triage status. Please note that both the Pending and Triage transactions are intentionally held in a blocked state and are unable to proceed. This approach enables the display of a graphical representation for transactions in progress. Addressing and managing these error scenarios will be the focal point of Milestone 3.  
@@ -252,9 +236,9 @@ Once the package has been extracted, you should end up with a number of files an
 ```  
 For more information about ConnectionStrings you can consult https://www.connectionstrings.com/sql-server/
 
-6. Launch the "Triage WebApplication":
+6. Launch the "TrackingChain WebApp":
 ```BASH  
-./WebApplication --urls http://0.0.0.0:12345
+./TrackingChain.WebApp --urls http://0.0.0.0:12345
 ```  
 ![WebApplication_01](https://github.com/TrackingChains/TrackingChain/assets/58514549/21e9095a-bcd1-4de3-ac83-fd69d0dd413c)
 
