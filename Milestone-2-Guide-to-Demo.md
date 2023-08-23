@@ -281,19 +281,20 @@ Search by Code and different SmartContract
 
 ### Monitor  
   
-![Monitor](https://github.com/TrackingChains/TrackingChain/assets/58514549/f4fcea97-0f6c-4b5c-963f-f3e579d9f7dd)
+![Monitor](https://github.com/TrackingChains/TrackingChain/assets/58514549/e3c771b3-5ac1-4fb2-93e6-e7274b6e759c)
 
 ### Admin Page  
   
-![AdminPage](https://github.com/TrackingChains/TrackingChain/assets/58514549/859aa936-ef10-4811-a75e-213bff7983fd)
+![AdminLink](https://github.com/TrackingChains/TrackingChain/assets/58514549/1d3b9188-4329-4497-8991-409b73bed11b)
 
-### Account List 
+### SmartContract List 
   
-![Accounts](https://github.com/TrackingChains/TrackingChain/assets/58514549/7a876db2-29b8-425c-bee7-01cd9191d003)
+![SmartContract](https://github.com/TrackingChains/TrackingChain/assets/58514549/e1420dd3-10d7-42d1-a932-12ed2ecfddd7)
+
+### Transaction Registry List
   
-### Edit Account 
-  
-![AccountEdit](https://github.com/TrackingChains/TrackingChain/assets/58514549/73462210-6da8-48d0-a63c-a18141d417fa)
+![Registries](https://github.com/TrackingChains/TrackingChain/assets/58514549/3a1d7fda-5f9f-4657-9590-00768295de28)
+
   
 
 
