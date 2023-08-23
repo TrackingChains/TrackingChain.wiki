@@ -342,9 +342,9 @@ Once the package has been extracted, you should end up with a number of files an
 ```  
 For more information about ConnectionStrings you can consult https://www.connectionstrings.com/sql-server/
 
-6. Launch the "Triage WebApplication":
+6. Launch the "TrackingChain WebApp":
 ```BASH  
-./WebApplication --urls http://0.0.0.0:12345
+./TrackingChain.WebApp --urls http://0.0.0.0:12345
 ```  
 ![WebApplication_01](https://github.com/TrackingChains/TrackingChain/assets/58514549/21e9095a-bcd1-4de3-ac83-fd69d0dd413c)
 
