@@ -249,7 +249,7 @@ By accessing the Web Application through your browser, you'll now be able to vie
  
 ### View Data
 
-In this interface, you can observe how to retrieve data using either the TrackingId or the combination of Code + SmartContract. The data available varies based on the chosen SmartContract, influencing the outcome.
+In this interface, you can observe how to retrieve data using either the TrackingId or the combination of Code + SmartContract. The data available varies based on the chosen SmartContract, influencing the outcome. (66C1D54E-3837-4DB0-AD25-F03FF7BF20AD)  
 
 ![SearchTrack_One](https://github.com/TrackingChains/TrackingChain/assets/58514549/62575555-ba64-4b92-bd6e-e98524f5efbb)  
   
@@ -259,19 +259,19 @@ Search by TrackingId, the one sought is highlighted and its entire history is sh
 
 ![SearchTrack_Two](https://github.com/TrackingChains/TrackingChain/assets/58514549/466b61b1-64e9-4c93-8d00-9072a0c7bbab)
   
-Now let's show that searching for the other TrackingId the result will be the same (only the selection changes)  
+Now let's show that searching for the other TrackingId the result will be the same (only the selection changes) (874AAE6A-F0AE-4971-BAA6-A471055A87A6)  
   
 ***
 
 ![SearchTrack_Three](https://github.com/TrackingChains/TrackingChain/assets/58514549/c6f032e2-d684-4ac7-a805-cfb6af46a8db)  
   
-Search by code (it is not possible to highlight any specific tracking)  
+Search by code (it is not possible to highlight any specific tracking) (T-SHIRT-524313)  
   
 ***
 
 ![SearchTrack_Four](https://github.com/TrackingChains/TrackingChain/assets/58514549/4772950e-2ebf-43bd-8860-2e661339884b)
   
-Search by Code and different SmartContract
+Search by Code and different SmartContract (T-SHIRT-524313) 
 
 ***
 
