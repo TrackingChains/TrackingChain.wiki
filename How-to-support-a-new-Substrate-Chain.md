@@ -11,7 +11,7 @@ First, you need to create the desired chain library (Shiden). To do this, instal
 ```bash
 cd C:\YOUR_COMPUTER_PATH\TrackingChains\TrackingChain\src
 dotnet new install Substrate.DotNet.Template
-dotnet new substrate --sdk_version 0.4.4 --rest_service Substrate.Shiden.NET.RestService --net_api Substrate.Shiden.NET.NetApiExt --rest_client Substrate.Shiden.NET.RestClient --metadata_websocket wss://shiden.public.blastapi.io --force --allow-scripts yes
+dotnet new substrate --sdk_version 0.4.4 --rest_service Substrate.Shiden.NET.RestService --net_api Substrate.Shiden.NET.NetApiExt --rest_client Substrate.Shiden.NET.RestClient --metadata_websocket wss://shiden.public.blastapi.io --generate_openapi_documentation false  --force --allow-scripts yes
 ```
 ![Step2_Add_Shiden_Project](https://github.com/TrackingChains/TrackingChain/assets/58514549/56312421-80bf-4aa4-a9f3-d26e7174e291)
   
