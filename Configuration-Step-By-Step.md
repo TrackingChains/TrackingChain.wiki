@@ -151,9 +151,9 @@ Note that in the rows relating to the Smart Contract table, a JSON object is pre
 ```json 
 {
   "InsertTrackSelectorValue": "0x1ba63d86",
-  "ProofSize": 125952,
-  "RefTime": 4793859072,
-  "BasicWeight": 14000000000,
+  "InsertTrackProofSize": 125952,
+  "InsertTrackRefTime": 4793859072,
+  "InsertTrackBasicWeight": 14000000000,
   "ByteWeight": 1000000000,
   "SupportedClient": 0,
   "WaitingSecondsForWatcherTx": 90
