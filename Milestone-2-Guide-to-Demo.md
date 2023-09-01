@@ -241,8 +241,57 @@ For more information about ConnectionStrings you can consult https://www.connect
 ./TrackingChain.WebApp --urls http://0.0.0.0:12345
 ```  
 ![WebApplication_01](https://github.com/TrackingChains/TrackingChain/assets/58514549/21e9095a-bcd1-4de3-ac83-fd69d0dd413c)
-
-
+  
+## FrontEnd Configuration  
+  
+The purpose of the configuration is to associate the incoming Tracking requests to the Triage to specific SmartContracts. Each Tracking is associated with a profile via the Category field (further developments are expected in the future to also manage the Authority and AggregationCode fields). Each Profile is associated with a Smart Contract on which the Tracking will be saved. The next step is to associate an Account with a Profile. This account will be used to write to the Smart Contract associated with the Profile.  
+  
+### Example  
+  
+In the configuration provided we have a "Rococo Test Ink" account which is associated with the "Substrate Ink Contract Rococo" profile, which points to the smart contract "Contract Rococo Test Net INK". Suppose the workload is too large and a single account is no longer sufficient, we will show how to insert a new account so that it can parallelize requests.
+  1. Creating a new Account named "Second Rococo Test Ink". (Suppose the random id created is **B23B617A-1CAC-4AD6-8884-338B24D82734**)
+  2. Link Account to Profile Groups with:  Account "Second Rococo Test Ink" and Profile "Substrate Ink Contract Rococo"
+  
+We now have two Accounts associated with the same Profile. To activate the new account it must be inserted in the configuration of the "TransactionGenerator.Worker" and "TransactionMonitor.Worker", by editing the appsettings.json file.  
+  
+```BASH  
+  "Dequeuer": {
+    "Accounts": [
+      "1F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "2F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "4F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "5F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "6F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "9F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "B23B617A-1CAC-4AD6-8884-338B24D82734"   <------ THIS IS THE NEW ACCOUNT ID
+    ]
+  }
+```  
+If the machine running the "TransactionGenerator.Worker" or "TransactionMonitor.Worker" should handle loads that are too large, it is possible to launch multiple instances on different machines, in order to handle smaller loads (very useful when you are under kubernetes ). In this case instead of modifying the appsettings.josn configuration you will have to put it on a new machine and the configuration will be:  
+  
+First instance:  
+```BASH  
+  "Dequeuer": {
+    "Accounts": [
+      "1F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "2F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "4F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "5F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "6F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
+      "9F8E591B-6A9C-486E-AB2B-2B42ABBF5B23"
+    ]
+  }
+```   
+Second instance:
+```BASH  
+  "Dequeuer": {
+    "Accounts": [
+      "B23B617A-1CAC-4AD6-8884-338B24D82734"   <------ THIS IS THE NEW ACCOUNT ID
+    ]
+  }
+``` 
 ## FrontEnd Demo 
   
 By accessing the Web Application through your browser, you'll now be able to view all the pages. Here are a few example screenshots: 
@@ -295,6 +344,5 @@ Search by Code and different SmartContract
   
 ![Registries](https://github.com/TrackingChains/TrackingChain/assets/58514549/3a1d7fda-5f9f-4657-9590-00768295de28)
 
-  
 
 
