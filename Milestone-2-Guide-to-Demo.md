@@ -296,8 +296,11 @@ Second instance:
 Let's suppose that in the currently used smart contract there is too much data and therefore you prefer to divide the load on several smart contracts (both in the usual chain "Rococo" and accessible from the same account "Rococo Test Ink"). 
   1. Deploy Ink SmartContract (Suppose the address of smart created is XqGt8FSZrn8nffSGkRYWZKn4JCWZBvXMH3sTRnRL4qpr2aD) 
   2. Go to "Admin Tools" in "Smartcontract" section and Add new Smartcontract, it will have the usual configurations of the one already present "Contract Rococo Test Net INK". Only the address that will be will have to be changed to XqGt8FSZrn8nffSGkRYWZKn4JCWZBvXMH3sTRnRL4qpr2aD and Named "Second Contract Rococo Test Net INK"
-  3. Go to "Admin Tools" in "Profile Groups" create a new with SmartContractId "Second Contract Rococo Test Net INK" and  Category = "Second Rococo Ink".  The other entries can be empty
+  3. Go to "Admin Tools" in "Profile Groups" create a new with SmartContractId "Second Contract Rococo Test Net INK", Category = "Second Rococo Ink", Name = "Second Rococo Profile".  The other entries can be empty  
+  4. Go to "Admin Tools" in "Link Account To Profile" create a new with Name = "Another Rococo Link", AccountId = "Rococo Test Ink", ProfileGroupId = "Second Rococo Profile", Priority = 0  
   
+Now all the entries entering the triage that contain the "Second Rococo Ink" value in the category will be inserted in the smart contract with address "XqGt8FSZrn8nffSGkRYWZKn4JCWZBvXMH3sTRnRL4qpr2aD" and the inserts will be made from the "Rococo Test Ink" account.  
+Note that it is not necessary to configure any appsettings.json because the account used is already present.
 ## FrontEnd Demo 
   
 By accessing the Web Application through your browser, you'll now be able to view all the pages. Here are a few example screenshots: 
