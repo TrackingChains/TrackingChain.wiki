@@ -246,7 +246,7 @@ For more information about ConnectionStrings you can consult https://www.connect
   
 The purpose of the configuration is to associate the incoming Tracking requests to the Triage to specific SmartContracts. Each Tracking is associated with a profile via the Category field (further developments are expected in the future to also manage the Authority and AggregationCode fields). Each Profile is associated with a Smart Contract on which the Tracking will be saved. The next step is to associate an Account with a Profile. This account will be used to write to the Smart Contract associated with the Profile.  
   
-### Example  
+### Example  One
   
 In the configuration provided we have a "Rococo Test Ink" account which is associated with the "Substrate Ink Contract Rococo" profile, which points to the smart contract "Contract Rococo Test Net INK". Suppose the workload is too large and a single account is no longer sufficient, we will show how to insert a new account so that it can parallelize requests.
   1. Creating a new Account named "Second Rococo Test Ink". (Suppose the random id created is **B23B617A-1CAC-4AD6-8884-338B24D82734**)
@@ -291,7 +291,13 @@ Second instance:
       "B23B617A-1CAC-4AD6-8884-338B24D82734"   <------ THIS IS THE NEW ACCOUNT ID
     ]
   }
-``` 
+```  
+### Example Two  
+Let's suppose that in the currently used smart contract there is too much data and therefore you prefer to divide the load on several smart contracts (both in the usual chain "Rococo" and accessible from the same account "Rococo Test Ink"). 
+  1. Deploy Ink SmartContract (Suppose the address of smart created is XqGt8FSZrn8nffSGkRYWZKn4JCWZBvXMH3sTRnRL4qpr2aD) 
+  2. Go to "Admin Tools" in "Smartcontract" section and Add new Smartcontract, it will have the usual configurations of the one already present "Contract Rococo Test Net INK". Only the address that will be will have to be changed to XqGt8FSZrn8nffSGkRYWZKn4JCWZBvXMH3sTRnRL4qpr2aD and Named "Second Contract Rococo Test Net INK"
+  3. Go to "Admin Tools" in "Profile Groups" create a new with SmartContractId "Second Contract Rococo Test Net INK" and  Category = "Second Rococo Ink".  The other entries can be empty
+  
 ## FrontEnd Demo 
   
 By accessing the Web Application through your browser, you'll now be able to view all the pages. Here are a few example screenshots: 
