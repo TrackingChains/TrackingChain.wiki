@@ -19,7 +19,8 @@ services:
     depends_on:
       - trackingdb
     networks:
-      - mynetwork
+      - mynetwork    
+    entrypoint: [ "dotnet", "Triage.API.dll" ]
   webapp:
     image: fedec87p/webapp:m2
     ports:
@@ -28,25 +29,29 @@ services:
     depends_on:
       - triage
     networks:
-      - mynetwork
+      - mynetwork    
+    entrypoint: [ "dotnet", "TrackingChain.WebApp.dll" ]
   aggregator-pool:
     image: fedec87p/aggregatorpool:m2
     depends_on:
       - triage
     networks:
-      - mynetwork
+      - mynetwork    
+    entrypoint: [ "dotnet", "AggregatorPool.Worker.dll" ]
   transaction-generator:
     image: fedec87p/generator:m2
     depends_on:
       - triage
     networks:
-      - mynetwork
+      - mynetwork    
+    entrypoint: [ "dotnet", "TransactionGenerator.Worker.dll" ]
   transaction-watcher:
     image: fedec87p/watcher:m2
     depends_on:
       - triage
     networks:
-      - mynetwork
+      - mynetwork    
+    entrypoint: [ "dotnet", "TransactionWatcher.Worker.dll" ]
 networks:
   mynetwork:
 
