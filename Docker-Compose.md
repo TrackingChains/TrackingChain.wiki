@@ -4,48 +4,45 @@ version: '3.9'
 services:
   trackingdb:
     image: fedec87p/trackingdb:devm2
-    environment:
-      MSSQL_SA_PASSWORD: YourStrong@Passw0rd
-      ACCEPT_EULA: Y
     ports:
       - "5532:1433"
     networks:
       - mynetwork
   triage:
-    image: fedec87p/triageapi:devm2
+    image: fedec87p/triageapi:latest
     ports:
-      - "5000:5000"
-      - "5001:5001"
+      - "5000:80"
+      - "5001:443"
     depends_on:
       - trackingdb
     networks:
-      - mynetwork    
+      - mynetwork
   webapp:
-    image: fedec87p/trackingchainwebapp:devm2
+    image: fedec87p/trackingchainwebapp:latest
     ports:
-       - "12345:12345"
+      - "12345:12345"
     depends_on:
       - triage
     networks:
-      - mynetwork    
+      - mynetwork
   aggregator-pool:
-    image: fedec87p/aggregatorpoolworker:devm2
+    image: fedec87p/aggregatorpoolworker:latest
     depends_on:
-      - triage
+      - webapp
     networks:
-      - mynetwork    
+      - mynetwork
   transaction-generator:
-    image: fedec87p/transactiongeneratorworker:devm2
+    image: fedec87p/transactiongeneratorworker:latest
     depends_on:
-      - triage
+      - aggregator-pool
     networks:
-      - mynetwork    
+      - mynetwork
   transaction-watcher:
-    image: fedec87p/transactionwatcherworker:devm2
+    image: fedec87p/transactionwatcherworker:latest
     depends_on:
-      - triage
+      - transaction-generator
     networks:
-      - mynetwork    
+      - mynetwork
 networks:
   mynetwork:
 
