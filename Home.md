@@ -1,4 +1,4 @@
-## Welcome to the TrackingChain wiki!  
+# Welcome to the TrackingChain wiki!  
 
 ![TrackingChainSchema](https://github.com/TrackingChains/TrackingChain/assets/58514549/919aebe1-c0d6-4cbf-bb02-097920863a37)
 
@@ -27,10 +27,29 @@ The application will handle all the necessary infrastructure setup for transacti
   
 ![StepTracking](https://github.com/TrackingChains/TrackingChain/assets/58514549/f8f4c074-7bb3-4231-8a02-367b7e781b89)
   
-### How does this work  
+## How does this work  
   
-E' importante configurare il sistema affinchè tutte le richieste in ingresso (quindi nel Triage) siano associate al profilo ed account desiderato. In questo modo le richieste di Tracking saranno successivamente inserite nel corretto smartcontract da parte dell'account.  
-Per prima cosa si dovrà fare il deploy dello smartcontract nella chain preferita, sia essa una EVM (quindi [EVM Contract](https://github.com/TrackingChains/EVMTrackingChain)) oppure Pallet-Contract (quindi [WASM Contract](https://github.com/TrackingChains/InkTrackingChain)). Una volta che lo smartcontract è stato deploytato ricordati che solamente il creatore potrà utilizzare la funzione di insert tracking, quindi se vuoi che anche altri utenti siano in grado di scrivere, dovrai aggiungere altri utenti come admin ([Function Admin](https://github.com/TrackingChains/InkTrackingChain/blob/cf053d7fc200fce8c75d7baf3f39522916d72518/lib.rs#L109C16-L109C25)).  
-Una volta che lo smartcontract è stato deployato dovrà essere aggiunto al sistema, quindi tramite la WebApp accedendo a "Admin Tools" nella section Smartcontract. 
-Una volta censito lo smartcontract è il momento di passare al Profilo Group, questo ha il compito di associare le richieste in ingresso nel Triage ad un determinato smart contract. Ti ricordo che il triage prende 3 parametri in ingresso, Code, Value, Category. Code e Value sono la coppia chiave valore che sarà salvata nello smartcontract, mentre la category è utilizzzata dal ProfileGroup. Ogni category deve essere associata ad un ProfileGroup, in caso di richiesta con una category senza ProfileGroup il triage restituirà errore ed il valore sarà salvato. Il profile oltre ad avere il campo Category ha il CodeAggregation e Authority (sono campo che saranno utilizzati in versioni future per offrire calcoli di profili più complessi). Inoltre a livello di ProfileGroup è obbligatorio sselezionare lo SmartContract associato al Profilo. In questo modo quando una richiesta di Triage sarà associata ad un ProfileGroup, automaticamente sarà legata ad uno SmartContract.  
-Adesso dobbiamo occuparci di configurare quali Account saranno utilizzati per scrivere operare sugli smartcontract censiti nel nostro applicativo. E' necessario inserire la privatekey usata per firmare le transazioni in ingresso (quindi l'utente dovrà avere ababstanza toke per pagare le gas fee delle transazioni), un ChainWriterAddress ovvero URL dell'endpoint verso il quale inviare le RPC di inserimento ed in fine il ChainWatcherAddress che sarà l'endpoint utilizzato per recuperare i dati statistici della transazione (come il gas consumato, ecc..), per le chain con Pallet-Contract sarà utilizzato Subscan ecco qua un esempio del valore utilizzato "https://shibuya.api.subscan.io|c5b981ec4efa4ad69a39578e81f1d583" oltre all'indirizzo deve essere specificata la KeyApi necessaria per poter chiamare SUbscan, il carattere | indica la divisione tra Url ed ApiKey. In caso di chain EVM basta riportare l'indirizzo utilizzato in ChainWriterAddress. Nel caso di parachains senza supporto a Subscan questo valore dovrà restare vuoto.
+### Introduzione:  
+È importante configurare il sistema in modo che tutte le richieste in ingresso (nel Triage) siano associate al profilo e all'account desiderato. Ciò garantirà che le richieste di Tracking vengano successivamente inserite nel contratto intelligente corretto dall'account appropriato.
+  
+### Deploy dello Smart Contract:  
+Innanzitutto, è necessario effettuare il deploy dello smart contract sulla catena preferita, che sia una EVM ([EVM Contract](https://github.com/TrackingChains/EVMTrackingChain)) o un contratto WASM (Pallet-Contract, [WASM Contract](https://github.com/TrackingChains/InkTrackingChain)). Una volta che lo smart contract è stato deployato, tieni presente che solo il creatore potrà utilizzare la funzione di inserimento tracking. Se desideri consentire ad altri utenti di scrivere, dovrai aggiungerli come amministratori ([Function Admin](https://github.com/TrackingChains/InkTrackingChain/blob/cf053d7fc200fce8c75d7baf3f39522916d72518/lib.rs#L109C16-L109C25)).
+
+Aggiunta dello Smart Contract al Sistema:
+Dopo aver deployato lo smart contract, dovrai aggiungerlo al sistema. Puoi farlo tramite la WebApp, accedendo a "Admin Tools" nella sezione Smartcontract.
+  
+### Configurazione del Profilo Group:  
+Ora è il momento di configurare il Profilo Group, il quale assocerà le richieste in ingresso nel Triage a uno specifico smart contract. Ricorda che il triage accetta 3 parametri in ingresso: Code, Value e Category. Code e Value rappresentano la coppia chiave-valore che verrà salvata nello smart contract, mentre la Category verrà utilizzata dal ProfileGroup. Ogni category deve essere associata a un ProfileGroup. In caso di richiesta con una category senza ProfileGroup, il triage restituirà un errore, ma il valore verrà comunque salvato. Il profilo, oltre a Category, include anche CodeAggregation e Authority, campi che verranno utilizzati in versioni future per fornire calcoli di profili più complessi. È inoltre obbligatorio selezionare uno SmartContract associato al ProfiloGroup. In questo modo, quando una richiesta di Triage sarà associata a un ProfileGroup, verrà automaticamente collegata a uno SmartContract.
+  
+### Configurazione degli Account per la Scrittura sugli Smart Contract:  
+Per consentire agli utenti di scrivere ed eseguire operazioni sugli smart contract censiti nell'applicativo, è necessario inserire la private key utilizzata per firmare le transazioni in ingresso. Gli utenti devono avere abbastanza token per coprire le fee delle transazioni gas. Inoltre, devi fornire un ChainWriterAddress, ovvero l'URL dell'endpoint a cui inviare le RPC di inserimento. Infine, il ChainWatcherAddress sarà l'endpoint utilizzato per recuperare i dati statistici delle transazioni, come il gas consumato. Per le catene con Pallet-Contract, sarà utilizzato Subscan. Ecco un esempio del valore utilizzato: "[https://shibuya.api.subscan.io|c5b981ec4efa4ad69a39578e81f1d583](https://shibuya.api.subscan.io%7Cc5b981ec4efa4ad69a39578e81f1d583/)". Questo valore include l'indirizzo e la KeyApi necessaria per chiamare Subscan, con il carattere "|" che indica la divisione tra l'URL e l'ApiKey. Se stai utilizzando una catena EVM, basta fornire l'indirizzo utilizzato in ChainWriterAddress. In caso di parachains senza supporto a Subscan, lascia questo valore vuoto.
+
+### Configurazione del Collegamento tra Account e ProfileGroup:  
+Infine, è necessario configurare il collegamento tra un Account e un Profilo attraverso il "Link Account to ProfileGroup". Questo passaggio consiste nell'associare un Account a un ProfiloGroup, permettendo così a tutti gli Account associati allo stesso ProfiloGroup di essere utilizzati per scrivere sullo smart contract associato al Profilo. È importante notare che è possibile associare più Account a diversi ProfiloGroup e che un ProfiloGroup può avere più Account associati. In questo caso, l'Account che effettuerà la transazione sullo SmartContract sarà scelto in modo casuale tra quelli abilitati all'interno del ProfiloGroup.  
+  
+Questa configurazione ti permetterà di distribuire le operazioni di scrittura sui tuoi SmartContract tra vari Account associati, garantendo una maggiore distribuzione del carico e una maggiore resilienza del sistema.  
+
+
+
+
+
