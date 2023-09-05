@@ -52,7 +52,9 @@ It is possible to launch multiple instances of the worker, in order to ensure th
 
 ### Transaction Watcher Worker:  
 As with the generator, it is possible to configure which users are enabled by configuring the appsettings.json file.  
-
+  
+  
+  
 This configuration will allow you to distribute write operations on your SmartContracts among various associated Accounts, ensuring greater load distribution and system resilience.  
 
 
