@@ -26,3 +26,8 @@ The application will handle all the necessary infrastructure setup for transacti
 
   
 ![StepTracking](https://github.com/TrackingChains/TrackingChain/assets/58514549/f8f4c074-7bb3-4231-8a02-367b7e781b89)
+  
+### How does this work  
+  
+E' importante configurare il sistema affinchè tutte le richieste in ingresso (quindi nel Triage) siano associate al profilo ed account desiderato. In questo modo le richieste di Tracking saranno successivamente inserite nel corretto smartcontract da parte dell'account.  
+Per prima cosa si dovrà fare il deploy dello smartcontract nella chain preferita, sia essa una EVM (quindi [EVM Contract](https://github.com/TrackingChains/EVMTrackingChain)) oppure Pallet-Contract (quindi [WASM Contract](https://github.com/TrackingChains/InkTrackingChain)). Una volta che lo smartcontract è stato deploytato ricordati che solamente il creatore potrà utilizzare la funzione di insert tracking, quindi se vuoi che anche altri utenti siano in grado di scrivere, dovrai aggiungere altri utenti come admin ([Function Admin](https://github.com/TrackingChains/InkTrackingChain/blob/cf053d7fc200fce8c75d7baf3f39522916d72518/lib.rs#L109C16-L109C25))
