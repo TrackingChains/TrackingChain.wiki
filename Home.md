@@ -30,7 +30,8 @@ The application will handle all the necessary infrastructure setup for transacti
 ## Configuring Your System for Smart Contract Integration
   
 ### Introduction:  
-It is important to configure the system in such a way that all incoming requests (in the Triage) are associated with the desired profile and account. This will ensure that Tracking requests are subsequently inserted into the correct smart contract by the appropriate account.
+It is important to configure the system in such a way that all incoming requests (in the Triage) are associated with the desired profile and account. This will ensure that Tracking requests are subsequently inserted into the correct smart contract by the appropriate account.  
+This configuration will allow you to distribute write operations on your SmartContracts among various associated Accounts, ensuring greater load distribution and system resilience.  
   
 ### Smart Contract Deployment:  
 Firstly, you need to deploy the smart contract on the preferred chain, whether it is an EVM ([EVM Contract](https://github.com/TrackingChains/EVMTrackingChain)) or a WASM contract  (Pallet-Contract, [WASM Contract](https://github.com/TrackingChains/InkTrackingChain)). Once the smart contract has been deployed, please note that only the creator will be able to use the tracking insertion function. If you wish to allow other users to write, you will need to add them as administrators ([Function Admin](https://github.com/TrackingChains/InkTrackingChain/blob/cf053d7fc200fce8c75d7baf3f39522916d72518/lib.rs#L109C16-L109C25)).   
@@ -53,9 +54,6 @@ It is possible to launch multiple instances of the worker, in order to ensure th
 ### Transaction Watcher Worker:  
 As with the generator, it is possible to configure which users are enabled by configuring the appsettings.json file.  
   
-  
-  
-This configuration will allow you to distribute write operations on your SmartContracts among various associated Accounts, ensuring greater load distribution and system resilience.  
 
 
 
