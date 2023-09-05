@@ -27,7 +27,7 @@ The application will handle all the necessary infrastructure setup for transacti
   
 ![StepTracking](https://github.com/TrackingChains/TrackingChain/assets/58514549/f8f4c074-7bb3-4231-8a02-367b7e781b89)
   
-## How does this work  
+## Configuring Your System for Smart Contract Integration
   
 ### Introduction:  
 It is important to configure the system in such a way that all incoming requests (in the Triage) are associated with the desired profile and account. This will ensure that Tracking requests are subsequently inserted into the correct smart contract by the appropriate account.
