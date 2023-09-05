@@ -47,6 +47,12 @@ To allow users to write and perform operations on the smart contracts managed by
 ### Account-ProfileGroup Link Configuration:  
 Finally, you need to configure the link between an Account and a Profile through "Link Account to ProfileGroup." This step involves associating an Account with a ProfileGroup, allowing all Accounts associated with the same ProfileGroup to be used for writing to the smart contract associated with the Profile. It is important to note that you can associate multiple Accounts with different ProfileGroups, and a ProfileGroup can have multiple associated Accounts. In this case, the Account that will perform the transaction on the SmartContract will be randomly chosen from those enabled within the ProfileGroup.  
   
+### Transaction Generator Worker:  
+It is possible to launch multiple instances of the worker, in order to ensure that a single server is not overloaded with work. Each worker will be associated with one or more Accounts responsible for sending transactions. The only requirement is that different running workers are not configured to perform operations with the same Account. This way, you can manage the load on your server by distributing transactions across multiple machines. To configure which Accounts are running on a Worker, simply add the Account ID (visible in the WebApp by accessing the Account details grid) and insert it into the appsettings.json configuration file.  
+
+### Transaction Watcher Worker:  
+As with the generator, it is possible to configure which users are enabled by configuring the appsettings.json file.  
+
 This configuration will allow you to distribute write operations on your SmartContracts among various associated Accounts, ensuring greater load distribution and system resilience.  
 
 
