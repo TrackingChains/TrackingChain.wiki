@@ -43,7 +43,7 @@ Once the package has been extracted, you should get a number of files and folder
   }
 ```  
   
-6. Lanciare il "Transaction Monitor":
+6. Run "Transaction Monitor":
 ```BASH  
 ./TransactionMonitor.Worker
 ```  
