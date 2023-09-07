@@ -1,20 +1,20 @@
 ## Preface  
   
-Lo scopo di questa milestone è quella di mostrare come ogni servizio è in grado di gestire gli errori che si possono verificare nel tempo e di provare ad auto risolversi. In caso di errori persistenti il Tool Admin fornirà gli strumenti per effettuare interventi manuali al fine di sbloccare le transazioni in errore. Inoltre un Alert Service avrà il compito di generare dei report di tutti gli errori ed anomali al fine da avvisare l'amministratore di sistema (a seconda della configurazione tramite email o creando un file).
+The purpose of this milestone is to demonstrate how each service can handle errors that may occur over time and attempt to self-resolve them. In the case of persistent errors, the Admin Tool will provide tools for manual interventions to unlock transactions in error. Additionally, an Alert Service will be responsible for generating reports of all errors and anomalies to notify the system administrator (depending on the configuration, either via email or by creating a file).
   
-In order to run Milestone 3 sono necessari tutti e 9 i servizi creati. Puoi trovare la guida per installare e configurare i servi a questo link. [COMPLETE GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step). Inoltre con questa milestone è stato creato un nuovo servizio di TransactionMonitor che dovrà essere eseguito succcessivamente proprio per dimostrare il suo funzionamento (per questo motivo non è stato ancora incluso nella guida completa). Qua di seguito sono illustrati i passi da eseguire per dimostrare il funzionamento del recovery
+To run Milestone 3, all 9 services created are required. You can find the guide for installing and configuring the services at this link: [COMPLETE GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step). urthermore, with this milestone, a new TransactionMonitor service has been created, which should be executed subsequently to demonstrate its functionality (which is why it has not yet been included in the complete guide). Below are the steps to demonstrate the recovery process:
   
 ### Insert monitor data  
   
-Here you will find the [GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo#insert-monitor-data), questi dati contengono già alcune transazioni andate in errore, e possono essere sfruttate per mostrare come il sistema proverà a gestirle.
+You will find the [GUIDE here](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo#insert-monitor-data), which already contains some transactions that have encountered errors and can be used to demonstrate how the system will attempt to manage them.
   
-### Gestione errori e Recovery  
+### Error Management and Recovery  
   
-E' stata aggiornata la [guida](https://github.com/TrackingChains/TrackingChain/wiki#workflow-tracking) in modo da fornire un ampio dettaglio su tutti i processi e gli stati del Tracking Chain , necessari per comprendere che cosa espettarsi e come risolvere gli errori che si potrebbero presentare.
+The [guide](https://github.com/TrackingChains/TrackingChain/wiki#workflow-tracking) has been updated to provide detailed information on all the processes and states of the Tracking Chain, necessary to understand what to expect and how to resolve any errors that may arise.  
   
 ### Run Transaction Monitor Worker Service  
   
-1. Download the "Transaction Generator Worker" service from the [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.3.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
+1. Download the "Transaction Monitor Worker" service from the [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.3.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
 2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
 3. After downloading the package, the file to get is transaction-monitor-worker-v0.3.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run. 
 
