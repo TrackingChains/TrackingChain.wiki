@@ -12,6 +12,17 @@ You will find the [GUIDE here](https://github.com/TrackingChains/TrackingChain/w
   
 The [guide](https://github.com/TrackingChains/TrackingChain/wiki#workflow-tracking) has been updated to provide detailed information on all the processes and states of the Tracking Chain, necessary to understand what to expect and how to resolve any errors that may arise.  
   
+### Demo with SEED Monitor Data  
+  
+Se hai deciso di eseguire il SEED Monitor dei dati (scelta consigliata perchè testare i casi di recovery non è semplice, in quanto è necessario generare degli errori temporanei che manualmente è difficile da ottenere, quindi fare una demo sarebbe molto difficile), ricordati di non avviare il "Transaction Monitor Worker Service" prima di aver letto questa sezione.  
+  
+Il primo passo che ti consiglio è di accedere alla Web App nella sezione Monitor, vedrai che ci sono 2 Tracking Pool ed 1 in Triage. La transazione in triage è bloccata dal Tracking che si trova in Pool in quanti entrambi hanno il solito Code e Profile Group, quindi vedrai che appena sbloccata quella, anche il Tracking in Triage andrà avanti. Mentre quelle in Tracking Pool sono bloccate per due motivi diversi, una è rimasta in Locked mentre l'altra ha fallito l'inserimento onchain.  
+  
+Il motivo per cui il "Transaction Monitor Worker Service" non doveva essere avvito subito era per permetterti di verificare questa situazione dalla WebApp, adesso che è stata verificata puoi lanciarlo e vedrai che una transazione sarà subito sbloccata. Questo perchè il Worker che si occupa delle Transazioni Locked processerà la transazioni e vedrai avanzarla fino ad arrivare in stato completato con successo.  
+Per l'altra transazione invece c'è bisogno di un operazione manuale in quanto è finita in Error perchè è stato superato il numero massimo di tentativi. Accedendo sempre dalla WebApp in "Admin Tools" sezione "Tracking Error" sarà mostrata la lista dei Tracking finiti in errore, accedi al dettaglio  e vedrai che avrai la possibilità di decidere che cosa fare.  
+  
+
+
 ### Run Transaction Monitor Worker Service  
   
 1. Download the "Transaction Monitor Worker" service from the [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.3.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
