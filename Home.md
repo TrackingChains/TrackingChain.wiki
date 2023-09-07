@@ -72,10 +72,10 @@ In questa fase si trovano tutti Tracking in attesa di un Generator Worker Servic
 Altro errore  che si potrebbe verificare è il fallimento della transazione onchain dovuta ad esempio a problemi nel raggiungere endpoint oppure perchè non abbiamo gas per le fee (o nella peggiore delle ipotesi per un down della blockchain), in tutti questi casi la transazione verra segnata come finita in errore ed un contatore di errore sarà incrementato. Quando il contatore raggiunge il numero massimo di errori per il Tracking nel Pool, questa verrà segnata come InError e non saranno fatti altri tentativi di inserimento.  
   
 Un Tracking nel Pool può avere diversi stati:
-  * WaitingForWorker: in attesa che un Worker\Account lo prenda in carico  
-  * InProgress: un Worker\Account sta inserendo il dato onchain
-  * Done: La fase di Pool è terminata
-  * Error: E' stato raggiunto il numero massimo di tentativi in seguito ad errori
+  * **WaitingForWorker**: in attesa che un Worker\Account lo prenda in carico  
+  * **InProgress**: un Worker\Account sta inserendo il dato onchain
+  * **Done**: La fase di Pool è terminata
+  * **Error**: E' stato raggiunto il numero massimo di tentativi in seguito ad errori
   
 NB: ogni volta che una  transazione va in errore, il tentativo di riprocessarla avviene sempre un delay incrementale sul numero degli errori, ad esempio al primo errore avverrà dopo 6 secondi, al secondo dopo 12 al terzo dopo 18 e così via fino al numero massimo di errore che la bloccherà.
   
