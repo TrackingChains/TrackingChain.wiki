@@ -14,20 +14,22 @@ You will find the [GUIDE here](https://github.com/TrackingChains/TrackingChain/w
   
 ### Demo with SEED Monitor Data  
   
-Se hai deciso di eseguire il SEED Monitor dei dati (scelta consigliata perchè testare i casi di recovery non è semplice, in quanto è necessario generare degli errori temporanei che manualmente è difficile da ottenere, quindi fare una demo sarebbe molto difficile), ricordati di non avviare il "Transaction Monitor Worker Service" prima di aver letto questa sezione.  
+If you have decided to run the SEED Monitor data (which is recommended because testing recovery cases is not simple, as it requires generating temporary errors that are difficult to achieve manually), remember not to start the "Transaction Monitor Worker Service" before reading this section.  
   
-Il primo passo che ti consiglio è di accedere alla Web App nella sezione Monitor, vedrai che ci sono 2 Tracking Pool ed 1 in Triage. La transazione in triage è bloccata dal Tracking che si trova in Pool in quanti entrambi hanno il solito Code e Profile Group, quindi vedrai che appena sbloccata quella, anche il Tracking in Triage andrà avanti. Mentre quelle in Tracking Pool sono bloccate per due motivi diversi, una è rimasta in Locked mentre l'altra ha fallito l'inserimento onchain.  
+The first step I recommend is to access the Web App in the Monitor section. You will see that there are 2 Tracking Pool entries and 1 in Triage. The transaction in Triage is blocked by the Tracking entry in the Pool because they both have the same Code and Profile Group. So, as soon as the one in Pool is unblocked, the Triage transaction will progress. The two transactions in Tracking Pool are blocked for two different reasons: one is still locked, while the other has failed to be inserted on-chain.  
   
-Il motivo per cui il "Transaction Monitor Worker Service" non doveva essere avvito subito era per permetterti di verificare questa situazione dalla WebApp, adesso che è stata verificata puoi lanciarlo e vedrai che una transazione sarà subito sbloccata. Questo perchè il Worker che si occupa delle Transazioni Locked processerà la transazioni e vedrai avanzarla fino ad arrivare in stato completato con successo.  
-Per l'altra transazione invece c'è bisogno di un operazione manuale in quanto è finita in Error perchè è stato superato il numero massimo di tentativi. Accedendo sempre dalla WebApp in "Admin Tools" sezione "Tracking Error" sarà mostrata la lista dei Tracking finiti in errore, accedi al dettaglio  e vedrai che avrai la possibilità di decidere che cosa fare.  
+![TrackingMonitor](https://github.com/TrackingChains/TrackingChain/assets/58514549/998156e0-e1d1-4721-9259-da39c41fdf29)
+  
+For the other transaction, manual intervention is needed because it has ended in Error due to exceeding the maximum number of attempts. Access the "Admin Tools" section in the Web App under "Tracking Error," where the list of Tracking entries that have ended in error will be displayed. Access the details, and you will have the option to decide what to do.  
+For the other transaction, manual intervention is needed because it has ended in Error due to exceeding the maximum number of attempts. Access the "Admin Tools" section in the Web App under "Tracking Error," where the list of Tracking entries that have ended in error will be displayed. Access the details, and you will have the option to decide what to do.  
   
 ![TrackingError](https://github.com/TrackingChains/TrackingChain/assets/58514549/ceabfc58-280e-4fce-bd9d-49973b1a4254)  
   
-Adesso potrai scegliere se riprovare ad eseguire la transazioen oppure se metterla in cancellata a causa di errore. Ti consigli di partire con "ReTry To Process" in modo da far passare il Tracking in Status WaitingToReTry e noterai che non sarà più visibile nella lista delle "Tracking Error". A questo punto entra in gioco il servizio "Transaction Failed Worker" che valuterà lo stato del Tracking e lo riporterà nel TrackingPool in Status WaitingForWorker. Adesso il "Transaction Generator Worker" troverà il Tracking per essere nuovamente processato e questa volta sarà processato correttamente, e vedrai arrivarlo in status Completed nel Monitor.  
+Now you can choose whether to retry the transaction or cancel it due to an error. I recommend starting with "ReTry To Process" to move the Tracking to the "WaitingToReTry" status. You will notice that it is no longer visible in the "Tracking Error" list. At this point, the "Transaction Failed Worker" service comes into play, which will assess the Tracking's status and return it to the Tracking Pool in "WaitingForWorker" status. Now the "Transaction Generator Worker" will find the Tracking to be processed again, and this time it will be processed correctly, and you will see it reach the "Completed" status in the Monitor.  
   
-Adesso che entrambe le transazioni sono correttamente processate, vedrai che anche il Tracking che si trovava fermo in Triage avanzerà fino ad essere completato.  
+Now that both transactions are correctly processed, you will see the Tracking that was stuck in Triage progress to completion.  
   
-Se vuoi testare anche il caso di transazione fallita, puoi caricare nuovamente il database dall'inizio e questa volta anzichè scegliere "ReTry To Process" devi selezionare "Cancel for Error" e vedrà che il "Transaction Failed Worker" metterà il Tracking in Status Completed ma con errore.
+If you want to test the case of a failed transaction, you can reload the database from the beginning. This time, instead of choosing "ReTry To Process," select "Cancel for Error." You will see that the "Transaction Failed Worker" will mark the Tracking as "Completed" but with an error status.
 
 ### Run Transaction Monitor Worker Service  
   
