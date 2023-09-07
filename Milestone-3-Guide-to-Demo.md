@@ -84,7 +84,6 @@ Infine tramite la sezione Monitor andremo a stabilire il numero massimo di error
 ```Json
 "Monitor": {
   "FailedReTryTimes": 2,
-  "GetMaxAlert": 5,
   "GetMaxCompletedTransaction": 10,
   "GetMaxFailedTransaction": 10,
   "GetMaxUnlockTimeout": 100,
@@ -95,7 +94,6 @@ Infine tramite la sezione Monitor andremo a stabilire il numero massimo di error
 }
 ```    
   * FailedReTryTimes: Numero massimo di tentativi per errori all'interno di un Tracking nel TransactionRegistry.
-  * GetMaxAlert: .
   * GetMaxCompletedTransaction: Numero massimo di transazioni Completed da eliminare per volta da parte del "Transaction Deleter Worker", è una sorta di paginazione per impedire di fare delette troppo grandi per singolo precesso (in modo da distribuire il carico in più volte).
   * GetMaxFailedTransaction: Numero massimo di transazioni in locked timeout da sbloccate per volta da parte del "Transaction Failed Worker", è una sorta di paginazione per impedire di fare sblocchi troppo grandi per singolo precesso (in modo da distribuire il carico in più volte).
   * GetMaxUnlockTimeout: Numero massimo di transazioni in locked timeout da sbloccate per volta da parte del "Transaction Locked Worker", è una sorta di paginazione per impedire di fare sblocchi troppo grandi per singolo precesso (in modo da distribuire il carico in più volte).
