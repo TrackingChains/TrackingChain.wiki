@@ -40,7 +40,7 @@ cd triage-api-v0.2.0-alpha-linuxselfcontained
 Once the package has been extracted, you should end up with a number of files and folders, including the "Triage API" service executable and the appsettings.json configuration file.
   
 4. Open and edit the appsettings.json file with the correct configuration for your database:
-```BASH  
+```Json
 "Database": {
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;",
@@ -48,7 +48,7 @@ Once the package has been extracted, you should end up with a number of files an
   }
 ```  
 5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes: 
-```BASH  
+```Json
 "Database": {
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
@@ -90,7 +90,7 @@ cd aggregator-pool-worker-v0.2.0-alpha-linuxselfcontained
 Once the package has been extracted, you should end up with a number of files and folders, including the "AggregatorPool.Worker" service executable and the appsettings.json configuration file.
   
 4. Open and edit the appsettings.json file with the correct configuration for your database:
-```BASH  
+```Json
 "Database": {
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;",
@@ -98,7 +98,7 @@ Once the package has been extracted, you should end up with a number of files an
   }
 ```  
 5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes:  
-```BASH  
+```Json
 "Database": {
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
@@ -130,14 +130,14 @@ cd transaction-generator-worker-v0.2.0-alpha-linuxselfcontained
 Once the package has been extracted, you should get a number of files and folders, including the "TransactionGenerator.Worker" service executable and the appsettings.json configuration file.
   
 4. Open and edit the appsettings.json file with the correct configuration for your database:
-```BASH  
+```Json
 "Database": {
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;"
   }
 ```  
 5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes, and the Dequeuer::Accounts section has also been added:
-```BASH  
+```Json
 "Database": {
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;"
@@ -180,14 +180,14 @@ cd transaction-watcher-worker-v0.2.0-alpha-linuxselfcontained
 Once the package has been extracted, you should get a number of files and folders, including the "TransactionWatcher.Worker" service executable and the appsettings.json configuration file. 
   
 4. Open and edit the appsettings.json file with the correct configuration for your database:
-```BASH  
+```Json
 "Database": {
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;"
   }
 ```  
 5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes, and the Dequeuer::Accounts section has also been added:
-```BASH  
+```Json
 "Database": {
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;"
@@ -234,7 +234,7 @@ cd web-application-v0.2.0-alpha-linuxselfcontained
 Once the package has been extracted, you should end up with a number of files and folders, including the "WebApplication" service executable and the appsettings.json configuration file.
   
 4. Open and edit the appsettings.json file with the correct configuration for your database:
-```BASH  
+```Json
 "Database": {
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;",
@@ -242,7 +242,7 @@ Once the package has been extracted, you should end up with a number of files an
   }
 ```  
 5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes:  
-```BASH  
+```Json
 "Database": {
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
