@@ -397,6 +397,6 @@ NB: In the example photo the service ran at the address http://localhost:7230
   
 You can see how to insert data onchain and verify all steps [HERE](https://github.com/TrackingChains/TrackingChain/wiki/Demo-Step-By-Step)
 
-## Demo FrontEnd (Milestone 2) Step by Step  
+## Demo FrontEnd Configuration (Milestone 2) Step by Step  
   
-FrontEnd Guide [HERE](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo)
+You can see how to configure Account, Smartcontract and Profile with [FrontEnd WebApp Guide](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo)
