@@ -66,15 +66,32 @@ Il Completed non ci indca se è stata elaborata correttamente o annullata, ma so
 Triage non prevede casi di errori da gestire in quanto le operazioni solo poche e semplici, l'unico problema che potrebbe incontrare qualche errori nell'invio in Pool che lascerebbe IsInPool in stato false.  
 Altro problema che si potrebbe verificare è a causa di una errata configurazione del ProfileGroup che non ha nessun match con le richieste in ingresso, in quel caso andrebbero in errore e non sarebbero salvate nella tabella TrackingRegistry. 
 
-### Triage Step  
+### Pool Step  
   
 In questa fase si trovano tutti Tracking in attesa di un Generator Worker Service che inserisca il Tracking OnChain nello SmartContract selezionato in fase di Triage.  Quando un worker (associato ad un Account) inizia l'elaborazione imposta il Locked = true in questo modo sono evitati accessi concorrenziali da parte di altri worker\account.  Qua potrebbero verificarsi diversi eventi da gestire in fase di Monitor & Recovery, come un errore non gestito che non permette di concludere la transazione onchain ma lascia il Locked = true per sempre, in questo caso nessun Worker potrebbe processare di nuovo il Tracking, per queto motivo il "Monitor & Recovery" si occuperà di sbloccare tutti i Tracking con Locked = true ma che non hanno avuto ne esito negativo ne positivo dopo un totale di tempo configurabile.  
 Altro errore  che si potrebbe verificare è il fallimento della transazione onchain dovuta ad esempio a problemi nel raggiungere endpoint oppure perchè non abbiamo gas per le fee (o nella peggiore delle ipotesi per un down della blockchain), in tutti questi casi la transazione verra segnata come finita in errore ed un contatore di errore sarà incrementato. Quando il contatore raggiunge il numero massimo di errori per il Tracking nel Pool, questa verrà segnata come InError e non saranno fatti altri tentativi di inserimento.  
   
-Un Tracking nel pool può avere diversi stati:
+Un Tracking nel Pool può avere diversi stati:
   * WaitingForWorker: in attesa che un Worker\Account lo prenda in carico  
   * InProgress: un Worker\Account sta inserendo il dato onchain
-  * Done: La fase di Pool è terminata, il dato si troverà almeno in Pending Step.
-  * Error: E' stato raggiunto il numero massimo di tentativi in seguito ad errori.
+  * Done: La fase di Pool è terminata
+  * Error: E' stato raggiunto il numero massimo di tentativi in seguito ad errori
   
-NB: ogni volta che una  transazione va in errore, il tentativo di riprocessarla avviene sempre un delay incrementale sul numero degli errori, ad esempio al primo errore avverà dopo 6 secondi, al secondo dopo 12 al terzo dopo 18 e così via fino al numero massimo di errore che la bloccherà.
+NB: ogni volta che una  transazione va in errore, il tentativo di riprocessarla avviene sempre un delay incrementale sul numero degli errori, ad esempio al primo errore avverrà dopo 6 secondi, al secondo dopo 12 al terzo dopo 18 e così via fino al numero massimo di errore che la bloccherà.
+  
+Come per il Triage anche qua troiamo il campo Completed con le medesime modlaità di funzionamento.  
+  
+### Pending Step  
+  
+Le transazioni che sono state inviate onchain hanno bisngo di alcuni empo tecnici della blockchain per essere elaborate (attesa nel mempool, attesa per finalizzzazione del blocco), durante questa fase i tracking si troveranno in fase di Pending. Per evitare la concorrenza di più Worker\Account è presente anche in questo caso il flag Locked con i medesimi casi di uso e recovery in caso di errore non gestito.  
+In casi di errore che si possono verificare sono molteplici (a differenza di quanto visto in Pool), ecco una lista di eventuali errori nel processo di watching del dato on chain:
+  
+  * TransactionNotFound: La transazione che stiamo cercando onchain non è ancora presente.
+  * GetTrasactionReceiptExpection: Errore nel tentativo di accedere al dato onchain (in caso si smartcontract Ink potrebbero esserci problemi anche nel comunicare con Subscan)
+  * UnableToWatchTransactionOnChain: Si verifica quando il Worker prova a fare un Watch ma il numero massimo di tentativi è già stato raggiunto.
+  
+Un Tracking nel Pending può avere diversi stati:
+  * WaitingForWorker: in attesa che un Worker\Account lo prenda in carico  
+  * InProgress: un Worker\Account sta controllando il dato onchain
+  * Done: La fase di Pending è terminata
+  * Error: E' stato raggiunto il numero massimo di tentativi in seguito ad errori
