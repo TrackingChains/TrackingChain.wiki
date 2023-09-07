@@ -94,4 +94,25 @@ Un Tracking nel Pending può avere diversi stati:
   * WaitingForWorker: in attesa che un Worker\Account lo prenda in carico  
   * InProgress: un Worker\Account sta controllando il dato onchain
   * Done: La fase di Pending è terminata
-  * Error: E' stato raggiunto il numero massimo di tentativi in seguito ad errori
+  * Error: E' stato raggiunto il numero massimo di tentativi in seguito ad errori  
+  
+### Registry 
+  
+Il TrackingRegistry contiene tutte le anagrafiche complete dei Tracking e non saranno mai cancellati perchè serviranno come storico. Può anche essere considerato uno Step, in quando tutti i Tracking che hanno completato la fase di Pending possiamo considerarli come in status Completed o Registry, infatti è proprio in questo passaggio che i dati presenti nel Triage\Pool\Pending vengono settati come Completed e potranno essere cancellati.
+Il campo TransactionStep indica lo status in cui si trova il Tracking in questione:  
+  
+  * Triage 
+  * Pool 
+  * Pending 
+  * Completed   
+  
+Mentre il RegistryStatus ci da un informazione dettagliata dello status currente a livello di Registry:  
+  
+  * InProgress: Il tracking è in corso e sta passando i vari step (fare riferimento a TransactionStep  per capire in quale si trova)  
+  * SuccessfullyCompleted: Il tracking è stato completato con successo  
+  * Error: Ci troviamo attualmente in errore a causa del numero massimo di tentativi raggiungo  
+  * CanceledDueToError: E' stato deciso di cancellare a causa di errori che non riusciamo a risolvere. (quindi è come se l'operazione fosse stata completata)  
+  * Aborted: Operazione annullata (sarà implementata in futuri rilasci, ma anche in questo caso l'operazione è considerata completata)  
+  * WaitingToReTry: Il tracking è in attesa di essere riprocessato a seguito di un errore e siamo in attesa che passi in InProgress  
+  * WaitingToCancel: Il tracking è stato settato come da cancellare e siamo in attesa che passi in CanceledDueToError  
+  
