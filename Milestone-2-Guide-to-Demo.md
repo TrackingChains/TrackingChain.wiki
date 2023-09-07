@@ -7,8 +7,8 @@ In order to run Milestone 2 it is necessary only **Api Triage** and **Web Applic
 ## Seed Database
 If you haven't already inserted a Seed following the complete guide and you don't want to configure the accounts manually from the FrontEnd Admin Tool you can use this seed to insert some users, smartcontarct and ready-to-use test profiles. (NB always check that the accounts entered still have a minimum of tpken to pay the transaction gas fees).  
     
-Here you will find the [GUIDE for the SEED](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step#seed-database)  
-  
+Here you will find the [GUIDE for the SEED](https://github.com/TrackingChains/TrackingChain/wiki/Seed-Database)  
+
 ## Insert monitor data  
   
 In order to expedite the process of data input, I have exported a subset of transactions that were utilized during the testing phase. Specifically, this set comprises 9 transactions that were successfully completed, 2 transactions in a Pending status, and 1 transaction in a triage status. Please note that both the Pending and Triage transactions are intentionally held in a blocked state and are unable to proceed. This approach enables the display of a graphical representation for transactions in progress. Addressing and managing these error scenarios will be the focal point of Milestone 3.  
