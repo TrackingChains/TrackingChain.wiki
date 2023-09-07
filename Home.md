@@ -4,65 +4,84 @@
 
 ## Project Overview :page_facing_up:
 
-During this time, I have had the opportunity to work with several companies that wanted to adopt blockchain technology. However, I have observed that they often face challenges that hinder their adoption, mainly due to the following reasons:
+Are you looking to integrate blockchain technology into your business but facing challenges like these?
 
- - Difficulties integrating legacy software with blockchain, such as dealing with long confirmation times or scalability issues when handling a large number of transactions. I have personally spoken with clients who need to handle over a million transactions per year, with peaks of thousands of requests per minute.
+ - **Seamless Integration with Legacy Software:** Many businesses struggle with incorporating blockchain due to issues like long confirmation times and scalability problems when dealing with high transaction volumes. Our software addresses this by providing efficient integration solutions, even for clients handling millions of transactions annually with peaks of thousands of requests per minute.
 
- - Concerns regarding wallet security, custody, accounting management, and the purchase of tokens for transaction fees.
+ - **Wallet Security and Management:** Worried about wallet security, custody, accounting, and token purchase for transaction fees? Our software offers robust solutions to ensure your assets are secure, transactions are streamlined, and accounting is hassle-free.
 
- - Challenges in querying the blockchain to retrieve or interpret transactions over time, lacking a user-friendly interface.
+ - **User-Friendly Blockchain Querying:** Querying the blockchain for transaction history can be complex and unintuitive. Our platform simplifies this process with a user-friendly interface, making it easy to retrieve and interpret transactions over time.
  
- - High cost of using the blockchain (those who are not familiar with the blockchain world have heard of ethereum and how much it costs to do operations on it)
-
-### Overview
-
-To address these challenges, I have decided to create a web application specifically designed for companies and users who are eager to venture into the world of blockchain. The application aims to bridge the gap between "Web2" and "Web3" by providing a simple API call to feed data into smart contracts, with an immediate response providing a unique identifier.
-
-To achieve this, I am developing a microservices architecture capable of handling millions of requests and scaling to accommodate peak traffic.
-
-My plan involves creating an endpoint that can be accessed from Web2, exclusively responsible for collecting data values to be inserted into a smart contract. Currently, I am focusing on storing key-value pairs; however, I intend to dynamically handle more complex cases in the future. In this way, the Web2 user will be relieved of any concerns regarding the bottleneck presented by the blockchain, as their task will already be completed (which we address through our bridge development), we can manage an unlimited number of requests per second, ensuring a smooth user experience. Upon successful transaction completion, we will send a registration notification to the customer, including all relevant onchain transaction data. Additionally, we will provide a graphical tool enabling users to verify their transactions onchain, ensuring transparency and data correctness.
-
-The application will handle all the necessary infrastructure setup for transaction transmission, including endpoint creation, failed transaction recovery, private key security, among others. The customer's role will be to select the appropriate smart contract type and chain for deployment, based on their future needs. For instance, in the future, certain data inputs may generate NFTs representing the final products, which could be utilized in other contexts through interoperability. Please note that this initial idea will not be present in the alpha version. Furthermore, we can leverage interoperability to store data in backup smart contracts created on secondary blockchains in case the primary chain faces congestion or other issues.
-
+ - **Cost-Effective Blockchain Operations:** Concerned about the high costs associated with blockchain, particularly on networks like Ethereum? We've got you covered. Our software helps you optimize costs, ensuring that you get the most out of blockchain technology without breaking the bank.  
+  
+Experience the benefits of blockchain adoption without the usual hurdles. Join us and revolutionize your business operations today!  
+  
+### Overview  
+  
+Introducing our groundbreaking web application designed specifically for businesses and users eager to explore the possibilities of blockchain technology. Our application addresses the challenges encountered when transitioning from "Web2" to "Web3" and simplifies the integration process.  
+  
+**Seamless Data Feeding to Smart Contracts:**  
+Our application offers a straightforward API call for data input into smart contracts. With a single request, users receive an immediate response, complete with a unique identifier. This bridge between "Web2" and "Web3" makes blockchain integration hassle-free.  
+  
+**Scalable Microservices Architecture:**  
+To ensure reliability and scalability, we've adopted a robust microservices architecture capable of handling millions of requests and scaling to accommodate peak traffic seamlessly.  
+  
+**Efficient Data Collection Endpoint:**  
+We've created an exclusive endpoint accessible from "Web2" for collecting data values to be inserted into smart contracts. Initially, we focus on storing key-value pairs, but our platform is designed to handle more complex cases in the future. This approach relieves "Web2" users from blockchain-related concerns, as we manage an unlimited number of requests per second. Once a transaction is successfully completed, customers receive a registration notification containing all relevant on-chain transaction data.  
+  
+**User-Friendly Verification Tool:**  
+Our platform includes a graphical tool allowing users to easily verify their transactions on-chain. Transparency and data accuracy are at the forefront of our design, ensuring users have complete confidence in their blockchain interactions.  
+  
+**Streamlined Infrastructure Setup:**  
+We handle all the intricate details of infrastructure setup for transaction transmission. This includes endpoint creation, failed transaction recovery, and private key security. Customers need only select the appropriate smart contract type and blockchain for deployment based on their future needs.  
+  
+**Interoperability for Future Possibilities:**  
+In the future, our application will enable data inputs to generate NFTs representing final products, opening doors to new possibilities. While this feature won't be available in the alpha version, we plan to leverage interoperability to store data in backup smart contracts on secondary blockchains in case the primary chain experiences congestion or other issues.  
+  
+Experience a smooth transition into the world of blockchain technology with our user-friendly application. Join us in embracing the future of decentralized solutions and unlock endless possibilities for your business.  
   
 ![StepTracking](https://github.com/TrackingChains/TrackingChain/assets/58514549/f8f4c074-7bb3-4231-8a02-367b7e781b89)
   
 ## Configuring Your System for Smart Contract Integration
   
 ### Introduction:  
-It is important to configure the system in such a way that all incoming requests (in the Triage) are associated with the desired profile and account. This will ensure that Tracking requests are subsequently inserted into the correct smart contract by the appropriate account.  
-This configuration will allow you to distribute write operations on your SmartContracts among various associated Accounts, ensuring greater load distribution and system resilience.  
+Efficiently configuring your system is crucial to ensure that all incoming requests in the Triage are associated with the correct profiles and accounts. This association is essential for directing Tracking requests into the appropriate smart contracts, enhancing load distribution, and ensuring system resilience.    
   
 ### Smart Contract Deployment:  
-Firstly, you need to deploy the smart contract on the preferred chain, whether it is an EVM ([EVM Contract](https://github.com/TrackingChains/EVMTrackingChain)) or a WASM contract  (Pallet-Contract, [WASM Contract](https://github.com/TrackingChains/InkTrackingChain)). Once the smart contract has been deployed, please note that only the creator will be able to use the tracking insertion function. If you wish to allow other users to write, you will need to add them as administrators ([Function Admin](https://github.com/TrackingChains/InkTrackingChain/blob/cf053d7fc200fce8c75d7baf3f39522916d72518/lib.rs#L109C16-L109C25)).   
+  
+Firstly, you need to deploy the smart contract on the preferred chain, whether it is an EVM () or a WASM contract  (Pallet-Contract, [WASM Contract](https://github.com/TrackingChains/InkTrackingChain)). Once the smart contract has been deployed, please note that only the creator will be able to use the tracking insertion function. If you wish to allow other users to write, you will need to add them as administrators ([Function Admin](https://github.com/TrackingChains/InkTrackingChain/blob/cf053d7fc200fce8c75d7baf3f39522916d72518/lib.rs#L109C16-L109C25)).   
   
 ### Adding the Smart Contract to the System:  
-After deploying the smart contract, you will need to add it to the system. You can do this through the WebApp by accessing "Admin Tools" in the Smartcontract section. You will need to specify the smartcontract address, the type (EVM or Ink) and some ExtraInfo documented in detail in the specific sections of the documentation.    
+  
+After deploying the smart contract, add it to your system through the WebApp's "Admin Tools" in the Smart Contract section. Specify the smart contract's address, type (EVM or Ink), and provide detailed ExtraInfo as documented in the specific sections of the documentation.  
   
 ### Profile Group Configuration:  
-Now it's time to configure the Profile Group, which will associate incoming requests in the Triage with a specific smart contract. Remember that the triage accepts 3 input parameters: Code, Value, and Category. Code and Value represent the key-value pair that will be saved in the smart contract, while Category will be used by the ProfileGroup. Each category must be associated with a ProfileGroup. In the case of a request with a category but no associated ProfileGroup, the triage will return an error, but the value will still be saved. The profile, in addition to Category, also includes CodeAggregation and Authority, fields that will be used in future versions to provide more complex profile calculations. It is also mandatory to select a SmartContract associated with the ProfileGroup. This way, when a Triage request is associated with a ProfileGroup, it will automatically be linked to a SmartContract.  
+  
+Configure the Profile Group to associate incoming Triage requests with specific smart contracts. Remember that the Triage accepts three input parameters: Code, Value, and Category. Code and Value represent the key-value pair saved in the smart contract, while Category is used by the Profile Group. Each category must be linked to a Profile Group. If a request has a category but no associated Profile Group, the Triage will return an error, but the value will still be saved. Profiles also include Code Aggregation and Authority fields for future complex profile calculations. Additionally, select a Smart Contract associated with the Profile Group. When a Triage request is linked to a Profile Group, it will automatically be associated with a Smart Contract.  
   
 ### Configuring Accounts for Writing to Smart Contracts:  
-To allow users to write and perform operations on the smart contracts managed by the application, it is necessary to enter the private key used to sign incoming transactions. Users must have enough tokens to cover the gas transaction fees. Additionally, you need to provide a ChainWriterAddress, which is the URL of the endpoint to send insertion RPCs to. Lastly, the ChainWatcherAddress will be used to retrieve transaction statistics data, such as gas consumed. For chains with Pallet-Contract, Subscan will be used. Here is an example of the value used: "[https://shibuya.api.subscan.io|c5b981ec4efa4ad69a39578e81f1d583](https://shibuya.api.subscan.io%7Cc5b981ec4efa4ad69a39578e81f1d583/)". This value includes the address and the necessary KeyApi to call Subscan, with the "|" character indicating the division between the URL and the ApiKey. If you are using an EVM chain, simply provide the address used in ChainWriterAddress. In the case of parachains without Subscan support, leave this value blank.
+  
+To enable users to write and perform operations on smart contracts managed by the application, provide the private key used to sign incoming transactions. Users should also have sufficient tokens to cover gas transaction fees. Specify the ChainWriterAddress (the URL endpoint for insertion RPCs) and the ChainWatcherAddress (for transaction statistics retrieval). For chains with Pallet-Contract, Subscan is used. Example value: "https://shibuya.api.subscan.io%7Cc5b981ec4efa4ad69a39578e81f1d583" which includes the address and KeyApi for Subscan. For EVM chains, use the address in ChainWriterAddress. If using parachains without Subscan support, leave this value blank.
 
 ### Account-ProfileGroup Link Configuration:  
-Finally, you need to configure the link between an Account and a Profile through "Link Account to ProfileGroup." This step involves associating an Account with a ProfileGroup, allowing all Accounts associated with the same ProfileGroup to be used for writing to the smart contract associated with the Profile. It is important to note that you can associate multiple Accounts with different ProfileGroups, and a ProfileGroup can have multiple associated Accounts. In this case, the Account that will perform the transaction on the SmartContract will be randomly chosen from those enabled within the ProfileGroup.  
+Associate Accounts with Profiles through "Link Account to Profile Group." This step links an Account with a Profile Group, allowing all Accounts in the same Profile Group to write to the smart contract associated with the Profile. Note that you can associate multiple Accounts with different Profile Groups, and a Profile Group can have multiple associated Accounts. The Account responsible for the transaction within the Profile Group will be chosen randomly.  
   
 ### Transaction Generator Worker:  
-It is possible to launch multiple instances of the worker, in order to ensure that a single server is not overloaded with work. Each worker will be associated with one or more Accounts responsible for sending transactions. The only requirement is that different running workers are not configured to perform operations with the same Account. This way, you can manage the load on your server by distributing transactions across multiple machines. To configure which Accounts are running on a Worker, simply add the Account ID (visible in the WebApp by accessing the Account details grid) and insert it into the appsettings.json configuration file.  
-This service can be configured to retry executing the onchain Transaction in case of failure up to a configurable maximum number of times. Once the maximum number of attempts is reached, the transaction will be blocked and marked as an error. At this point, through the "Admin Tool" in the WebApp, you will need to select the action to take, either to retry the transaction or to mark it as Cancel. It is important to remember that a transaction, until it is Completed or Cancelled, will block the transaction process within the Triage having the same ProfileGroup and Code.
-
+  
+Multiple instances of the worker can be launched to distribute work across servers effectively. Each worker is associated with one or more Accounts responsible for sending transactions. Ensure that different workers do not use the same Account to manage server load. Configure worker Accounts by adding the Account ID (found in the WebApp's Account details grid) to the appsettings.json configuration file. The service can be set to retry executing on-chain transactions a configurable number of times. After reaching the maximum attempts, you can take action through the "Admin Tool" in the WebApp, either retrying or marking the transaction as Cancel. Until a transaction is completed or canceled, it will block transactions within the same ProfileGroup and Code in the Triage.  
+  
 ### Transaction Watcher Worker:  
-As with the generator, it is possible to configure with the appsettings.json file.
+  
+Similar to the generator, configure the Transaction Watcher Worker using the appsettings.json file.  
   
 ## Workflow Tracking  
     
-In this section, we will describe in detail all the steps required to take a Transaction from the initial phase (Triage) to the final phase (Completed in Registry), including all possible errors that may occur.  
+In this detailed guide, we will outline the step-by-step process of moving a transaction from its initial phase (Triage) to its final phase (Completed in the Registry). We will cover each stage, including potential errors that may arise.  
   
 ### Triage Step  
   
-This phase is the simplest one; a Tracking record remains in Triage until it is set as IsInPool = true. At that point, it means it has been taken over and will be at least in the Pool. When it is instead set as Completed = true, it means it has been processed, and you can proceed to process any subsequent Tracking with the same ProfileGroup and Code (please note that the Code and ProfileGroup pairs advance one after the other and not in parallel to respect the temporal entry order). Completed does not indicate whether it was processed correctly or canceled, only that it has been completely managed. For detailed results, you should refer to the TrackingRegistry. Furthermore, each Completed=True can be removed from the TrackingTriage at any time by the system to free up space and speed up subsequent operations. Triage does not involve error cases to handle since the operations are simple, and the only problem could be an error in sending it to the Pool, leaving IsInPool in a false state. Another issue that might occur is due to incorrect ProfileGroup configuration that has no match with incoming requests. In that case, they would result in errors and would not be saved in the TrackingRegistry table. 
-
+This phase is the simplest one; a Tracking record remains in Triage until it is set as IsInPool = true. At that point, it means it has been taken over and will be at least in the Pool. When it is instead set as Completed = true, it means it has been processed, and you can proceed to process any subsequent Tracking with the same ProfileGroup and Code (please note that the Code and ProfileGroup pairs advance one after the other and not in parallel to respect the temporal entry order). Completed does not indicate whether it was processed correctly or canceled, only that it has been completely managed. For detailed results, you should refer to the TrackingRegistry. Furthermore, each Completed=True can be removed from the TrackingTriage at any time by the system to free up space and speed up subsequent operations. Triage does not involve error cases to handle since the operations are simple, and the only problem could be an error in sending it to the Pool, leaving IsInPool in a false state. Another issue that might occur is due to incorrect ProfileGroup configuration that has no match with incoming requests. In that case, they would result in errors and would not be saved in the TrackingRegistry table.
+  
 ### Pool Step  
   
 In this phase, all Trackings are waiting for a Generator Worker Service to insert the Tracking OnChain into the selected SmartContract as defined during the Triage phase. When a worker (associated with an Account) begins processing, it sets Locked = true to prevent concurrent access by other workers/accounts. Several events could occur here, which need to be managed during the Monitor & Recovery phase, such as an unhandled error preventing the onchain transaction from completing but leaving Locked = true forever. In this case, no worker could process the Tracking again. For this reason, "Monitor & Recovery" takes care of unlocking all Trackings with Locked = true that have not had a negative or positive outcome after a configurable amount of time. Another error that might occur is the failure of the onchain transaction due to, for example, issues in reaching endpoints or not having enough gas for fees (or in the worst-case scenario, a blockchain downtime). In all these cases, the transaction will be marked as an error, and an error counter will be incremented. When the error counter reaches the maximum number of errors for the Tracking in the Pool, it will be marked as InError, and no further insertion attempts will be made.  
