@@ -55,6 +55,16 @@ This service can be configured to retry executing the onchain Transaction in cas
 ### Transaction Watcher Worker:  
 As with the generator, it is possible to configure with the appsettings.json file.
   
+## Workflow Tracking  
+    
+In questa sezione andremo a descrivere nel dettaglio tutti gli step necessari per portare una Transazione dalla fase iniziale (Triage) alla fase finale  (Completed in Registry), illustrando anche tutti i possibili errori che potrebbero verificarsi.  
+  
+## Triage Step  
+  
+Questa fase è quella più semplice, un Tracking resta in Triage finchè non viene settato come IsInPool = true. A quel punto significa che è già stata presa in carico e si troverà almeno nella Pool. Quando la invece verrà settata  come Completed = True significa che è stata processata e quindi si potrà procedere ad elaborare l'eventuale Tracking successivo avente il solito ProfileGroup e Code (ti ricordo che la coppia Code e ProfileGroup avanzano una dopo l'altro e non parellalelamente perchè deve essere rispettato l'ordine di ingresso temporale).  
+Il Completed non ci indca se è stata elaborata correttamente o annullata, ma solamente che è stata completamente gestita, per sapere nel dettaglio l'esito si deve fare riferimento al TrackingRegistry. Inoltre ogni Completed=True potrà essere eliminato dalla TrackingTrige in qualsiasi momento dal sistema al fine di liberare spazio e velocizzare le successive operazioni.  
+Triage non prevede casi di errori da gestire in quanto le operazioni solo poche e semplici, l'unico problema che potrebbe incontrare qualche errori nell'invio in Pool che lascerebbe IsInPool in stato false.  
+Altro problema che si potrebbe verificare è a causa di una errata configurazione del ProfileGroup che non ha nessun match con le richieste in ingresso, in quel caso andrebbero in errore e non sarebbero salvate nella tabella TrackingRegistry. 
 
 
 
