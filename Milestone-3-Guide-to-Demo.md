@@ -48,26 +48,26 @@ Once the package has been extracted, you should get a number of files and folder
 ./TransactionMonitor.Worker
 ```  
   
-Ci sono diverse configurazioni a livello di appsettings.json che possono essere personalizzate:  
+There are several configuration options available in the appsettings.json file that can be customized:  
 ```Json
 "ReportSettings": {
   "ReportOutput": "File"
 }
 ```  
-* File: Sarà creato un report di testo  
-* Mail: Sarà inviato un report per email  
-* All: Report per File e Mail  
+* File: Generates a text report.  
+* Mail: Sends a report via email.  
+* All: Generates both file and email reports.  
   
-Il FileReportSettings sarà utilizzato in caso di scelta di creazione del report per file
+The FileReportSettings will be used when choosing to create a file-based report:
 ```Json
 "FileReportSettings": {
     "TxCancelReportOutputPath": "",
     "TxFailedReportOutputPath": ""
 }
 ```  
-E dovrà indicare il path in cui dovranno essere salvati i report generati.  
+You should specify the path where the generated reports should be saved.  
   
-Il MailSettingssarà utilizzato in caso di scelta di creazione del report per mail
+The MailSettings will be used when choosing to create an email-based report:  
 ```Json
   "MailSettings": {
     "Mail": "<fromemail>",
@@ -77,10 +77,10 @@ Il MailSettingssarà utilizzato in caso di scelta di creazione del report per ma
     "Port": 587
   }
 ```  
-Qua dovranno essere inseriti le credenziali per inviare le mail tramite SMTP.  
+Here, you should provide the credentials for sending emails via SMTP.  
   
-Infine tramite la sezione Monitor andremo a stabilire il numero massimo di errori, i timeout, tempi di attesa, ecc..
-
+Finally, in the Monitor section, you can configure various settings such as the maximum number of errors, timeouts, waiting times, and more:
+  
 ```Json
 "Monitor": {
   "FailedReTryTimes": 2,
@@ -93,11 +93,31 @@ Infine tramite la sezione Monitor andremo a stabilire il numero massimo di error
   "UnlockUncompletedWatcherAfterSeconds": 60
 }
 ```    
-  * FailedReTryTimes: Numero massimo di tentativi per errori all'interno di un Tracking nel TransactionRegistry.
-  * GetMaxCompletedTransaction: Numero massimo di transazioni Completed da eliminare per volta da parte del "Transaction Deleter Worker", è una sorta di paginazione per impedire di fare delette troppo grandi per singolo precesso (in modo da distribuire il carico in più volte).
-  * GetMaxFailedTransaction: Numero massimo di transazioni in locked timeout da sbloccate per volta da parte del "Transaction Failed Worker", è una sorta di paginazione per impedire di fare sblocchi troppo grandi per singolo precesso (in modo da distribuire il carico in più volte).
-  * GetMaxUnlockTimeout: Numero massimo di transazioni in locked timeout da sbloccate per volta da parte del "Transaction Locked Worker", è una sorta di paginazione per impedire di fare sblocchi troppo grandi per singolo precesso (in modo da distribuire il carico in più volte).
-  * IntervalMinutesBetweenTransactionCancelledReport: Ogni quanto inviare il report, di default impostato per una volta al giorno.
-  * IntervalMinutesBetweenTransactionErrorReport: Ogni quanto inviare il report, di default impostato per una volta al giorno.
-  * UnlockUncompletedGeneratorAfterSeconds: Tempo oltre il quale il TrackingPool in Locked è considerato in timeout.
-  * UnlockUncompletedWatcherAfterSeconds: Tempo oltre il quale il TrackingPending in Locked è considerato in timeout.
+  * FailedReTryTimes: The maximum number of retry attempts for errors within a Tracking in the Transaction Registry.  
+  * GetMaxCompletedTransaction: GetMaxCompletedTransaction: The maximum number of Completed transactions to delete at once by the "Transaction Deleter Worker." This acts as a form of pagination to prevent large deletions in a single process (to distribute the load).  
+  * GetMaxFailedTransaction: The maximum number of transactions in locked timeout to unlock at once by the "Transaction Failed Worker." This acts as a form of pagination to prevent large unlocks in a single process (to distribute the load).  
+  * GetMaxUnlockTimeout: The maximum number of transactions in locked timeout to unlock at once by the "Transaction Locked Worker." This acts as a form of pagination to prevent large unlocks in a single process (to distribute the load).  
+  * IntervalMinutesBetweenTransactionCancelledReport: How often to send the report; by default, it is set to once a day.  
+  * IntervalMinutesBetweenTransactionErrorReport: How often to send the report; by default, it is set to once a day.  
+  * UnlockUncompletedGeneratorAfterSeconds: The time after which a Tracking in Locked status in the Tracking Pool is considered in timeout.  
+  * UnlockUncompletedWatcherAfterSeconds: The time after which a Tracking in Locked status in the Tracking Pending is considered in timeout.  
+  
+## Services Included in the Monitor  
+  
+Several services are included within the "Transaction Monitor Worker" that are responsible for monitoring and managing the Trackings:  
+  
+### Transaction Deleter Worker  
+  
+This service is responsible for checking all Trackings in Triage/Pool/Pending with Completed=True in order to remove them.  
+
+### Transaction Failed Worker
+  
+This service is responsible for checking all Trackings in the WaitingToReTry or WaitingToCancel status and processing them based on their status.
+
+### Transaction Locked Worker
+  
+This service is responsible for checking all Trackings in Pool/Pending that have timed out and unlocking them for reprocessing. Each unlock due to a timeout will increment the error counter.  
+
+### Alert Worker
+  
+This service generates statistics reports to be sent.  
