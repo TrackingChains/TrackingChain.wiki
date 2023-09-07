@@ -40,8 +40,6 @@ In the future, our application will enable data inputs to generate NFTs represen
   
 Experience a smooth transition into the world of blockchain technology with our user-friendly application. Join us in embracing the future of decentralized solutions and unlock endless possibilities for your business.  
   
-![StepTracking](https://github.com/TrackingChains/TrackingChain/assets/58514549/f8f4c074-7bb3-4231-8a02-367b7e781b89)
-  
 ## Configuring Your System for Smart Contract Integration
   
 ### Introduction:  
@@ -77,7 +75,9 @@ Similar to the generator, configure the Transaction Watcher Worker using the app
 ## Workflow Tracking  
     
 In this detailed guide, we will outline the step-by-step process of moving a transaction from its initial phase (Triage) to its final phase (Completed in the Registry). We will cover each stage, including potential errors that may arise.  
-  
+
+![StepTracking](https://github.com/TrackingChains/TrackingChain/assets/58514549/f8f4c074-7bb3-4231-8a02-367b7e781b89)  
+    
 ### Triage Step  
   
 This phase is the simplest one; a Tracking record remains in Triage until it is set as IsInPool = true. At that point, it means it has been taken over and will be at least in the Pool. When it is instead set as Completed = true, it means it has been processed, and you can proceed to process any subsequent Tracking with the same ProfileGroup and Code (please note that the Code and ProfileGroup pairs advance one after the other and not in parallel to respect the temporal entry order). Completed does not indicate whether it was processed correctly or canceled, only that it has been completely managed. For detailed results, you should refer to the TrackingRegistry. Furthermore, each Completed=True can be removed from the TrackingTriage at any time by the system to free up space and speed up subsequent operations. Triage does not involve error cases to handle since the operations are simple, and the only problem could be an error in sending it to the Pool, leaving IsInPool in a false state. Another issue that might occur is due to incorrect ProfileGroup configuration that has no match with incoming requests. In that case, they would result in errors and would not be saved in the TrackingRegistry table.
