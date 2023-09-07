@@ -1,4 +1,5 @@
 # Configuration  
+* [General Guide](https://github.com/TrackingChains/TrackingChain/wiki) 
 * [Guide Step By Step](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step) 
 * [Insert Tracking OnChain](https://github.com/TrackingChains/TrackingChain/wiki/Demo-Step-By-Step)  
 * [FrontEnd Configuration](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo)  
