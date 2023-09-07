@@ -50,9 +50,10 @@ Finally, you need to configure the link between an Account and a Profile through
   
 ### Transaction Generator Worker:  
 It is possible to launch multiple instances of the worker, in order to ensure that a single server is not overloaded with work. Each worker will be associated with one or more Accounts responsible for sending transactions. The only requirement is that different running workers are not configured to perform operations with the same Account. This way, you can manage the load on your server by distributing transactions across multiple machines. To configure which Accounts are running on a Worker, simply add the Account ID (visible in the WebApp by accessing the Account details grid) and insert it into the appsettings.json configuration file.  
+Questo servizio può essere configurato per riprovare ad eseguire la Transazione onchain in caso di fallimento fino ad un totale di volte sempre configurabile. Raggiunto il numero massimo di tentativi la transazione verrà bloccata e messa in stato di errore. A quel punto tramite "Admin Tool" dalla WebApp dovrà essere selezionata l'azione da intraprendere, ovvero ritentare nuovamente ad eseguire la transazione oppure metterla in stato Cancel. E' importante ricordare che una transazione finchè non è Completed o Cancel bloccherà il processo di transazione all'interno del triage aventi il solito ProfileGroup e Code.
 
 ### Transaction Watcher Worker:  
-As with the generator, it is possible to configure which users are enabled by configuring the appsettings.json file.  
+As with the generator, it is possible to configure with the appsettings.json file.
   
 
 
