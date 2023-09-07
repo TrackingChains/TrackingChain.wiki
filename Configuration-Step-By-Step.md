@@ -400,3 +400,7 @@ You can see how to insert data onchain and verify all steps [HERE](https://githu
 ## Demo FrontEnd Configuration (Milestone 2) Step by Step  
   
 You can see how to configure Account, Smartcontract and Profile with [FrontEnd WebApp Guide](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo)
+
+## Demo Monitor and Recovery (Milestone 3) Step by Step  
+  
+You can see how to configure Alert and Recovery settings with [this Guide](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-3-Guide-to-Demo)
