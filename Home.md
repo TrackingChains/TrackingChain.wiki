@@ -84,6 +84,8 @@ Transactions that have been sent on-chain need some technical time of the blockc
   * **TransactionNotFound**: The on-chain transaction we are looking for is not yet present.
   * **GetTrasactionReceiptExpection**: Error attempting to access on-chain data (in the case of Ink smart contracts, there could also be issues communicating with Subscan).
   * **UnableToWatchTransactionOnChain**: Occurs when the Worker tries to watch, but the maximum number of attempts has already been reached.
+  * **LockedTimeOut**: Occurs when a Locked has been In Progress or Waiting For Worker status for too long.
+
   
 A Tracking in the Pending phase can have different states:
   * **WaitingForWorker**: Awaiting a Worker/Account to take charge.  
