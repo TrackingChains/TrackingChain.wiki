@@ -123,3 +123,6 @@ Manual unlocking from the "Tracking Error" section will reset the error counter 
   
 Note that the Tracking Registry also has its own error counter, as it is possible to configure a maximum number of times for a Tracking to end up in Tracking Error. Once that number is exceeded, the transaction will automatically move to WaitingToCancel.  
   
+### TransactionMonitor Worker  
+  
+This service groups together the workers responsible for reprocessing transactions in "Tracking Error," unlocking Locked transactions, removing Completed Trackings from Triage/Pool/Pending, and generating summary reports.
