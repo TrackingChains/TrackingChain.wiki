@@ -57,73 +57,69 @@ As with the generator, it is possible to configure with the appsettings.json fil
   
 ## Workflow Tracking  
     
-In questa sezione andremo a descrivere nel dettaglio tutti gli step necessari per portare una Transazione dalla fase iniziale (Triage) alla fase finale  (Completed in Registry), illustrando anche tutti i possibili errori che potrebbero verificarsi.  
+In this section, we will describe in detail all the steps required to take a Transaction from the initial phase (Triage) to the final phase (Completed in Registry), including all possible errors that may occur.  
   
 ### Triage Step  
   
-Questa fase è quella più semplice, un Tracking resta in Triage finchè non viene settato come IsInPool = true. A quel punto significa che è già stata presa in carico e si troverà almeno nella Pool. Quando la invece verrà settata  come Completed = True significa che è stata processata e quindi si potrà procedere ad elaborare l'eventuale Tracking successivo avente il solito ProfileGroup e Code (ti ricordo che la coppia Code e ProfileGroup avanzano una dopo l'altro e non parellalelamente perchè deve essere rispettato l'ordine di ingresso temporale).  
-Il Completed non ci indca se è stata elaborata correttamente o annullata, ma solamente che è stata completamente gestita, per sapere nel dettaglio l'esito si deve fare riferimento al TrackingRegistry. Inoltre ogni Completed=True potrà essere eliminato dalla TrackingTrige in qualsiasi momento dal sistema al fine di liberare spazio e velocizzare le successive operazioni.  
-Triage non prevede casi di errori da gestire in quanto le operazioni solo poche e semplici, l'unico problema che potrebbe incontrare qualche errori nell'invio in Pool che lascerebbe IsInPool in stato false.  
-Altro problema che si potrebbe verificare è a causa di una errata configurazione del ProfileGroup che non ha nessun match con le richieste in ingresso, in quel caso andrebbero in errore e non sarebbero salvate nella tabella TrackingRegistry. 
+This phase is the simplest one; a Tracking record remains in Triage until it is set as IsInPool = true. At that point, it means it has been taken over and will be at least in the Pool. When it is instead set as Completed = true, it means it has been processed, and you can proceed to process any subsequent Tracking with the same ProfileGroup and Code (please note that the Code and ProfileGroup pairs advance one after the other and not in parallel to respect the temporal entry order). Completed does not indicate whether it was processed correctly or canceled, only that it has been completely managed. For detailed results, you should refer to the TrackingRegistry. Furthermore, each Completed=True can be removed from the TrackingTriage at any time by the system to free up space and speed up subsequent operations. Triage does not involve error cases to handle since the operations are simple, and the only problem could be an error in sending it to the Pool, leaving IsInPool in a false state. Another issue that might occur is due to incorrect ProfileGroup configuration that has no match with incoming requests. In that case, they would result in errors and would not be saved in the TrackingRegistry table. 
 
 ### Pool Step  
   
-In questa fase si trovano tutti Tracking in attesa di un Generator Worker Service che inserisca il Tracking OnChain nello SmartContract selezionato in fase di Triage.  Quando un worker (associato ad un Account) inizia l'elaborazione imposta il Locked = true in questo modo sono evitati accessi concorrenziali da parte di altri worker\account.  Qua potrebbero verificarsi diversi eventi da gestire in fase di Monitor & Recovery, come un errore non gestito che non permette di concludere la transazione onchain ma lascia il Locked = true per sempre, in questo caso nessun Worker potrebbe processare di nuovo il Tracking, per queto motivo il "Monitor & Recovery" si occuperà di sbloccare tutti i Tracking con Locked = true ma che non hanno avuto ne esito negativo ne positivo dopo un totale di tempo configurabile.  
-Altro errore  che si potrebbe verificare è il fallimento della transazione onchain dovuta ad esempio a problemi nel raggiungere endpoint oppure perchè non abbiamo gas per le fee (o nella peggiore delle ipotesi per un down della blockchain), in tutti questi casi la transazione verra segnata come finita in errore ed un contatore di errore sarà incrementato. Quando il contatore raggiunge il numero massimo di errori per il Tracking nel Pool, questa verrà segnata come InError e non saranno fatti altri tentativi di inserimento.  
+In this phase, all Trackings are waiting for a Generator Worker Service to insert the Tracking OnChain into the selected SmartContract as defined during the Triage phase. When a worker (associated with an Account) begins processing, it sets Locked = true to prevent concurrent access by other workers/accounts. Several events could occur here, which need to be managed during the Monitor & Recovery phase, such as an unhandled error preventing the onchain transaction from completing but leaving Locked = true forever. In this case, no worker could process the Tracking again. For this reason, "Monitor & Recovery" takes care of unlocking all Trackings with Locked = true that have not had a negative or positive outcome after a configurable amount of time. Another error that might occur is the failure of the onchain transaction due to, for example, issues in reaching endpoints or not having enough gas for fees (or in the worst-case scenario, a blockchain downtime). In all these cases, the transaction will be marked as an error, and an error counter will be incremented. When the error counter reaches the maximum number of errors for the Tracking in the Pool, it will be marked as InError, and no further insertion attempts will be made.  
   
-Un Tracking nel Pool può avere diversi stati:
-  * **WaitingForWorker**: in attesa che un Worker\Account lo prenda in carico  
-  * **InProgress**: un Worker\Account sta inserendo il dato onchain
-  * **Done**: La fase di Pool è terminata
-  * **Error**: E' stato raggiunto il numero massimo di tentativi in seguito ad errori
+A Tracking in the Pool can have several states:  
+  * **WaitingForWorker**: Awaiting a Worker/Account to take charge.  
+  * **InProgress**: A Worker/Account is inserting the data on-chain.  
+  * **Done**: The Pool phase is complete.  
+  * **Error**: The maximum number of attempts has been reached due to errors.  
   
-NB: ogni volta che una  transazione va in errore, il tentativo di riprocessarla avviene sempre un delay incrementale sul numero degli errori, ad esempio al primo errore avverrà dopo 6 secondi, al secondo dopo 12 al terzo dopo 18 e così via fino al numero massimo di errore che la bloccherà.
+Note: Each time a transaction fails, the retry attempt will occur with an incremental delay based on the number of errors. For example, the first retry will occur after 6 seconds, the second after 12, the third after 18, and so on, until the maximum number of errors is reached, which will block the transaction.  
   
-Come per il Triage anche qua troiamo il campo Completed con le medesime modlaità di funzionamento.  
+As with Triage, here we also find the Completed field with the same operating modes.  
   
 ### Pending Step  
   
-Le transazioni che sono state inviate onchain hanno bisngo di alcuni empo tecnici della blockchain per essere elaborate (attesa nel mempool, attesa per finalizzzazione del blocco), durante questa fase i tracking si troveranno in fase di Pending. Per evitare la concorrenza di più Worker\Account è presente anche in questo caso il flag Locked con i medesimi casi di uso e recovery in caso di errore non gestito.  
-In casi di errore che si possono verificare sono molteplici (a differenza di quanto visto in Pool), ecco una lista di eventuali errori nel processo di watching del dato on chain:
+Transactions that have been sent on-chain need some technical time of the blockchain to be processed (waiting in the mempool, waiting for block finalization). During this phase, the Trackings will be in a Pending state. To avoid the concurrency of multiple Workers/Accounts, the Locked flag is also present in this case, with the same use cases and recovery in case of unhandled errors. Various errors could occur in this process, unlike what we saw in the Pool. Here is a list of potential errors in the watching process of the on-chain data:  
   
-  * **TransactionNotFound**: La transazione che stiamo cercando onchain non è ancora presente.
-  * **GetTrasactionReceiptExpection**: Errore nel tentativo di accedere al dato onchain (in caso si smartcontract Ink potrebbero esserci problemi anche nel comunicare con Subscan)
-  * **UnableToWatchTransactionOnChain**: Si verifica quando il Worker prova a fare un Watch ma il numero massimo di tentativi è già stato raggiunto.
+  * **TransactionNotFound**: The on-chain transaction we are looking for is not yet present.
+  * **GetTrasactionReceiptExpection**: Error attempting to access on-chain data (in the case of Ink smart contracts, there could also be issues communicating with Subscan).
+  * **UnableToWatchTransactionOnChain**: Occurs when the Worker tries to watch, but the maximum number of attempts has already been reached.
   
-Un Tracking nel Pending può avere diversi stati:
-  * **WaitingForWorker**: in attesa che un Worker\Account lo prenda in carico  
-  * **InProgress**: un Worker\Account sta controllando il dato onchain
-  * **Done**: La fase di Pending è terminata
-  * **Error**: E' stato raggiunto il numero massimo di tentativi in seguito ad errori  
+A Tracking in the Pending phase can have different states:
+  * **WaitingForWorker**: Awaiting a Worker/Account to take charge.  
+  * **InProgress**: A Worker/Account is checking the on-chain data.   
+  * **Done**: The Pending phase is complete.  
+  * **Error**: The maximum number of attempts have been reached due to errors.  
   
 ### Registry 
   
-Il TrackingRegistry contiene tutte le anagrafiche complete dei Tracking e non saranno mai cancellati perchè serviranno come storico. Può anche essere considerato uno Step, in quando tutti i Tracking che hanno completato la fase di Pending possiamo considerarli come in status Completed o Registry, infatti è proprio in questo passaggio che i dati presenti nel Triage\Pool\Pending vengono settati come Completed e potranno essere cancellati.
-Il campo TransactionStep indica lo status in cui si trova il Tracking in questione:  
+The TrackingRegistry contains all the complete records of the Trackings and will never be deleted as it serves as a historical record. It can also be considered a step, as all Trackings that have completed the Pending phase can be considered either Completed or Registry status. During this phase, the data from Triage/Pool/Pending is set as Completed and can be deleted.  
   
+The TransactionStep field indicates the status of the Tracking in question:  
   * **Triage**
   * **Pool** 
   * **Pending** 
   * **Completed**   
   
-Mentre il RegistryStatus ci da un informazione dettagliata dello status corrente a livello di Registry:  
+While the RegistryStatus provides detailed information about the current status at the Registry level:  
   
-  * **InProgress**: Il tracking è in corso e sta passando i vari step (fare riferimento a TransactionStep  per capire in quale si trova)  
-  * **SuccessfullyCompleted**: Il tracking è stato completato con successo  
-  * **Error**: Ci troviamo attualmente in errore a causa del numero massimo di tentativi raggiungo  
-  * **CanceledDueToError**: E' stato deciso di cancellare a causa di errori che non riusciamo a risolvere. (quindi è come se l'operazione fosse stata completata)  
-  * **Aborted**: Operazione annullata (sarà implementata in futuri rilasci, ma anche in questo caso l'operazione è considerata completata)  
-  * **WaitingToReTry**: Il tracking è in attesa di essere riprocessato a seguito di un errore e siamo in attesa che passi in InProgress  
-  * **WaitingToCancel**: Il tracking è stato settato come da cancellare e siamo in attesa che passi in CanceledDueToError  
+  * **InProgress**: The Tracking is ongoing and passing through various steps (refer to TransactionStep to understand which one it is in).  
+  * **SuccessfullyCompleted**: The Tracking has been successfully completed.  
+  * **Error**: We are currently in error due to reaching the maximum number of attempts.  
+  * **CanceledDueToError**: It has been decided to cancel due to errors that we cannot resolve (so the operation is considered completed).  
+  * **Aborted**: Operation aborted (to be implemented in future releases, but in this case, the operation is considered completed).  
+  * **WaitingToReTry**: The Tracking is waiting to be reprocessed after an error, and we are waiting for it to move to InProgress.  
+  * **WaitingToCancel**: The Tracking has been set to be canceled, and we are waiting for it to move to CanceledDueToError.  
   
-Quando una Tracking finesce in Error a causa del numero massimo di tentativi (che sia a causa del Pool o del Pending), dobbiamo gestire manualmente questa situazione, e scegliere se ritentare la transazione oppure metterla definitivamente in errore. Ad esempio se guardando l'errore capiamo che è dovuto ad un problema di endpoint o di gas insufficente, procederemo a sistemare il problema e poi a riprocessare il Tracking in errore, in questo modo avrà successo, altrimetni se ci rendiamo conto che la transazione non potrà  essere mai completata saremo costretti a metterla in Cancel, ed è qua che entrano in gioco alcuni degli status che abbiamo visto poco fa.  
-Tramite la WebApp in "Admin Tools" nella sezione "Tracking Error" sono presenti tutti i Tracking fermi per Error, da qui possiamo decidere l'azione, in caso vogliate riprovare ad eseguarla la transazione si sposterà da Error a WaitingToReTry, a quel punto quando Transaction Failed Worker processerà il Tracking e riprenderà il processo da dove si era bloccato, alcuni esempi:  
+When a Tracking ends in an Error due to the maximum number of attempts (whether it's in the Pool or Pending), we need to manage this situation manually and choose whether to retry the transaction or mark it as permanently in error. For example, if we understand from the error that it is due to an endpoint problem or insufficient gas, we will proceed to fix the issue and then reprocess the Tracking in error, which will succeed. Otherwise, if we realize that the transaction can never be completed, we will be forced to cancel it, and this is where some of the statuses we saw earlier come into play.  
+Through the WebApp in "Admin Tools" in the "Tracking Error" section, all Trackings stuck in Error are listed. From here, we can decide on the action. If you want to retry the transaction, it will move from Error to WaitingToRetry. At that point, when the Transaction Failed Worker processes the Tracking, it will resume the process from where it left off. Here are some examples:  
+    
+  * If the error occurred in the Pending phase due to TransactionNotFound, it will return to the Pool phase and attempt to insert the transaction OnChain again.
+  * If the error occurred in the Pending phase due to GetTransactionReceiptException, it will resume the watching phase to read the on-chain status of the executed transaction.
+  * If the error occurred in the Pending phase due to UnableToWatchTransactionOnChain, one of the two cases mentioned above will be chosen.
+  * If the error occurred in the Pool phase, it will attempt to insert the transaction OnChain again.
   
-  * Se l'errore era in fase di Pending per TransactionNotFound allora tornerà in fase di Pool e proverà di nuovo ad inserire OnChain la transazione.
-  * Se l'errore era in fase di Pending per GetTrasactionReceiptExpection allora riprenderà la fase di watching per leggere lo status onchain della transazione eseguita.
-  * Se l'errore era in fase di Pending per UnableToWatchTransactionOnChain allora sarà scelto uno dei due casi sopra riportati.
-  * Se l'errore era in fase di Pool proverà di nuovo ad inserire OnChain la transazione.
+Manual unlocking from the "Tracking Error" section will reset the error counter for the step it ended in Error, allowing the process to proceed again.  
   
-Lo sblocco manuale dalla sezione "Tracking Error" azzererà il contatore degli errori dello step in cui era finito in Error in modo da consentire nuovamente il processo.  
+Note that the Tracking Registry also has its own error counter, as it is possible to configure a maximum number of times for a Tracking to end up in Tracking Error. Once that number is exceeded, the transaction will automatically move to WaitingToCancel.  
   
-Nota che anche il Tracking Registry ha un proprio contatore degli errori, in quanto è possibile configurare un numero massimo di volte per il quale un Tracking può finire in Tracking Error, superato quel numero, la transazione finirà automaticamente in WaitingToCancel.
