@@ -106,7 +106,7 @@ Il campo TransactionStep indica lo status in cui si trova il Tracking in questio
   * **Pending** 
   * **Completed**   
   
-Mentre il RegistryStatus ci da un informazione dettagliata dello status currente a livello di Registry:  
+Mentre il RegistryStatus ci da un informazione dettagliata dello status corrente a livello di Registry:  
   
   * **InProgress**: Il tracking è in corso e sta passando i vari step (fare riferimento a TransactionStep  per capire in quale si trova)  
   * **SuccessfullyCompleted**: Il tracking è stato completato con successo  
@@ -116,3 +116,14 @@ Mentre il RegistryStatus ci da un informazione dettagliata dello status currente
   * **WaitingToReTry**: Il tracking è in attesa di essere riprocessato a seguito di un errore e siamo in attesa che passi in InProgress  
   * **WaitingToCancel**: Il tracking è stato settato come da cancellare e siamo in attesa che passi in CanceledDueToError  
   
+Quando una Tracking finesce in Error a causa del numero massimo di tentativi (che sia a causa del Pool o del Pending), dobbiamo gestire manualmente questa situazione, e scegliere se ritentare la transazione oppure metterla definitivamente in errore. Ad esempio se guardando l'errore capiamo che è dovuto ad un problema di endpoint o di gas insufficente, procederemo a sistemare il problema e poi a riprocessare il Tracking in errore, in questo modo avrà successo, altrimetni se ci rendiamo conto che la transazione non potrà  essere mai completata saremo costretti a metterla in Cancel, ed è qua che entrano in gioco alcuni degli status che abbiamo visto poco fa.  
+Tramite la WebApp in "Admin Tools" nella sezione "Tracking Error" sono presenti tutti i Tracking fermi per Error, da qui possiamo decidere l'azione, in caso vogliate riprovare ad eseguarla la transazione si sposterà da Error a WaitingToReTry, a quel punto quando Transaction Failed Worker processerà il Tracking e riprenderà il processo da dove si era bloccato, alcuni esempi:  
+  
+  * Se l'errore era in fase di Pending per TransactionNotFound allora tornerà in fase di Pool e proverà di nuovo ad inserire OnChain la transazione.
+  * Se l'errore era in fase di Pending per GetTrasactionReceiptExpection allora riprenderà la fase di watching per leggere lo status onchain della transazione eseguita.
+  * Se l'errore era in fase di Pending per UnableToWatchTransactionOnChain allora sarà scelto uno dei due casi sopra riportati.
+  * Se l'errore era in fase di Pool proverà di nuovo ad inserire OnChain la transazione.
+  
+Lo sblocco manuale dalla sezione "Tracking Error" azzererà il contatore degli errori dello step in cui era finito in Error in modo da consentire nuovamente il processo.  
+  
+Nota che anche il Tracking Registry ha un proprio contatore degli errori, in quanto è possibile configurare un numero massimo di volte per il quale un Tracking può finire in Tracking Error, superato quel numero, la transazione finirà automaticamente in WaitingToCancel.
