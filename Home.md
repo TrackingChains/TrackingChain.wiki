@@ -86,33 +86,33 @@ Come per il Triage anche qua troiamo il campo Completed con le medesime modlait�
 Le transazioni che sono state inviate onchain hanno bisngo di alcuni empo tecnici della blockchain per essere elaborate (attesa nel mempool, attesa per finalizzzazione del blocco), durante questa fase i tracking si troveranno in fase di Pending. Per evitare la concorrenza di più Worker\Account è presente anche in questo caso il flag Locked con i medesimi casi di uso e recovery in caso di errore non gestito.  
 In casi di errore che si possono verificare sono molteplici (a differenza di quanto visto in Pool), ecco una lista di eventuali errori nel processo di watching del dato on chain:
   
-  * TransactionNotFound: La transazione che stiamo cercando onchain non è ancora presente.
-  * GetTrasactionReceiptExpection: Errore nel tentativo di accedere al dato onchain (in caso si smartcontract Ink potrebbero esserci problemi anche nel comunicare con Subscan)
-  * UnableToWatchTransactionOnChain: Si verifica quando il Worker prova a fare un Watch ma il numero massimo di tentativi è già stato raggiunto.
+  * **TransactionNotFound**: La transazione che stiamo cercando onchain non è ancora presente.
+  * **GetTrasactionReceiptExpection**: Errore nel tentativo di accedere al dato onchain (in caso si smartcontract Ink potrebbero esserci problemi anche nel comunicare con Subscan)
+  * **UnableToWatchTransactionOnChain**: Si verifica quando il Worker prova a fare un Watch ma il numero massimo di tentativi è già stato raggiunto.
   
 Un Tracking nel Pending può avere diversi stati:
-  * WaitingForWorker: in attesa che un Worker\Account lo prenda in carico  
-  * InProgress: un Worker\Account sta controllando il dato onchain
-  * Done: La fase di Pending è terminata
-  * Error: E' stato raggiunto il numero massimo di tentativi in seguito ad errori  
+  * **WaitingForWorker**: in attesa che un Worker\Account lo prenda in carico  
+  * **InProgress**: un Worker\Account sta controllando il dato onchain
+  * **Done**: La fase di Pending è terminata
+  * **Error**: E' stato raggiunto il numero massimo di tentativi in seguito ad errori  
   
 ### Registry 
   
 Il TrackingRegistry contiene tutte le anagrafiche complete dei Tracking e non saranno mai cancellati perchè serviranno come storico. Può anche essere considerato uno Step, in quando tutti i Tracking che hanno completato la fase di Pending possiamo considerarli come in status Completed o Registry, infatti è proprio in questo passaggio che i dati presenti nel Triage\Pool\Pending vengono settati come Completed e potranno essere cancellati.
 Il campo TransactionStep indica lo status in cui si trova il Tracking in questione:  
   
-  * Triage 
-  * Pool 
-  * Pending 
-  * Completed   
+  * **Triage**
+  * **Pool** 
+  * **Pending** 
+  * **Completed**   
   
 Mentre il RegistryStatus ci da un informazione dettagliata dello status currente a livello di Registry:  
   
-  * InProgress: Il tracking è in corso e sta passando i vari step (fare riferimento a TransactionStep  per capire in quale si trova)  
-  * SuccessfullyCompleted: Il tracking è stato completato con successo  
-  * Error: Ci troviamo attualmente in errore a causa del numero massimo di tentativi raggiungo  
-  * CanceledDueToError: E' stato deciso di cancellare a causa di errori che non riusciamo a risolvere. (quindi è come se l'operazione fosse stata completata)  
-  * Aborted: Operazione annullata (sarà implementata in futuri rilasci, ma anche in questo caso l'operazione è considerata completata)  
-  * WaitingToReTry: Il tracking è in attesa di essere riprocessato a seguito di un errore e siamo in attesa che passi in InProgress  
-  * WaitingToCancel: Il tracking è stato settato come da cancellare e siamo in attesa che passi in CanceledDueToError  
+  * **InProgress**: Il tracking è in corso e sta passando i vari step (fare riferimento a TransactionStep  per capire in quale si trova)  
+  * **SuccessfullyCompleted**: Il tracking è stato completato con successo  
+  * **Error**: Ci troviamo attualmente in errore a causa del numero massimo di tentativi raggiungo  
+  * **CanceledDueToError**: E' stato deciso di cancellare a causa di errori che non riusciamo a risolvere. (quindi è come se l'operazione fosse stata completata)  
+  * **Aborted**: Operazione annullata (sarà implementata in futuri rilasci, ma anche in questo caso l'operazione è considerata completata)  
+  * **WaitingToReTry**: Il tracking è in attesa di essere riprocessato a seguito di un errore e siamo in attesa che passi in InProgress  
+  * **WaitingToCancel**: Il tracking è stato settato come da cancellare e siamo in attesa che passi in CanceledDueToError  
   
