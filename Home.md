@@ -59,14 +59,22 @@ As with the generator, it is possible to configure with the appsettings.json fil
     
 In questa sezione andremo a descrivere nel dettaglio tutti gli step necessari per portare una Transazione dalla fase iniziale (Triage) alla fase finale  (Completed in Registry), illustrando anche tutti i possibili errori che potrebbero verificarsi.  
   
-## Triage Step  
+### Triage Step  
   
 Questa fase è quella più semplice, un Tracking resta in Triage finchè non viene settato come IsInPool = true. A quel punto significa che è già stata presa in carico e si troverà almeno nella Pool. Quando la invece verrà settata  come Completed = True significa che è stata processata e quindi si potrà procedere ad elaborare l'eventuale Tracking successivo avente il solito ProfileGroup e Code (ti ricordo che la coppia Code e ProfileGroup avanzano una dopo l'altro e non parellalelamente perchè deve essere rispettato l'ordine di ingresso temporale).  
 Il Completed non ci indca se è stata elaborata correttamente o annullata, ma solamente che è stata completamente gestita, per sapere nel dettaglio l'esito si deve fare riferimento al TrackingRegistry. Inoltre ogni Completed=True potrà essere eliminato dalla TrackingTrige in qualsiasi momento dal sistema al fine di liberare spazio e velocizzare le successive operazioni.  
 Triage non prevede casi di errori da gestire in quanto le operazioni solo poche e semplici, l'unico problema che potrebbe incontrare qualche errori nell'invio in Pool che lascerebbe IsInPool in stato false.  
 Altro problema che si potrebbe verificare è a causa di una errata configurazione del ProfileGroup che non ha nessun match con le richieste in ingresso, in quel caso andrebbero in errore e non sarebbero salvate nella tabella TrackingRegistry. 
 
-
-
-
-
+### Triage Step  
+  
+In questa fase si trovano tutti Tracking in attesa di un Generator Worker Service che inserisca il Tracking OnChain nello SmartContract selezionato in fase di Triage.  Quando un worker (associato ad un Account) inizia l'elaborazione imposta il Locked = true in questo modo sono evitati accessi concorrenziali da parte di altri worker\account.  Qua potrebbero verificarsi diversi eventi da gestire in fase di Monitor & Recovery, come un errore non gestito che non permette di concludere la transazione onchain ma lascia il Locked = true per sempre, in questo caso nessun Worker potrebbe processare di nuovo il Tracking, per queto motivo il "Monitor & Recovery" si occuperà di sbloccare tutti i Tracking con Locked = true ma che non hanno avuto ne esito negativo ne positivo dopo un totale di tempo configurabile.  
+Altro errore  che si potrebbe verificare è il fallimento della transazione onchain dovuta ad esempio a problemi nel raggiungere endpoint oppure perchè non abbiamo gas per le fee (o nella peggiore delle ipotesi per un down della blockchain), in tutti questi casi la transazione verra segnata come finita in errore ed un contatore di errore sarà incrementato. Quando il contatore raggiunge il numero massimo di errori per il Tracking nel Pool, questa verrà segnata come InError e non saranno fatti altri tentativi di inserimento.  
+  
+Un Tracking nel pool può avere diversi stati:
+  * WaitingForWorker: in attesa che un Worker\Account lo prenda in carico  
+  * InProgress: un Worker\Account sta inserendo il dato onchain
+  * Done: La fase di Pool è terminata, il dato si troverà almeno in Pending Step.
+  * Error: E' stato raggiunto il numero massimo di tentativi in seguito ad errori.
+  
+NB: ogni volta che una  transazione va in errore, il tentativo di riprocessarla avviene sempre un delay incrementale sul numero degli errori, ad esempio al primo errore avverà dopo 6 secondi, al secondo dopo 12 al terzo dopo 18 e così via fino al numero massimo di errore che la bloccherà.
