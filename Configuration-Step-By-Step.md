@@ -6,8 +6,7 @@ The program configuration can be divided into several categories:
 
 First, you need to deploy the smart contract and proceed with its configuration by following the steps below:
 1. [Guide Ink SmartContract](https://github.com/TrackingChains/TrackingChain/wiki/Ink-SmartContract) Follow this guide to deploy the smart contract.
-2. [Guide Seed Database](https://github.com/TrackingChains/TrackingChain/wiki/Seed-Database) Next, follow this guide for database seeding.
-3. [Guide Run Services](https://github.com/TrackingChains/TrackingChain/wiki/Run-Services) Finally, run this guide to start the services.
+2. Finally, run this guide to start the services.
   
 Once these steps are completed, the smart contract will be deployed and configured to be used by all desired Accounts. Also, you will get the configuration values, such as BasicWeight, ByteWeight, RefTime and ProofSize, which will be needed for the next step of Seed Database (the scripts are already configured correctly, so you won't need this data unless you are entering a new smartcontract/chain). 
   
