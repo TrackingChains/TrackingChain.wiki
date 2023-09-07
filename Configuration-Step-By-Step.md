@@ -72,8 +72,8 @@ Next, proceed with Data Seed to get a ready-to-go setup for onchain data ingesti
   
 Here you will find the [GUIDE for the SEED](https://github.com/TrackingChains/TrackingChain/wiki/Seed-Database)  
   
-# Starting services
-   ## Run Aggregator Pool Worker Service
+# Starting services  
+## Run Aggregator Pool Worker Service  
   
 1. Download the "Aggregator Pool Worker" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.2.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
 2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
@@ -156,7 +156,7 @@ Once the package has been extracted, you should get a number of files and folder
 ```  
 Dequeuer::Accounts is an array containing the GUIDs of the accounts configured in the Accounts sql table. This way the service will know that it has to start an instance for each account found. This configuration is necessary to ensure that multiple workers can be started, each with a different account configuration, to avoid excessive overhead on a single machine. The key requirement is that each account has only one unique instance of the process to avoid potential concurrency issues between accounts with the same GUID.
 
-6. Lanciare il "Transaction Generator":
+6. Run the "Transaction Generator":
 ```BASH  
 ./TransactionGenerator.Worker
 ```    
