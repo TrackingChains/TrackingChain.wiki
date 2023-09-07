@@ -1,7 +1,9 @@
-## Preface
+## Preface  
   
-The aim of this milestone is to demonstrate, within the application, the presentation of statistics and all the data within the Transactions table. Additionally, it encompasses the capability to configure Accounts, SmartContracts, and ProfileGroups directly through the user interface.
+Lo scopo di questa milestone è quella di mostrare come ogni servizio è in grado di gestire gli errori che si possono verificare nel tempo e di provare ad auto risolversi. In caso di errori persistenti il Tool Admin fornirà gli strumenti per effettuare interventi manuali al fine di sbloccare le transazioni in errore. Inoltre un Alert Service avrà il compito di generare dei report di tutti gli errori ed anomali al fine da avvisare l'amministratore di sistema (a seconda della configurazione tramite email o creando un file).
   
-In order to run Milestone 3 it is necessary only **Api Triage** and **Web Application**. So this guide will provide the steps to install and configure only those.  
+In order to run Milestone 3 sono necessari tutti e 9 i servizi creati. Per questo motivo la guida è stata rivista per includere l'installazione di tutti i servizi, puoi trovarla a questo link [COMPLETE GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step)
   
-NB: If you want to perform all the steps (including those of Milestone 1) you can follow the [COMPLETE GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step)
+### Insert monitor data  
+  
+Here you will find the [GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo#insert-monitor-data), questi dati contengono già alcune transazioni andate in errore, e possono essere sfruttate per mostrare come il sistema proverà a gestirle.
