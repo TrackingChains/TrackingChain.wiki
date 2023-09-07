@@ -1,8 +1,8 @@
 # Configuration  
 * [Guide Step By Step](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step) 
 * [Insert Tracking OnChain](https://github.com/TrackingChains/TrackingChain/wiki/Demo-Step-By-Step)  
-* [FrontEnd Configuration](https://github.com/TrackingChains/TrackingChain/wiki/Demo-Step-By-Step)  
-* [Monitor and Recovery](https://github.com/TrackingChains/TrackingChain/wiki/Demo-Step-By-Step)  
+* [FrontEnd Configuration](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo)  
+* [Monitor and Recovery](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-3-Guide-to-Demo)  
   
 # Developer  
 * [How to Integrate Substrate Chain](https://github.com/TrackingChains/TrackingChain/wiki/How-to-support-a-new-Substrate-Chain)
