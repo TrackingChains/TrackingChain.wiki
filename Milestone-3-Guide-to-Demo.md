@@ -7,3 +7,8 @@ In order to run Milestone 3 sono necessari tutti e 9 i servizi creati. Per quest
 ### Insert monitor data  
   
 Here you will find the [GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo#insert-monitor-data), questi dati contengono già alcune transazioni andate in errore, e possono essere sfruttate per mostrare come il sistema proverà a gestirle.
+  
+### Gestione errori  
+  
+Ogni volta che proviamo a fare un operazione come Inserimento della transazione onchain, verifica 
+Gli errori di transazione si possono verificare in diversi punti del sistema quali TransactionPool, TransactionPending e TransactionRegistry. 
