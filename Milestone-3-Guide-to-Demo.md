@@ -4,13 +4,13 @@ The purpose of this milestone is to demonstrate how each service can handle erro
   
 To run Milestone 3, all 9 services created are required. You can find the guide for installing and configuring the services at this link: [COMPLETE GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step). urthermore, with this milestone, a new TransactionMonitor service has been created, which should be executed subsequently to demonstrate its functionality (which is why it has not yet been included in the complete guide). Below are the steps to demonstrate the recovery process:
   
-### Insert monitor data  
-  
-You will find the [GUIDE here](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo#insert-monitor-data), which already contains some transactions that have encountered errors and can be used to demonstrate how the system will attempt to manage them.
-  
 ### Error Management and Recovery  
   
 The [guide](https://github.com/TrackingChains/TrackingChain/wiki#workflow-tracking) has been updated to provide detailed information on all the processes and states of the Tracking Chain, necessary to understand what to expect and how to resolve any errors that may arise.  
+  
+### Insert monitor data  
+  
+You will find the [GUIDE here](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo#insert-monitor-data), which already contains some transactions that have encountered errors and can be used to demonstrate how the system will attempt to manage them.  
   
 ### Demo with SEED Monitor Data  
   
@@ -21,7 +21,13 @@ Il primo passo che ti consiglio è di accedere alla Web App nella sezione Monito
 Il motivo per cui il "Transaction Monitor Worker Service" non doveva essere avvito subito era per permetterti di verificare questa situazione dalla WebApp, adesso che è stata verificata puoi lanciarlo e vedrai che una transazione sarà subito sbloccata. Questo perchè il Worker che si occupa delle Transazioni Locked processerà la transazioni e vedrai avanzarla fino ad arrivare in stato completato con successo.  
 Per l'altra transazione invece c'è bisogno di un operazione manuale in quanto è finita in Error perchè è stato superato il numero massimo di tentativi. Accedendo sempre dalla WebApp in "Admin Tools" sezione "Tracking Error" sarà mostrata la lista dei Tracking finiti in errore, accedi al dettaglio  e vedrai che avrai la possibilità di decidere che cosa fare.  
   
-
+![TrackingError](https://github.com/TrackingChains/TrackingChain/assets/58514549/ceabfc58-280e-4fce-bd9d-49973b1a4254)  
+  
+Adesso potrai scegliere se riprovare ad eseguire la transazioen oppure se metterla in cancellata a causa di errore. Ti consigli di partire con "ReTry To Process" in modo da far passare il Tracking in Status WaitingToReTry e noterai che non sarà più visibile nella lista delle "Tracking Error". A questo punto entra in gioco il servizio "Transaction Failed Worker" che valuterà lo stato del Tracking e lo riporterà nel TrackingPool in Status WaitingForWorker. Adesso il "Transaction Generator Worker" troverà il Tracking per essere nuovamente processato e questa volta sarà processato correttamente, e vedrai arrivarlo in status Completed nel Monitor.  
+  
+Adesso che entrambe le transazioni sono correttamente processate, vedrai che anche il Tracking che si trovava fermo in Triage avanzerà fino ad essere completato.  
+  
+Se vuoi testare anche il caso di transazione fallita, puoi caricare nuovamente il database dall'inizio e questa volta anzichè scegliere "ReTry To Process" devi selezionare "Cancel for Error" e vedrà che il "Transaction Failed Worker" metterà il Tracking in Status Completed ma con errore.
 
 ### Run Transaction Monitor Worker Service  
   
