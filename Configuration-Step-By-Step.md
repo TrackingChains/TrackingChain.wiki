@@ -134,7 +134,9 @@ Once the package has been extracted, you should get a number of files and folder
 "Database": {
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;"
-  }
+  },
+"ReTryAfterSeconds": 6,
+"ErrorAfterReTry": 5
 ```  
 5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes, and the Dequeuer::Accounts section has also been added:
 ```Json
@@ -142,7 +144,9 @@ Once the package has been extracted, you should get a number of files and folder
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;"
   },
-  "Dequeuer": {
+"ReTryAfterSeconds": 6,
+"ErrorAfterReTry": 5
+"Dequeuer": {
     "Accounts": [
       "1F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
       "2F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
@@ -152,10 +156,14 @@ Once the package has been extracted, you should get a number of files and folder
       "8F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
       "9F8E591B-6A9C-486E-AB2B-2B42ABBF5B23"
     ]
-  }
+}
 ```  
-Dequeuer::Accounts is an array containing the GUIDs of the accounts configured in the Accounts sql table. This way the service will know that it has to start an instance for each account found. This configuration is necessary to ensure that multiple workers can be started, each with a different account configuration, to avoid excessive overhead on a single machine. The key requirement is that each account has only one unique instance of the process to avoid potential concurrency issues between accounts with the same GUID.
-
+**Dequeuer::Accounts** is an array containing the GUIDs of the accounts configured in the Accounts sql table. This way the service will know that it has to start an instance for each account found. This configuration is necessary to ensure that multiple workers can be started, each with a different account configuration, to avoid excessive overhead on a single machine. The key requirement is that each account has only one unique instance of the process to avoid potential concurrency issues between accounts with the same GUID.  
+  
+**ReTryAfterSeconds**: In caso di errore è il tempo dopo il quale sarà ritentata la transazione.  
+  
+**ErrorAfterReTry**: Numero massimo di tentativi dopo il quale il TrackingPool andrà in stato di Error.  
+  
 6. Run the "Transaction Generator":
 ```BASH  
 ./TransactionGenerator.Worker
@@ -184,7 +192,9 @@ Once the package has been extracted, you should get a number of files and folder
 "Database": {
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;"
-  }
+  },
+"ReTryAfterSeconds": 6,
+"ErrorAfterReTry": 5
 ```  
 5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes, and the Dequeuer::Accounts section has also been added:
 ```Json
@@ -192,6 +202,8 @@ Once the package has been extracted, you should get a number of files and folder
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;"
   },
+"ReTryAfterSeconds": 6,
+"ErrorAfterReTry": 5,
   "Checker": {
     "Accounts": [
       "1F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
@@ -204,8 +216,12 @@ Once the package has been extracted, you should get a number of files and folder
     ]
   }
 ```  
-Checker::Accounts is an array that contains the GUIDs of the accounts configured in the SQL table Account. This way, the service will know that it needs to start an instance for each account found. This configuration is necessary to ensure that multiple workers can be launched, each with a different account configuration, to avoid excessive overload on a single machine. The fundamental requirement is that each account has a unique and exclusive instance of the process to prevent potential concurrency issues among accounts with the same GUID.
-
+**Checker::Accounts** is an array that contains the GUIDs of the accounts configured in the SQL table Account. This way, the service will know that it needs to start an instance for each account found. This configuration is necessary to ensure that multiple workers can be launched, each with a different account configuration, to avoid excessive overload on a single machine. The fundamental requirement is that each account has a unique and exclusive instance of the process to prevent potential concurrency issues among accounts with the same GUID.
+  
+**ReTryAfterSeconds**: In caso di errore è il tempo dopo il quale sarà ritentata la transazione.  
+  
+**ErrorAfterReTry**: Numero massimo di tentativi dopo il quale il TrackingPending andrà in stato di Error.  
+  
 6. Lanciare il "Transaction Watcher":
 ```BASH  
 ./TransactionWatcher.Worker
