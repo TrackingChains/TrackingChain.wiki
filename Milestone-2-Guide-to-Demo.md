@@ -67,6 +67,9 @@ INSERT [dbo].[TransactionTriages] ([Id], [Completed], [IsInPool], [TrackingIdent
 INSERT [dbo].[TransactionTriages] ([Id], [Completed], [IsInPool], [TrackingIdentify], [Code], [DataValue], [ReceivedDate], [ChainNumberId], [ChainType], [SmartContractExtraInfo], [SmartContractId], [SmartContractAddress], [ProfileGroupId]) VALUES (12, 0, 1, N'4b331661-80e8-421d-8ea2-9b0f1ca0d703', N'SHORT-33412', N'{"code":"Pack"}', CAST(N'2023-08-16T12:27:53.6349895' AS DateTime2), 101, 1, N'{"InsertTrackSelectorValue":"0x1ba63d86","InsertTrackProofSize":125952,"InsertTrackRefTime":4793859072,"InsertTrackBasicWeight":49000000000,"ByteWeight":1000000000,"SupportedClient":0,"WaitingSecondsForWatcherTx":90}', 3, N'XqLt7FSZrn8nffSGkRYWZKn4JCWZBvHNH3sTRnQL4qDr2Dp', N'71d944e7-cc29-4ca2-9b4d-78a07a503a52');
 
 SET IDENTITY_INSERT [dbo].[TransactionTriages] OFF;
+
+INSERT INTO [dbo].[Reports] ([Id],[Created],[Description],[Priority],[Reported],[Type],[TrackingId],[ReportDataId]) VALUES ('ABFD2495-C340-4D9A-5D7E-08DBAFC9103A','2023-09-07 17:37:09.8499494','Exceed Retry Limit ErrorTimes: 0	ErrorAfterReTry: 5',0,0,7,'E7053D76-C6EF-4C4A-B851-2781675CB181',NULL)
+
 ```  
   
 ## Run Web Application
