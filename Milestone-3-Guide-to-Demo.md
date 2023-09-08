@@ -80,8 +80,8 @@ There are several configuration options available in the appsettings.json file t
 The FileReportSettings will be used when choosing to create a file-based report:
 ```Json
 "FileReportSettings": {
-    "TxCancelReportOutputPath": "",
-    "TxFailedReportOutputPath": ""
+    "TxCancelReportOutputPath": "ReportGenerated",
+    "TxFailedReportOutputPath": "ReportGenerated"
 }
 ```  
 You should specify the path where the generated reports should be saved.  
