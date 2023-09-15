@@ -20,8 +20,7 @@ The first step I recommend is to access the Web App in the Monitor section. You 
   
 ![TrackingMonitor](https://github.com/TrackingChains/TrackingChain/assets/58514549/998156e0-e1d1-4721-9259-da39c41fdf29)
   
-For the other transaction, manual intervention is needed because it has ended in Error due to exceeding the maximum number of attempts. Access the "Admin Tools" section in the Web App under "Tracking Error," where the list of Tracking entries that have ended in error will be displayed. Access the details, and you will have the option to decide what to do.  
-For the other transaction, manual intervention is needed because it has ended in Error due to exceeding the maximum number of attempts. Access the "Admin Tools" section in the Web App under "Tracking Error," where the list of Tracking entries that have ended in error will be displayed. Access the details, and you will have the option to decide what to do.  
+For the transaction in error, manual intervention is needed because it has ended in Error due to exceeding the maximum number of attempts. Access the "Admin Tools" section in the Web App under "Tracking Error," where the list of Tracking entries that have ended in error will be displayed. Access the details, and you will have the option to decide what to do.  
   
 ![TrackingError](https://github.com/TrackingChains/TrackingChain/assets/58514549/ceabfc58-280e-4fce-bd9d-49973b1a4254)  
   
