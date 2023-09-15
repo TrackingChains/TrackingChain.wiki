@@ -30,7 +30,9 @@ Now you can choose whether to retry the transaction or cancel it due to an error
 Now that both transactions are correctly processed, you will see the Tracking that was stuck in Triage progress to completion.  
   
 If you want to test the case of a failed transaction, you can reload the database from the beginning. This time, instead of choosing "ReTry To Process," select "Cancel for Error." You will see that the "Transaction Failed Worker" will mark the Tracking as "Completed" but with an error status.
-
+  
+Inside the "ReportGenerated" folder present in the folder of the new "Transaction Monitor Worker" service, the report will be generated in File format containing the errors (which with the seed are 1 rows) while the Tracking Cancellation report will be created if it is choice of Cancel the transaction blocked in error.  
+  
 ### Run Transaction Monitor Worker Service  
   
 1. Download the "Transaction Monitor Worker" service from the [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.3.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
