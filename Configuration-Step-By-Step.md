@@ -160,9 +160,9 @@ Once the package has been extracted, you should get a number of files and folder
 ```  
 **Dequeuer::Accounts** is an array containing the GUIDs of the accounts configured in the Accounts sql table. This way the service will know that it has to start an instance for each account found. This configuration is necessary to ensure that multiple workers can be started, each with a different account configuration, to avoid excessive overhead on a single machine. The key requirement is that each account has only one unique instance of the process to avoid potential concurrency issues between accounts with the same GUID.  
   
-**ReTryAfterSeconds**: In caso di errore è il tempo dopo il quale sarà ritentata la transazione.  
+**ReTryAfterSeconds**: In the event of an error, this is the time after which the transaction will be retried.  
   
-**ErrorAfterReTry**: Numero massimo di tentativi dopo il quale il TrackingPool andrà in stato di Error.  
+**ErrorAfterReTry**: Maximum number of attempts after which the TrackingPool will go into Error status.  
   
 6. Run the "Transaction Generator":
 ```BASH  
@@ -218,9 +218,9 @@ Once the package has been extracted, you should get a number of files and folder
 ```  
 **Checker::Accounts** is an array that contains the GUIDs of the accounts configured in the SQL table Account. This way, the service will know that it needs to start an instance for each account found. This configuration is necessary to ensure that multiple workers can be launched, each with a different account configuration, to avoid excessive overload on a single machine. The fundamental requirement is that each account has a unique and exclusive instance of the process to prevent potential concurrency issues among accounts with the same GUID.
   
-**ReTryAfterSeconds**: In caso di errore è il tempo dopo il quale sarà ritentata la transazione.  
+**ReTryAfterSeconds**: In the event of an error, this is the time after which the transaction will be retried.  
   
-**ErrorAfterReTry**: Numero massimo di tentativi dopo il quale il TrackingPending andrà in stato di Error.  
+**ErrorAfterReTry**: Maximum number of attempts after which the TrackingPool will go into Error status.  
   
 6. Lanciare il "Transaction Watcher":
 ```BASH  
