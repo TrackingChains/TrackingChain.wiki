@@ -2,7 +2,15 @@
   
 The purpose of this milestone is to demonstrate how each service can handle errors that may occur over time and attempt to self-resolve them. In the case of persistent errors, the Admin Tool will provide tools for manual interventions to unlock transactions in error. Additionally, an Alert Service will be responsible for generating reports of all errors and anomalies to notify the system administrator (depending on the configuration, either via email or by creating a file).
   
-To run Milestone 3, all 9 services created are required. You can find the guide for installing and configuring the services at this link: [COMPLETE GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step). urthermore, with this milestone, a new TransactionMonitor service has been created, which should be executed subsequently to demonstrate its functionality (which is why it has not yet been included in the complete guide). Below are the steps to demonstrate the recovery process:
+To run Milestone 3, all 9 services created are required.  
+You can find the guide for installing and configuring the services at this link: [COMPLETE GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step). Furthermore, with this milestone, a new TransactionMonitor service has been created, which should be executed subsequently to demonstrate its functionality (which is why it has not yet been included in the complete guide). 
+
+Or you can use the [docker-compose](https://github.com/TrackingChains/TrackingChain/blob/main/docker-compose.yml) to run all services.  
+```BASH
+docker-compose up
+```
+  
+Below are the steps to demonstrate the recovery process
   
 ### Error Management and Recovery  
   
@@ -14,7 +22,7 @@ You will find the [GUIDE here](https://github.com/TrackingChains/TrackingChain/w
   
 ### Demo with SEED Monitor Data  
   
-If you have decided to run the SEED Monitor data (which is recommended because testing recovery cases is not simple, as it requires generating temporary errors that are difficult to achieve manually), remember not to start the "Transaction Monitor Worker Service" before reading this section.  
+If you have decided to run the SEED Monitor data (which is recommended because testing recovery cases is not simple, as it requires generating temporary errors that are difficult to achieve manually), remember not to start (or shutdown) the "Transaction Monitor Worker Service" before reading this section.  
   
 The first step I recommend is to access the Web App in the Monitor section. You will see that there are 2 Tracking Pool entries and 1 in Triage. The transaction in Triage is blocked by the Tracking entry in the Pool because they both have the same Code and Profile Group. So, as soon as the one in Pool is unblocked, the Triage transaction will progress. The two transactions in Tracking Pool are blocked for two different reasons: one is still locked, while the other has failed to be inserted on-chain.  
   
