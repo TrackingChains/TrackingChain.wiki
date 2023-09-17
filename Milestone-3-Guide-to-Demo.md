@@ -18,11 +18,13 @@ The [guide](https://github.com/TrackingChains/TrackingChain/wiki#workflow-tracki
   
 ### Insert monitor data  
   
+If you have decided to run the SEED Monitor data (which is recommended because testing recovery cases is not simple, as it requires generating temporary errors that are difficult to achieve manually), remember not to start (or shutdown) the "Transaction Monitor Worker Service" before reading this section.  
+  
+If you have chosen to use docker-compose you will also need to use [THIS SCRIPT](https://github.com/TrackingChains/TrackingChain/wiki/Seed-Database) to pre-populate the Account, Smartcontract, Profile tables
+  
 You will find the [GUIDE here](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo#insert-monitor-data), which already contains some transactions that have encountered errors and can be used to demonstrate how the system will attempt to manage them.  
   
 ### Demo with SEED Monitor Data  
-  
-If you have decided to run the SEED Monitor data (which is recommended because testing recovery cases is not simple, as it requires generating temporary errors that are difficult to achieve manually), remember not to start (or shutdown) the "Transaction Monitor Worker Service" before reading this section.  
   
 The first step I recommend is to access the Web App in the Monitor section. You will see that there are 2 Tracking Pool entries and 1 in Triage. The transaction in Triage is blocked by the Tracking entry in the Pool because they both have the same Code and Profile Group. So, as soon as the one in Pool is unblocked, the Triage transaction will progress. The two transactions in Tracking Pool are blocked for two different reasons: one is still locked, while the other has failed to be inserted on-chain.  
   
