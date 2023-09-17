@@ -46,6 +46,8 @@ Inside the "ReportGenerated" folder present in the folder of the new "Transactio
   
 ### Run Transaction Monitor Worker Service  
   
+If you have chosen docker-compose these steps are not necessary, but you can still read this part to better understand all the configurations of the new service.
+  
 1. Download the "Transaction Monitor Worker" service from the [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.3.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
 2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
 3. After downloading the package, the file to get is transaction-monitor-worker-v0.3.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run. 
