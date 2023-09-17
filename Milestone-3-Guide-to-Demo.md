@@ -22,7 +22,7 @@ If you have decided to run the SEED Monitor data (which is recommended because t
   
 If you have chosen to use docker-compose you will also need to use [THIS SCRIPT](https://github.com/TrackingChains/TrackingChain/wiki/Seed-Database) to pre-populate the Account, Smartcontract, Profile tables
   
-You will find the [GUIDE here](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo#insert-monitor-data), which already contains some transactions that have encountered errors and can be used to demonstrate how the system will attempt to manage them.  
+Now you are ready for insert the Seed Monitor Data and will find the [GUIDE here](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo#insert-monitor-data), which already contains some transactions that have encountered errors and can be used to demonstrate how the system will attempt to manage them.  
   
 ### Demo with SEED Monitor Data  
   
