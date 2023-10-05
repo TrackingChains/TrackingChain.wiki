@@ -21,8 +21,8 @@ The [guide](https://github.com/TrackingChains/TrackingChain/wiki#workflow-tracki
 If you have decided to run the SEED Monitor data (which is recommended because testing recovery cases is not simple, as it requires generating temporary errors that are difficult to achieve manually), remember not to start (or shutdown) the "Transaction Monitor Worker Service" before reading this section.  
   
 If you have chosen to use docker-compose you will also need to use [THIS SCRIPT](https://github.com/TrackingChains/TrackingChain/wiki/Seed-Database) to pre-populate the Account, Smartcontract, Profile tables. (Once the SEED SQL has been launched, remember to restart the services, excluding "Transaction Monitor Worker Service").
-  
-Now you are ready for insert the Seed Monitor Data and will find the [GUIDE here](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo#insert-monitor-data), which already contains some transactions that have encountered errors and can be used to demonstrate how the system will attempt to manage them.  
+
+Now you are ready for insert the Seed Monitor Data and will find the [GUIDE Insert monitor data here](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-2-Guide-to-Demo#insert-monitor-data), which already contains some transactions that have encountered errors and can be used to demonstrate how the system will attempt to manage them.  
   
 ### Demo with SEED Monitor Data  
   
