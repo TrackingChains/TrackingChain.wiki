@@ -5,7 +5,7 @@ The purpose of this milestone is to demonstrate how each service can handle erro
 To run Milestone 3, all 9 services created are required.  
 You can find the guide for installing and configuring the services at this link: [COMPLETE GUIDE](https://github.com/TrackingChains/TrackingChain/wiki/Configuration-Step-By-Step). Furthermore, with this milestone, a new TransactionMonitor service has been created, which should be executed subsequently to demonstrate its functionality (which is why it has not yet been included in the complete guide). 
 
-Or you can use the [docker-compose](https://github.com/TrackingChains/TrackingChain/blob/main/docker-compose.yml) to run all services.  
+Or you can use the [docker-compose](https://github.com/TrackingChains/TrackingChain/blob/main/docker-compose.yml) to run all services. (note until the SEED SQL data has been run, some services will fail at startup, therefore start the sql server and the triage API then run the SEED and start the other services)  
 ```BASH
 docker-compose up
 ```
