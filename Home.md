@@ -85,6 +85,7 @@ This phase is the simplest one; a Tracking record remains in Triage until it is 
 ### Pool Step  
   
 In this phase, all Trackings are waiting for a Generator Worker Service to insert the Tracking OnChain into the selected SmartContract as defined during the Triage phase. When a worker (associated with an Account) begins processing, it sets Locked = true to prevent concurrent access by other workers/accounts. Several events could occur here, which need to be managed during the Monitor & Recovery phase, such as an unhandled error preventing the onchain transaction from completing but leaving Locked = true forever. In this case, no worker could process the Tracking again. For this reason, "Monitor & Recovery" takes care of unlocking all Trackings with Locked = true that have not had a negative or positive outcome after a configurable amount of time. Another error that might occur is the failure of the onchain transaction due to, for example, issues in reaching endpoints or not having enough gas for fees (or in the worst-case scenario, a blockchain downtime). In all these cases, the transaction will be marked as an error, and an error counter will be incremented. When the error counter reaches the maximum number of errors for the Tracking in the Pool, it will be marked as InError, and no further insertion attempts will be made.  
+If WaitingForResult is active for the current smartcontract, then the tx will never end up in Pending because the result will be awaited and controlled directly by the generator. In this case the Tx in Pending will have this value and the Tx that have obtained a positive result will immediately end up in the Completed state.
   
 A Tracking in the Pool can have several states:  
   * **WaitingForWorker**: Awaiting a Worker/Account to take charge.  
@@ -111,6 +112,7 @@ A Tracking in the Pending phase can have different states:
   * **InProgress**: A Worker/Account is checking the on-chain data.   
   * **Done**: The Pending phase is complete.  
   * **Error**: The maximum number of attempts have been reached due to errors.  
+  * **Excluded**: If WaitingForResult is active, then the tx will never end up in Pending because the result will be awaited and controlled directly by the generator. In this case the Tx in Pending will have this value.
   
 ### Registry 
   
