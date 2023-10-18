@@ -328,4 +328,8 @@ You can see how to configure Account, Smartcontract and Profile with [FrontEnd W
 
 ## Demo Monitor and Recovery (Milestone 3) Step by Step  
   
-You can see how to configure Alert and Recovery settings with [this Guide](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-3-Guide-to-Demo)
+You can see how to configure Alert and Recovery settings with [this Guide](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-3-Guide-to-Demo)  
+  
+## Demo Waiting for Result (Milestone 4) Step by Step  
+  
+You can see [this Guide](https://github.com/TrackingChains/TrackingChain/wiki/Milestone-4-Guide-to-Demo)
