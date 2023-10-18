@@ -136,7 +136,7 @@ Once the package has been extracted, you should get a number of files and folder
     "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;"
   },
 "ReTryAfterSeconds": 6,
-"ErrorAfterReTry": 5
+"MaxErrorTime": 5
 ```  
 5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes, and the Dequeuer::Accounts section has also been added:
 ```Json
@@ -145,7 +145,7 @@ Once the package has been extracted, you should get a number of files and folder
     "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;"
   },
 "ReTryAfterSeconds": 6,
-"ErrorAfterReTry": 5
+"MaxErrorTime": 5
 "Dequeuer": {
     "Accounts": [
       "1F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
@@ -162,7 +162,7 @@ Once the package has been extracted, you should get a number of files and folder
   
 **ReTryAfterSeconds**: In the event of an error, this is the time after which the transaction will be retried.  
   
-**ErrorAfterReTry**: Maximum number of attempts after which the TrackingPool will go into Error status.  
+**MaxErrorTime**: Maximum number of attempts after which the TrackingPool will go into Error status.  
   
 6. Run the "Transaction Generator":
 ```BASH  
@@ -194,7 +194,7 @@ Once the package has been extracted, you should get a number of files and folder
     "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;"
   },
 "ReTryAfterSeconds": 6,
-"ErrorAfterReTry": 5
+"MaxErrorTime": 5
 ```  
 5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes, and the Dequeuer::Accounts section has also been added:
 ```Json
@@ -203,7 +203,7 @@ Once the package has been extracted, you should get a number of files and folder
     "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;"
   },
 "ReTryAfterSeconds": 6,
-"ErrorAfterReTry": 5,
+"MaxErrorTime": 5,
   "Checker": {
     "Accounts": [
       "1F8E591B-6A9C-486E-AB2B-2B42ABBF5B23",
@@ -220,7 +220,7 @@ Once the package has been extracted, you should get a number of files and folder
   
 **ReTryAfterSeconds**: In the event of an error, this is the time after which the transaction will be retried.  
   
-**ErrorAfterReTry**: Maximum number of attempts after which the TrackingPool will go into Error status.  
+**MaxErrorTime**: Maximum number of attempts after which the TrackingPool will go into Error status.  
   
 6. Lanciare il "Transaction Watcher":
 ```BASH  
