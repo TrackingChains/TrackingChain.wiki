@@ -8,6 +8,15 @@ This customization provides a significant advantage because a transaction that r
   
 This option opens a socket during Tx generation and listens until the block is finalized. It is a feature available exclusively for INK SmartContracts.
   
+
+You can use the [docker-compose](https://github.com/TrackingChains/TrackingChain/blob/main/docker-compose.yml) to run all services. (Note that this time, with the TrageAPI, I ensured that it automatically populates the database with a seed of data ready to run the test. However, some services may encounter errors until the seed is completed. In such a case, simply restarting the container that encountered the error should allow it to start correctly.)  
+  
+```BASH
+docker-compose up
+```
+  
+Below are the steps to demonstrate the recovery process
+  
 ### FrontEnd SmartContract Configuration
   
 In the WebApp through the ToolAdmin, it is now possible to configure the SmartContract with the "WaitingForResult" mode: 
