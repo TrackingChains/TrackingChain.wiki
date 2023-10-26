@@ -15,7 +15,7 @@ You can use the [docker-compose](https://github.com/TrackingChains/TrackingChain
 docker-compose up
 ```
   
-Below are the steps to demonstrate the recovery process
+Below are the steps to demonstrate how to use WaitingForResult mode.
   
 ### FrontEnd SmartContract Configuration
   
