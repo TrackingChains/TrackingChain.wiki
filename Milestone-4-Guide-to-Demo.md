@@ -8,7 +8,7 @@ This customization provides a significant advantage because a transaction that r
   
 This option opens a socket during Tx generation and listens until the block is finalized. It is a feature available exclusively for INK SmartContracts.
   
-### FrontEnd SmartContract COnfiguration
+### FrontEnd SmartContract Configuration
   
 In the WebApp through the ToolAdmin, it is now possible to configure the SmartContract with the "WaitingForResult" mode: 
   
