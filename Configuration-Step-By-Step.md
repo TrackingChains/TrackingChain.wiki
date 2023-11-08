@@ -23,18 +23,18 @@ docker run -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=YourStrong@Passw0rd" -p 5533
   ## Install Triage API Service  
 The "Triage API" service plays a fundamental role in the management of automatic migrations, including the creation of the database in the initial start-up phase and any changes to the structure in the event of application updates. This process happens automatically every time you start the "Triage API". Below, we see how to configure and launch this service.
   
-1. Download the "Triage API" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.2.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
+1. Download the "Triage API" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.4.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
 2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
-3. After downloading the package, the file to get is triage-api-v0.2.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run. 
+3. After downloading the package, the file to get is triage-api-v0.4.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run. 
   
-If you're using Windows or Mac, make sure you adapt the commands according to your operating system. You can use a file extraction tool such as 7-Zip or your system's built-in compression software to extract the contents of the triage-api-v0.2.0-alpha-linuxselfcontained.tar.gz archive.
+If you're using Windows or Mac, make sure you adapt the commands according to your operating system. You can use a file extraction tool such as 7-Zip or your system's built-in compression software to extract the contents of the triage-api-v0.4.0-alpha-linuxselfcontained.tar.gz archive.
 
 ```BASH   
 mkdir TrackingChain
 cd TrackingChain
-wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.2.0-alpha/triage-api-v0.2.0-alpha-linuxselfcontained.tar.gz  
-tar xzvf triage-api-v0.2.0-alpha-linuxselfcontained.tar.gz  
-cd triage-api-v0.2.0-alpha-linuxselfcontained
+wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.4.0-alpha/triage-api-v0.4.0-alpha-linuxselfcontained.tar.gz  
+tar xzvf triage-api-v0.4.0-alpha-linuxselfcontained.tar.gz  
+cd triage-api-v0.4.0-alpha-linuxselfcontained
 ```
   
 Once the package has been extracted, you should end up with a number of files and folders, including the "Triage API" service executable and the appsettings.json configuration file.
@@ -44,7 +44,8 @@ Once the package has been extracted, you should end up with a number of files an
 "Database": {
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Data Source=; Initial Catalog=;Trusted_Connection=True;",
-    "UseMigrationScript": true
+    "UseMigrationScript": true,
+    "SeedData": true
   }
 ```  
 5. To create a database called "TrackingChain" and configure your SQL server reachable at address localhost on port 5533, you will need to make the following changes: 
@@ -52,7 +53,8 @@ Once the package has been extracted, you should end up with a number of files an
 "Database": {
     "DbType": "system.data.sqlclient",
     "ConnectionString": "Server=localhost,5533;Database=TrackingChain;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True;",
-    "UseMigrationScript": true
+    "UseMigrationScript": true,
+    "SeedData": false
   }
 ```  
 For more information about ConnectionStrings you can consult https://www.connectionstrings.com/sql-server/
@@ -75,16 +77,16 @@ Here you will find the [GUIDE for the SEED](https://github.com/TrackingChains/Tr
 # Starting services  
 ## Run Aggregator Pool Worker Service  
   
-1. Download the "Aggregator Pool Worker" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.2.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
+1. Download the "Aggregator Pool Worker" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.4.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
 2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
-3. After downloading the package, the file to get is aggregator-pool-worker-v0.2.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run.
+3. After downloading the package, the file to get is aggregator-pool-worker-v0.4.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run.
 
 ```BASH   
 mkdir TrackingChain
 cd TrackingChain
-wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.2.0-alpha/aggregator-pool-worker-v0.2.0-alpha-linuxselfcontained.tar.gz
-tar xzvf aggregator-pool-worker-v0.2.0-alpha-linuxselfcontained.tar.gz
-cd aggregator-pool-worker-v0.2.0-alpha-linuxselfcontained
+wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.4.0-alpha/aggregator-pool-worker-v0.4.0-alpha-linuxselfcontained.tar.gz
+tar xzvf aggregator-pool-worker-v0.4.0-alpha-linuxselfcontained.tar.gz
+cd aggregator-pool-worker-v0.4.0-alpha-linuxselfcontained
 ```
   
 Once the package has been extracted, you should end up with a number of files and folders, including the "AggregatorPool.Worker" service executable and the appsettings.json configuration file.
@@ -115,16 +117,16 @@ For more information about ConnectionStrings you can consult https://www.connect
 
 ## Run Transaction Generator Worker Service
 
-1. Download the "Transaction Generator Worker" service from the [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.2.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
+1. Download the "Transaction Generator Worker" service from the [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.4.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
 2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
-3. After downloading the package, the file to get is transaction-generator-worker-v0.2.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run. 
+3. After downloading the package, the file to get is transaction-generator-worker-v0.4.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run. 
 
 ```BASH   
 mkdir TrackingChain
 cd TrackingChain
-wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.2.0-alpha/transaction-generator-worker-v0.2.0-alpha-linuxselfcontained.tar.gz
-tar xzvf transaction-generator-worker-v0.2.0-alpha-linuxselfcontained.tar.gz
-cd transaction-generator-worker-v0.2.0-alpha-linuxselfcontained
+wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.4.0-alpha/transaction-generator-worker-v0.4.0-alpha-linuxselfcontained.tar.gz
+tar xzvf transaction-generator-worker-v0.4.0-alpha-linuxselfcontained.tar.gz
+cd transaction-generator-worker-v0.4.0-alpha-linuxselfcontained
 ```
   
 Once the package has been extracted, you should get a number of files and folders, including the "TransactionGenerator.Worker" service executable and the appsettings.json configuration file.
@@ -173,16 +175,16 @@ Once the package has been extracted, you should get a number of files and folder
 
 ## Run Transaction Watcher Worker Service
 
-1. Download the "Watcher Worker" service from the [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.2.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.  
+1. Download the "Watcher Worker" service from the [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.4.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.  
 2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
-3. After downloading the package, the file to get is transaction-watcher-worker-v0.2.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run. 
+3. After downloading the package, the file to get is transaction-watcher-worker-v0.4.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run. 
 
 ```BASH   
 mkdir TrackingChain
 cd TrackingChain
-wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.2.0-alpha/transaction-watcher-worker-v0.2.0-alpha-linuxselfcontained.tar.gz
-tar xzvf transaction-watcher-worker-v0.2.0-alpha-linuxselfcontained.tar.gz
-cd transaction-watcher-worker-v0.2.0-alpha-linuxselfcontained
+wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.4.0-alpha/transaction-watcher-worker-v0.4.0-alpha-linuxselfcontained.tar.gz
+tar xzvf transaction-watcher-worker-v0.4.0-alpha-linuxselfcontained.tar.gz
+cd transaction-watcher-worker-v0.4.0-alpha-linuxselfcontained
 ```
   
 Once the package has been extracted, you should get a number of files and folders, including the "TransactionWatcher.Worker" service executable and the appsettings.json configuration file. 
@@ -235,16 +237,16 @@ For EVM chains instead there is no need for any scanner and the RPC node will be
   
 ## Run Web Application
   
-1. Download the "Web Application" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.2.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
+1. Download the "Web Application" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.4.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
 2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
-3. After downloading the package, the file to get is web-application-v0.2.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run.
+3. After downloading the package, the file to get is web-application-v0.4.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run.
   
 ```BASH   
 mkdir TrackingChain
 cd TrackingChain
-wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.2.0-alpha/web-application-v0.2.0-alpha-linuxselfcontained.tar.gz
-tar xzvf web-application-v0.2.0-alpha-linuxselfcontained.tar.gz
-cd web-application-v0.2.0-alpha-linuxselfcontained
+wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.4.0-alpha/web-application-v0.4.0-alpha-linuxselfcontained.tar.gz
+tar xzvf web-application-v0.4.0-alpha-linuxselfcontained.tar.gz
+cd web-application-v0.4.0-alpha-linuxselfcontained
 ```
   
 Once the package has been extracted, you should end up with a number of files and folders, including the "WebApplication" service executable and the appsettings.json configuration file.
