@@ -76,16 +76,16 @@ INSERT INTO [dbo].[Reports] ([Id],[Created],[Description],[Priority],[Reported],
   
 ## Run Web Application
   
-1. Download the "Web Application" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.2.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
+1. Download the "Web Application" service from [releases page](https://github.com/TrackingChains/TrackingChain/releases/tag/v0.4.0-alpha) on GitHub. Make sure you download the latest version, but always check if there are any new released versions.
 2. The guide below is based on a Unix operating system, but the same steps can be followed on Windows and Mac.
-3. After downloading the package, the file to get is web-application-v0.2.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run.
+3. After downloading the package, the file to get is web-application-v0.4.0-alpha-linuxselfcontained.tar.gz. This package has been chosen as "selfcontained", so you won't need to install the .NET runtime on the machine where the service will run.
   
 ```BASH   
 mkdir TrackingChain
 cd TrackingChain
-wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.2.0-alpha/web-application-v0.2.0-alpha-linuxselfcontained.tar.gz
-tar xzvf web-application-v0.2.0-alpha-linuxselfcontained.tar.gz
-cd web-application-v0.2.0-alpha-linuxselfcontained
+wget https://github.com/TrackingChains/TrackingChain/releases/download/v0.4.0-alpha/web-application-v0.4.0-alpha-linuxselfcontained.tar.gz
+tar xzvf web-application-v0.4.0-alpha-linuxselfcontained.tar.gz
+cd web-application-v0.4.0-alpha-linuxselfcontained
 ```
   
 Once the package has been extracted, you should end up with a number of files and folders, including the "WebApplication" service executable and the appsettings.json configuration file.
